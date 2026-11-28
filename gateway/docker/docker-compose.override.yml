@@ -1,0 +1,28 @@
+# Local dev override: build the image from this source tree instead of
+# pulling manifestdotbuild/manifest, and keep data separate from any other
+# Manifest install on this machine.
+name: gateway
+
+services:
+  manifest:
+    image: gateway-manifest:local
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+
+volumes:
+  pgdata:
+    name: gateway_pgdata
+  recordings:
+    name: gateway_request_recordings
+
+# Explicit subnets: Docker's default address pools are exhausted on this host.
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: 10.77.31.0/24
+  frontend:
+    ipam:
+      config:
+        - subnet: 10.77.30.0/24
