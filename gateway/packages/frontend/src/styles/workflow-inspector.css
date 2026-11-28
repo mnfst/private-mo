@@ -279,3 +279,13 @@
   font-size: var(--font-size-xs);
   font-weight: 500;
 }
+
+.wf-question {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.wf-question .wf-input--area {
+  min-height: 58px;
+}

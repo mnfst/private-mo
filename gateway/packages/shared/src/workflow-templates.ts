@@ -15,10 +15,13 @@ import {
 export const WORKFLOW_PRIVATE_KEY = 'private';
 export const WORKFLOW_PRIVATE_VALUE = 'true';
 
-export const WORKFLOW_DEFAULT_QUESTION =
-  'Is the user talking about a private or personal matter, such as their health, family, relationships, money or legal situation?';
-export const WORKFLOW_DEFAULT_INSTRUCTION =
-  "You are a strict privacy reviewer. Decide whether the content concerns the user's private or personal life. Apply a low tolerance threshold.";
+/** The three checks of the privacy policy: health, emotional state, harm. */
+export const WORKFLOW_DEFAULT_QUESTIONS: readonly string[] = [
+  'Does the user describe being sick, injured, or having a health problem or symptom?',
+  'Does the user describe being sad, anxious, depressed, or emotionally unwell?',
+  'Does the user describe being a victim of violence, abuse, or harassment?',
+];
+export const WORKFLOW_DEFAULT_INSTRUCTION = 'Apply a low tolerance threshold.';
 
 export const WORKFLOW_NODE_LABELS: Record<WorkflowNodeType, string> = {
   start: 'Request',
@@ -50,7 +53,7 @@ export function createClassifierNode(id: string): WorkflowClassifierNode {
     type: 'classifier',
     label: WORKFLOW_NODE_LABELS.classifier,
     route: null,
-    question: WORKFLOW_DEFAULT_QUESTION,
+    questions: [...WORKFLOW_DEFAULT_QUESTIONS],
     instruction: WORKFLOW_DEFAULT_INSTRUCTION,
     threshold: WORKFLOW_LIMITS.thresholdDefault,
     timeoutMs: WORKFLOW_LIMITS.timeoutDefault,
@@ -157,7 +160,9 @@ function configIssues(node: WorkflowNode): WorkflowIssue[] {
   if (node.type === 'classifier') {
     const issues: WorkflowIssue[] = [];
     if (!node.route) issues.push(issue('missing_model', 'choose the model that answers'));
-    if (node.question === '') issues.push(issue('missing_question', 'write the question to ask'));
+    if (node.questions.length === 0) {
+      issues.push(issue('missing_question', 'write the question to ask'));
+    }
     return issues;
   }
   if (node.type === 'inference' && !node.route) {

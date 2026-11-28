@@ -129,14 +129,24 @@ describe('parseWorkflowDefinition', () => {
       'Private matter? has an invalid model',
     );
     const clamped = parsed(
-      withNode('privacy-check', { threshold: 4, timeoutMs: 5, route: null, question: ' Why? ' }),
+      withNode('privacy-check', {
+        threshold: 4,
+        timeoutMs: 5,
+        route: null,
+        questions: [' Why? ', '  '],
+      }),
     );
     expect(findWorkflowNode(clamped, 'privacy-check')).toMatchObject({
       threshold: 1,
       timeoutMs: WORKFLOW_LIMITS.timeoutMin,
       route: null,
-      question: 'Why?',
+      questions: ['Why?'],
     });
+    const legacy = parsed(withNode('privacy-check', { questions: undefined, question: 'Old?' }));
+    expect(findWorkflowNode(legacy, 'privacy-check')).toMatchObject({ questions: ['Old?'] });
+    expect(
+      parseError(withNode('privacy-check', { questions: ['a', 'b', 'c', 'd', 'e', 'f'] })),
+    ).toBe('Private matter? has more than 5 questions');
     const defaults = parsed(withNode('privacy-check', { threshold: 'high', timeoutMs: NaN }));
     expect(findWorkflowNode(defaults, 'privacy-check')).toMatchObject({
       threshold: WORKFLOW_LIMITS.thresholdDefault,

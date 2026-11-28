@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@solidjs/testing-library';
-import { workflowIssues, type WorkflowNode } from 'manifest-shared';
+import { WORKFLOW_DEFAULT_QUESTIONS, workflowIssues, type WorkflowNode } from 'manifest-shared';
 import WorkflowInspector from '../../../src/components/workflow/WorkflowInspector';
 import { availableModel, nodeOf, privacy } from './fixtures';
 
@@ -55,8 +55,10 @@ describe('WorkflowInspector', () => {
     const { onChange, onPickModel } = renderInspector(nodeOf(definition, 'privacy-check'));
     expect(screen.getByRole('complementary', { name: 'AI check settings' })).toBeDefined();
     expect(screen.getByText('Swap yes and no')).toBeDefined();
-    fireEvent.input(screen.getByLabelText('Question'), { target: { value: 'Q?' } });
-    expect(onChange).toHaveBeenCalledWith({ question: 'Q?' });
+    fireEvent.input(screen.getByLabelText('Question 1'), { target: { value: 'Q?' } });
+    expect(onChange).toHaveBeenCalledWith({
+      questions: ['Q?', ...WORKFLOW_DEFAULT_QUESTIONS.slice(1)],
+    });
     fireEvent.click(screen.getByRole('button', { name: /GPT-5/ }));
     expect(onPickModel).toHaveBeenCalledTimes(1);
   });

@@ -46,12 +46,28 @@ describe('WorkflowClassifierForm', () => {
     expect(onPickModel).toHaveBeenCalledTimes(1);
   });
 
-  it('edits the question and the guidance', () => {
-    const { onChange } = renderClassifier();
-    fireEvent.input(screen.getByLabelText('Question'), { target: { value: 'Is it rude?' } });
-    expect(onChange).toHaveBeenCalledWith({ question: 'Is it rude?' });
+  it('edits one question among several, and the guidance', () => {
+    const { onChange } = renderClassifier({ questions: ['Sick?', 'Sad?'] });
+    fireEvent.input(screen.getByLabelText('Question 2'), { target: { value: 'Is it rude?' } });
+    expect(onChange).toHaveBeenCalledWith({ questions: ['Sick?', 'Is it rude?'] });
     fireEvent.input(screen.getByLabelText('Guidance'), { target: { value: 'Be lenient.' } });
     expect(onChange).toHaveBeenCalledWith({ instruction: 'Be lenient.' });
+  });
+
+  it('adds and removes questions, up to five', () => {
+    const { onChange } = renderClassifier({ questions: ['Sick?', 'Sad?'] });
+    fireEvent.click(screen.getByText('Add a question'));
+    expect(onChange).toHaveBeenCalledWith({ questions: ['Sick?', 'Sad?', ''] });
+    fireEvent.click(screen.getByRole('button', { name: 'Remove question 1' }));
+    expect(onChange).toHaveBeenCalledWith({ questions: ['Sad?'] });
+  });
+
+  it('keeps one box when there is no question, and stops offering more at five', () => {
+    renderClassifier({ questions: [] });
+    expect(screen.getByLabelText('Question 1')).toBeDefined();
+    expect(screen.queryByRole('button', { name: 'Remove question 1' })).toBeNull();
+    renderClassifier({ questions: ['a', 'b', 'c', 'd', 'e'] });
+    expect(screen.getAllByText('Add a question')).toHaveLength(1);
   });
 
   it('shows the threshold with two decimals and reports a new one as a number', () => {

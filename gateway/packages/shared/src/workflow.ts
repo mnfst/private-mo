@@ -68,8 +68,11 @@ export interface WorkflowClassifierNode extends WorkflowNodeBase {
   type: 'classifier';
   /** Model that answers the question with yes or no. */
   route: ModelRoute | null;
-  /** One yes/no question about the message. */
-  question: string;
+  /**
+   * Yes/no questions about the message, asked in parallel. The step answers
+   * "yes" when the highest score of any of them is above the threshold.
+   */
+  questions: string[];
   /** Context and strictness given to the classifier. */
   instruction: string;
   /** The "yes" branch is taken when the score is above this value (0 to 1). */
