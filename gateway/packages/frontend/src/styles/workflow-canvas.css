@@ -86,13 +86,13 @@
 .wf-edge-label {
   position: absolute;
   transform: translateY(-50%);
-  padding: 1px 8px;
-  border: 1px solid hsl(var(--border));
+  padding: 0 4px;
+  border: 0;
   border-radius: var(--radius-pill);
-  background: hsl(var(--card));
+  background: hsl(var(--background));
   color: hsl(var(--muted-foreground));
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
   font-weight: 600;
   line-height: 1.5;
   pointer-events: none;
@@ -100,9 +100,7 @@
 }
 
 .wf-edge-label--positive {
-  color: hsl(var(--bar-input));
-  border-color: hsl(var(--success) / 0.4);
-  background: hsl(var(--card));
+  color: hsl(var(--private));
 }
 
 .wf-edge-label--traced {
@@ -126,11 +124,19 @@
   color: hsl(var(--muted-foreground));
   box-shadow: var(--shadow-sm);
   cursor: pointer;
+  /* Only while the pointer is on the canvas: less noise at rest. */
+  opacity: 0;
   transition:
+    opacity var(--transition-fast),
     background var(--transition-fast),
     color var(--transition-fast),
     border-color var(--transition-fast),
     transform var(--transition-fast);
+}
+
+.wf-canvas:hover .wf-edge-add,
+.wf-edge-add:focus-visible {
+  opacity: 1;
 }
 
 .wf-edge-add:hover,

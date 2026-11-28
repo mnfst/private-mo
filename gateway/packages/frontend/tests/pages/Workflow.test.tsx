@@ -124,8 +124,7 @@ async function renderPage() {
 
 const card = (name: string) => screen.getByRole('button', { name });
 /** The model button of the open settings panel. */
-const modelButton = () =>
-  within(screen.getByRole('complementary')).getByRole('button', { name: /gpt-5/ });
+const modelButton = () => within(screen.getByRole('dialog')).getByRole('button', { name: /gpt-5/ });
 
 describe('Workflow page', () => {
   beforeEach(() => {
@@ -139,8 +138,7 @@ describe('Workflow page', () => {
   });
 
   it('loads the workflow of the harness named in the URL', async () => {
-    const { container } = await renderPage();
-    expect(container.querySelector('title')?.textContent).toBe('Workflow | Manifest');
+    await renderPage();
     expect(api.getWorkflow.mock.calls[0][0]).toBe('my agent');
     // The page title comes from the page frame; the toolbar adds no second heading.
     expect(screen.queryByRole('heading', { name: 'Workflow' })).toBeNull();
@@ -169,7 +167,8 @@ describe('Workflow page', () => {
     api.getCustomProviders.mockRejectedValue(new Error('custom down'));
     await renderPage();
     expect(await screen.findByText(/No request has gone through this workflow yet/)).toBeDefined();
-    expect(card('Model: Standard model').textContent).toContain('gpt-5');
+    // Steps show their name only; the model lives in the side drawer.
+    expect(card('Model: Standard model').textContent).not.toContain('gpt-5');
   });
 
   it('opens the settings of a step, edits, swaps and deletes it', async () => {
@@ -189,7 +188,7 @@ describe('Workflow page', () => {
     await renderPage();
     fireEvent.click(card('Model: Standard model'));
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-    expect(screen.queryByRole('complementary')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('picks a model for a step with the model picker', async () => {
@@ -202,7 +201,7 @@ describe('Workflow page', () => {
     expect(screen.getByTestId('picker-catalog').textContent).toBe('0/0/1');
     fireEvent.click(screen.getByText('pick claude'));
     expect(screen.queryByRole('dialog', { name: 'Model picker' })).toBeNull();
-    expect(card('Model: Standard model').textContent).toContain('claude-x');
+    expect(screen.getByRole('button', { name: /claude-x/ })).toBeDefined();
   });
 
   it('saves a picked model, paid with an API key unless the picker says otherwise', async () => {
@@ -215,7 +214,8 @@ describe('Workflow page', () => {
     await waitFor(() => expect(api.saveWorkflow).toHaveBeenCalled());
     const [name, definition, enabled] = api.saveWorkflow.mock.calls[0];
     expect(name).toBe('my agent');
-    expect(enabled).toBe(false);
+    // A complete workflow runs as soon as it is saved.
+    expect(enabled).toBe(true);
     const check = definition.nodes.find((n: { id: string }) => n.id === 'privacy-check');
     expect(check.route).toEqual({
       provider: 'mistral',
@@ -265,36 +265,44 @@ describe('Workflow page', () => {
     await waitFor(() => expect(api.getWorkflowRuns).toHaveBeenCalledTimes(3));
   });
 
-  it('opens and closes the app instructions', async () => {
+  it('opens the step an issue points to', async () => {
+    const base = state();
+    const definition = {
+      ...base.definition,
+      nodes: base.definition.nodes.map((n) => (n.id === 'standard' ? { ...n, route: null } : n)),
+    } as typeof base.definition;
+    api.getWorkflow.mockResolvedValue(state({ definition }));
     await renderPage();
-    fireEvent.click(screen.getByRole('button', { name: 'Connect your app' }));
-    expect(screen.getByRole('dialog', { name: 'Connect your app' })).toBeDefined();
-    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
-    expect(screen.queryByRole('dialog', { name: 'Connect your app' })).toBeNull();
+    const issue = within(screen.getByRole('status')).getAllByRole('button')[0];
+    fireEvent.click(issue);
+    expect(screen.getByRole('dialog', { name: 'Model settings' })).toBeDefined();
   });
 
-  it('applies the template and jumps to an issue it leaves', async () => {
-    api.getWorkflow.mockResolvedValue(state({ definition: createDefaultWorkflow(ROUTE) }));
+  it('discards unsaved changes', async () => {
     await renderPage();
-    fireEvent.click(screen.getByRole('button', { name: 'Privacy template' }));
-    fireEvent.click(screen.getByText('Private model: choose a model'));
-    expect(screen.getByRole('complementary', { name: 'Model settings' })).toBeDefined();
+    fireEvent.click(card('If: Already private?'));
+    fireEvent.input(screen.getByLabelText('Name'), { target: { value: 'Marked?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     fireEvent.click(screen.getByRole('button', { name: 'Discard' }));
     expect(screen.queryByText('Unsaved changes')).toBeNull();
+    expect(card('If: Already private?')).toBeDefined();
   });
 
-  it('switches the workflow on', async () => {
+  it('runs a complete workflow once saved', async () => {
     api.saveWorkflow.mockResolvedValue(state({ enabled: true }));
     await renderPage();
-    fireEvent.click(screen.getByRole('switch', { name: 'Active' }));
-    await screen.findByText('On');
+    fireEvent.click(card('If: Already private?'));
+    fireEvent.input(screen.getByLabelText('Name'), { target: { value: 'Marked?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await screen.findByText('Running');
     expect(api.saveWorkflow.mock.calls[0][2]).toBe(true);
+    expect(screen.queryByRole('switch')).toBeNull();
   });
 
   it('adds a step from the canvas', async () => {
     await renderPage();
     fireEvent.click(screen.getAllByRole('button', { name: 'Add a step here' })[0]);
     fireEvent.click(screen.getByText('Branch on metadata or a header'));
-    expect(screen.getByRole('complementary', { name: 'If settings' })).toBeDefined();
+    expect(screen.getByRole('dialog', { name: 'If settings' })).toBeDefined();
   });
 });

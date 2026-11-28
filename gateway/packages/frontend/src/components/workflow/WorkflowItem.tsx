@@ -1,6 +1,6 @@
 import { Match, Switch, type Component, type JSX } from 'solid-js';
 import type { WorkflowDefinition, WorkflowIssue, WorkflowTraceStep } from 'manifest-shared';
-import type { AvailableModel, CustomProviderData } from '../../services/api.js';
+import type { CustomProviderData } from '../../services/api.js';
 import type { PortRef } from '../../services/workflow-graph.js';
 import { END_ID, type LayoutItem, type WorkflowHighlight } from '../../services/workflow-layout.js';
 import WorkflowNodeCard from './WorkflowNodeCard.js';
@@ -13,7 +13,6 @@ interface Props {
   issues: WorkflowIssue[];
   highlight: WorkflowHighlight;
   steps: WorkflowTraceStep[];
-  models: AvailableModel[];
   customProviders: CustomProviderData[];
   onSelect: (id: string | null) => void;
   onOpenAdd: (at: PortRef, item: LayoutItem) => void;
@@ -58,7 +57,6 @@ const WorkflowItem: Component<Props> = (props) => {
             issues={props.issues.filter((i) => i.nodeId === props.item.id).length}
             traced={props.highlight.nodes.has(props.item.id)}
             step={props.steps.find((s) => s.nodeId === props.item.id)}
-            models={props.models}
             customProviders={props.customProviders}
             onSelect={props.onSelect}
           />

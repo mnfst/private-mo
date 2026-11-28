@@ -32,8 +32,9 @@ const definition = privacy();
 describe('WorkflowInspector', () => {
   it('explains the request step and offers nothing to edit or delete', () => {
     renderInspector(nodeOf(definition, 'request'));
-    expect(screen.getByRole('complementary', { name: 'Request settings' })).toBeDefined();
-    expect(screen.getByText('Every request sent to this harness starts here.')).toBeDefined();
+    expect(screen.getByRole('dialog', { name: 'Request settings' })).toBeDefined();
+    // The drawer header is the icon and the name only.
+    expect(screen.queryByText('Every request sent to this harness starts here.')).toBeNull();
     expect(screen.getByText(/Requests enter here/)).toBeDefined();
     expect(screen.queryByLabelText('Name')).toBeNull();
     expect(screen.queryByText('Delete step')).toBeNull();
@@ -41,7 +42,7 @@ describe('WorkflowInspector', () => {
 
   it('edits an If step: name, condition form and branch swap', () => {
     const { onChange, onSwap } = renderInspector(nodeOf(definition, 'already-private'));
-    expect(screen.getByRole('complementary', { name: 'If settings' })).toBeDefined();
+    expect(screen.getByRole('dialog', { name: 'If settings' })).toBeDefined();
     const name = screen.getByLabelText('Name') as HTMLInputElement;
     expect(name.value).toBe('Already private?');
     fireEvent.input(name, { target: { value: 'Marked?' } });
@@ -53,7 +54,7 @@ describe('WorkflowInspector', () => {
 
   it('edits an AI check and opens the model picker for it', () => {
     const { onChange, onPickModel } = renderInspector(nodeOf(definition, 'privacy-check'));
-    expect(screen.getByRole('complementary', { name: 'AI check settings' })).toBeDefined();
+    expect(screen.getByRole('dialog', { name: 'AI check settings' })).toBeDefined();
     expect(screen.getByText('Swap yes and no')).toBeDefined();
     fireEvent.input(screen.getByLabelText('Question 1'), { target: { value: 'Q?' } });
     expect(onChange).toHaveBeenCalledWith({
@@ -65,7 +66,7 @@ describe('WorkflowInspector', () => {
 
   it('edits a model step, which has no branches to swap', () => {
     const { onPickModel, onChange } = renderInspector(nodeOf(definition, 'private'));
-    expect(screen.getByRole('complementary', { name: 'Model settings' })).toBeDefined();
+    expect(screen.getByRole('dialog', { name: 'Model settings' })).toBeDefined();
     fireEvent.click(screen.getByRole('switch', { name: 'Mark the response' }));
     expect(onChange).toHaveBeenCalledWith({ metadata: {} });
     expect(screen.queryByText(/^Swap/)).toBeNull();
@@ -93,5 +94,14 @@ describe('WorkflowInspector', () => {
     expect(onDelete).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens as a drawer that closes on Escape and on the backdrop', () => {
+    const { onClose } = renderInspector(nodeOf(definition, 'request'));
+    fireEvent.keyDown(document, { key: 'Enter' });
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    fireEvent.click(document.querySelector('.wf-drawer-backdrop')!);
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 });

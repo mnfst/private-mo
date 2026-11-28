@@ -4617,6 +4617,14 @@
         "workflow-canvas.css"
       ]
     },
+    "wf-drawer-backdrop": {
+      "classes": [
+        "wf-drawer-backdrop"
+      ],
+      "files": [
+        "workflow-inspector.css"
+      ]
+    },
     "wf-edge": {
       "classes": [
         "wf-edge",
@@ -4685,6 +4693,7 @@
     },
     "wf-input": {
       "classes": [
+        "wf-input",
         "wf-input--area"
       ],
       "files": [
@@ -4763,6 +4772,7 @@
         "wf-node",
         "wf-node--classifier",
         "wf-node--condition",
+        "wf-node--private",
         "wf-node--selected",
         "wf-node--start",
         "wf-node--traced",
@@ -4775,10 +4785,6 @@
         "wf-node__handle--out",
         "wf-node__outcome",
         "wf-node__outcome--warn",
-        "wf-node__sub",
-        "wf-node__sub--todo",
-        "wf-node__tag",
-        "wf-node__tags",
         "wf-node__text",
         "wf-node__tile",
         "wf-node__title"
@@ -5815,8 +5821,8 @@
   "stats": {
     "tokens": 105,
     "darkOverrides": 47,
-    "blocks": 368,
-    "classes": 1894,
+    "blocks": 369,
+    "classes": 1893,
     "canonicalRules": 48,
     "ghostRules": 48
   }

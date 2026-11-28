@@ -13,8 +13,8 @@ import type { PortRef } from './workflow-graph.js';
  * "true" / "yes" branch on top), so the picture always reads like the flow.
  */
 export const NODE_W = 224;
-export const NODE_H = 78;
-export const COL_GAP = 100;
+export const NODE_H = 72;
+export const COL_GAP = 80;
 export const ROW_GAP = 44;
 export const CANVAS_PAD = 44;
 export const END_W = 124;

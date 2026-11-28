@@ -174,7 +174,14 @@ function createSaveActions(
     }
   };
   return {
-    save: () => persist(views.enabled(), 'Workflow saved'),
+    // No switch: a complete workflow runs as soon as it is saved, an incomplete one stays off.
+    save: () => {
+      const complete = views.issues().length === 0;
+      return persist(
+        complete,
+        complete ? 'Workflow saved and running' : 'Workflow saved, not running yet',
+      );
+    },
     async toggle() {
       if (views.enabled()) return persist(false, 'Workflow switched off');
       if (views.issues().length > 0) {

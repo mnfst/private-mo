@@ -122,7 +122,7 @@
 --z-toast: 8000
 --z-tooltip: 9999
 
-## Blocks (368 BEM blocks, 1894 classes)
+## Blocks (369 BEM blocks, 1893 classes)
 account-back-btn (agents.css): account-back-btn
 account-email-footer (agents.css): account-email-footer
 account-email-toggle (agents.css): account-email-toggle--disabled
@@ -460,6 +460,7 @@ wf-canvas (workflow-canvas.css, workflow.css): wf-canvas wf-canvas--dragging wf-
 wf-chip-toggle (workflow-runs.css): wf-chip-toggle wf-chip-toggle--on
 wf-client (workflow-panels.css): wf-client wf-client__footer wf-client__header wf-client__note
 wf-controls (workflow-canvas.css): wf-controls
+wf-drawer-backdrop (workflow-inspector.css): wf-drawer-backdrop
 wf-edge (workflow-canvas.css, workflow.css): wf-edge wf-edge--end wf-edge--open wf-edge--traced
 wf-edge-add (workflow-canvas.css): wf-edge-add
 wf-edge-label (workflow-canvas.css): wf-edge-label wf-edge-label--positive wf-edge-label--traced
@@ -467,12 +468,12 @@ wf-edges (workflow-canvas.css): wf-edges
 wf-end (workflow-steps.css): wf-end wf-end--traced
 wf-field (workflow-inspector.css): wf-field wf-field__hint wf-field__label wf-field__row
 wf-icon-button (workflow-canvas.css): wf-icon-button
-wf-input (workflow-inspector.css): wf-input--area
+wf-input (workflow-inspector.css): wf-input wf-input--area
 wf-inspector (workflow-inspector.css, workflow-steps.css, workflow.css): wf-inspector wf-inspector__body wf-inspector__footer wf-inspector__header wf-inspector__heading wf-inspector__hint wf-inspector__issues wf-inspector__kind wf-inspector__note wf-inspector__tile wf-inspector__tile--classifier wf-inspector__tile--condition wf-inspector__tile--start
 wf-issues (workflow.css): wf-issues wf-issues__item wf-issues__label wf-issues__more
 wf-menu (workflow-panels.css, workflow-steps.css): wf-menu wf-menu__heading wf-menu__heading--divided wf-menu__hint wf-menu__item wf-menu__text wf-menu__tile wf-menu__tile--classifier wf-menu__tile--condition wf-menu__tile--inference wf-menu__tile--link wf-menu__title
 wf-model-button (workflow-inspector.css): wf-model-button wf-model-button--empty wf-model-button__action wf-model-button__icon wf-model-button__meta wf-model-button__name wf-model-button__text
-wf-node (workflow-steps.css, workflow.css): wf-node wf-node--classifier wf-node--condition wf-node--selected wf-node--start wf-node--traced wf-node__badge wf-node__badge--issue wf-node__badge--ok wf-node__badge--warn wf-node__handle wf-node__handle--in wf-node__handle--out wf-node__outcome wf-node__outcome--warn wf-node__sub wf-node__sub--todo wf-node__tag wf-node__tags wf-node__text wf-node__tile wf-node__title
+wf-node (workflow-steps.css, workflow.css): wf-node wf-node--classifier wf-node--condition wf-node--private wf-node--selected wf-node--start wf-node--traced wf-node__badge wf-node__badge--issue wf-node__badge--ok wf-node__badge--warn wf-node__handle wf-node__handle--in wf-node__handle--out wf-node__outcome wf-node__outcome--warn wf-node__text wf-node__tile wf-node__title
 wf-overlay (workflow-canvas.css): wf-overlay
 wf-page (workflow-inspector.css, workflow.css): wf-page
 wf-pair (workflow-inspector.css): wf-pair wf-pair__equals

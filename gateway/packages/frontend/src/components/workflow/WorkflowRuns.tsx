@@ -70,7 +70,6 @@ const WorkflowRuns: Component<Props> = (props) => (
     <header class="wf-runs__header">
       <div>
         <h3 class="wf-runs__title">Recent requests</h3>
-        <p class="wf-runs__hint">Select one to see the path it took on the canvas.</p>
       </div>
       <button type="button" class="btn btn--outline btn--sm" onClick={props.onRefresh}>
         Refresh

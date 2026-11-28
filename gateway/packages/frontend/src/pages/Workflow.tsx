@@ -1,5 +1,4 @@
 import { useNavigate, useParams } from '@solidjs/router';
-import { Title } from '@solidjs/meta';
 import {
   Show,
   Suspense,
@@ -15,7 +14,6 @@ import {
 import type { AuthType, ModelRoute } from 'manifest-shared';
 import ErrorState from '../components/ErrorState.jsx';
 import WorkflowCanvas from '../components/workflow/WorkflowCanvas.jsx';
-import WorkflowClientModal from '../components/workflow/WorkflowClientModal.jsx';
 import WorkflowInspector from '../components/workflow/WorkflowInspector.jsx';
 import WorkflowRuns from '../components/workflow/WorkflowRuns.jsx';
 import WorkflowTestPanel from '../components/workflow/WorkflowTestPanel.jsx';
@@ -214,7 +212,7 @@ const StepPickerModal: Component<PickerProps> = (props) => (
 );
 
 /** Title, status and actions, wired to the editor. */
-const EditorToolbar: Component<{ editor: WorkflowEditor; onConnect: () => void }> = (props) => (
+const EditorToolbar: Component<{ editor: WorkflowEditor }> = (props) => (
   <WorkflowToolbar
     enabled={props.editor.enabled()}
     dirty={props.editor.dirty()}
@@ -223,9 +221,6 @@ const EditorToolbar: Component<{ editor: WorkflowEditor; onConnect: () => void }
     issues={props.editor.issues()}
     onSave={props.editor.save}
     onDiscard={props.editor.discard}
-    onToggle={props.editor.toggle}
-    onTemplate={props.editor.applyPrivacyTemplate}
-    onConnect={props.onConnect}
     onIssue={props.editor.select}
   />
 );
@@ -239,19 +234,17 @@ const Workflow: Component = () => {
   const catalog = createCatalog(agentName);
   const picker = createStepPicker(editor);
   const [testOpen, setTestOpen] = createSignal(false);
-  const [clientOpen, setClientOpen] = createSignal(false);
 
   // A new request reached the gateway: show it in the recent list.
   createEffect(on(messagePing, () => editor.refetchRuns(), { defer: true }));
 
   return (
     <div class="wf-page">
-      <Title>Workflow | Manifest</Title>
       <Show
         when={!editor.state.error}
         fallback={<ErrorState error={editor.state.error} onRetry={editor.refetch} />}
       >
-        <EditorToolbar editor={editor} onConnect={() => setClientOpen(true)} />
+        <EditorToolbar editor={editor} />
         <Workspace
           editor={editor}
           catalog={catalog}
@@ -266,11 +259,6 @@ const Workflow: Component = () => {
           onSelect={editor.showRun}
           onRefresh={() => editor.refetchRuns()}
         />
-      </Show>
-      <Show when={clientOpen() && editor.draft()}>
-        {(definition) => (
-          <WorkflowClientModal definition={definition()} onClose={() => setClientOpen(false)} />
-        )}
       </Show>
       <StepPickerModal
         agentName={agentName()}

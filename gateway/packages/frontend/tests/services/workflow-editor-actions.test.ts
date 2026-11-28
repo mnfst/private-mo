@@ -75,17 +75,26 @@ describe('createWorkflowEditor: saving, testing and runs', () => {
     mockGetWorkflowRuns.mockResolvedValue([RUN]);
   });
 
-  it('saves the draft with its current on/off state', async () => {
+  it('saves a complete draft switched on', async () => {
     const saved = state({ definition: { ...createDefaultWorkflow(ROUTE), start: 'request' } });
     mockSaveWorkflow.mockResolvedValue(saved);
     const { editor } = await setup('a');
     editor.change('standard', { label: 'Renamed' });
     await editor.save();
-    expect(mockSaveWorkflow).toHaveBeenCalledWith('a', expect.any(Object), false);
+    expect(mockSaveWorkflow).toHaveBeenCalledWith('a', expect.any(Object), true);
     expect(mockSaveWorkflow.mock.calls[0][1].nodes[1].label).toBe('Renamed');
     expect(editor.draft()).toEqual(saved.definition);
     expect(editor.busy()).toBeNull();
-    expect(mockToastSuccess).toHaveBeenCalledWith('Workflow saved');
+    expect(mockToastSuccess).toHaveBeenCalledWith('Workflow saved and running');
+  });
+
+  it('saves an unfinished draft switched off', async () => {
+    mockSaveWorkflow.mockResolvedValue(state());
+    const { editor } = await setup('a');
+    editor.change('standard', { route: null });
+    await editor.save();
+    expect(mockSaveWorkflow).toHaveBeenCalledWith('a', expect.any(Object), false);
+    expect(mockToastSuccess).toHaveBeenCalledWith('Workflow saved, not running yet');
   });
 
   it('ignores a second save while one is running', async () => {

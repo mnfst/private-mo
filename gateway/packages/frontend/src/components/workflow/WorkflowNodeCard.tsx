@@ -5,16 +5,11 @@ import {
   type WorkflowNodeType,
   type WorkflowTraceStep,
 } from 'manifest-shared';
-import type { AvailableModel, CustomProviderData } from '../../services/api.js';
-import {
-  NODE_KIND_LABELS,
-  nodeSummary,
-  stepFailed,
-  stepOutcome,
-} from '../../services/workflow-display.js';
+import type { CustomProviderData } from '../../services/api.js';
+import { NODE_KIND_LABELS, stepFailed, stepOutcome } from '../../services/workflow-display.js';
 import { portOffset, type LayoutItem } from '../../services/workflow-layout.js';
 import { routeIcon } from './RouteLabel.js';
-import { IconAlert, IconBranch, IconCheck, IconRequest, IconShield, IconTag } from './icons.js';
+import { IconAlert, IconBranch, IconCheck, IconRequest, IconShield } from './icons.js';
 
 interface Props {
   node: WorkflowNode;
@@ -23,7 +18,6 @@ interface Props {
   issues: number;
   traced: boolean;
   step?: WorkflowTraceStep;
-  models: AvailableModel[];
   customProviders: CustomProviderData[];
   onSelect: (id: string) => void;
 }
@@ -38,33 +32,12 @@ function nodeTitle(node: WorkflowNode): string {
   return node.label || NODE_KIND_LABELS[node.type];
 }
 
-/** Name, one-line summary and, for a model, the marks it returns. */
-const NodeText: Component<{ node: WorkflowNode; models: AvailableModel[] }> = (props) => {
-  const metadata = () =>
-    props.node.type === 'inference' ? Object.entries(props.node.metadata) : [];
-  const needsModel = () =>
-    (props.node.type === 'inference' || props.node.type === 'classifier') && !props.node.route;
-  return (
-    <span class="wf-node__text">
-      <span class="wf-node__title">{nodeTitle(props.node)}</span>
-      <span class="wf-node__sub" classList={{ 'wf-node__sub--todo': needsModel() }}>
-        {nodeSummary(props.node, props.models)}
-      </span>
-      <Show when={metadata().length > 0}>
-        <span class="wf-node__tags">
-          <For each={metadata()}>
-            {([key, value]) => (
-              <span class="wf-node__tag">
-                <IconTag size={10} />
-                {key}={value}
-              </span>
-            )}
-          </For>
-        </span>
-      </Show>
-    </span>
-  );
-};
+/** The step name only: details live in the side drawer. */
+const NodeText: Component<{ node: WorkflowNode }> = (props) => (
+  <span class="wf-node__text">
+    <span class="wf-node__title">{nodeTitle(props.node)}</span>
+  </span>
+);
 
 /** The dots connectors attach to: one in, one per output. */
 const NodeHandles: Component<{ node: WorkflowNode }> = (props) => (
@@ -133,6 +106,9 @@ const WorkflowNodeCard: Component<Props> = (props) => {
         'wf-node--selected': props.selected,
         'wf-node--traced': props.traced,
         'wf-node--issue': props.issues > 0,
+        // The model that answers private requests: drawn in the private color.
+        'wf-node--private':
+          props.node.type === 'inference' && props.node.metadata.private === 'true',
       }}
       style={{
         left: `${props.item.x}px`,
@@ -149,7 +125,7 @@ const WorkflowNodeCard: Component<Props> = (props) => {
       }}
     >
       <span class="wf-node__tile">{tile()}</span>
-      <NodeText node={props.node} models={props.models} />
+      <NodeText node={props.node} />
       <NodeHandles node={props.node} />
       <NodeStatus issues={props.issues} traced={props.traced} step={props.step} />
     </button>

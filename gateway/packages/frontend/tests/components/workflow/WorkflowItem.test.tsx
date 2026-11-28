@@ -24,7 +24,6 @@ function renderItem(item: LayoutItem, highlight = empty, definition = privacy())
         issues={workflowIssues(definition)}
         highlight={highlight}
         steps={[traceStep({ detail: { score: 0.7 } })]}
-        models={[]}
         customProviders={[]}
         onSelect={onSelect}
         onOpenAdd={onOpenAdd}

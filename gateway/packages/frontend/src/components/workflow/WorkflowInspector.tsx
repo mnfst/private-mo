@@ -1,4 +1,5 @@
-import { For, Match, Show, Switch, type Component, type JSX } from 'solid-js';
+import { type Component, For, type JSX, Match, Show, Switch, onCleanup, onMount } from 'solid-js';
+import { Portal } from 'solid-js/web';
 import {
   WORKFLOW_LIMITS,
   WORKFLOW_PORTS,
@@ -6,7 +7,7 @@ import {
   type WorkflowNode,
 } from 'manifest-shared';
 import type { AvailableModel, CustomProviderData } from '../../services/api.js';
-import { NODE_KIND_HINTS, NODE_KIND_LABELS } from '../../services/workflow-display.js';
+import { NODE_KIND_LABELS } from '../../services/workflow-display.js';
 import { routeIcon } from './RouteLabel.js';
 import WorkflowConditionForm from './WorkflowConditionForm.js';
 import { Field } from './WorkflowFields.js';
@@ -55,7 +56,6 @@ const InspectorHeader: Component<Pick<Props, 'node' | 'customProviders' | 'onClo
     </span>
     <div class="wf-inspector__heading">
       <div class="wf-inspector__kind">{NODE_KIND_LABELS[props.node.type]}</div>
-      <div class="wf-inspector__hint">{NODE_KIND_HINTS[props.node.type]}</div>
     </div>
     <button type="button" class="wf-icon-button" onClick={props.onClose} aria-label="Close">
       <IconClose size={15} />
@@ -115,47 +115,59 @@ const InspectorFooter: Component<Pick<Props, 'node' | 'onSwap' | 'onDelete'>> = 
 };
 
 /** Side panel with the settings of the selected step. */
-const WorkflowInspector: Component<Props> = (props) => (
-  <aside
-    class="wf-inspector wf-overlay"
-    aria-label={`${NODE_KIND_LABELS[props.node.type]} settings`}
-  >
-    <InspectorHeader
-      node={props.node}
-      customProviders={props.customProviders}
-      onClose={props.onClose}
-    />
-    <div class="wf-inspector__body">
-      <Show when={props.issues.length > 0}>
-        <ul class="wf-inspector__issues">
-          <For each={props.issues}>
-            {(issue) => (
-              <li>
-                <IconAlert size={13} />
-                {sentence(issue.message)}
-              </li>
-            )}
-          </For>
-        </ul>
-      </Show>
-      <Show when={props.node.type !== 'start'}>
-        <Field label="Name" for="wf-node-name">
-          <input
-            id="wf-node-name"
-            class="modal-card__input wf-input"
-            type="text"
-            maxLength={WORKFLOW_LIMITS.label}
-            value={props.node.label}
-            onInput={(event) => props.onChange({ label: event.currentTarget.value })}
-          />
-        </Field>
-      </Show>
-      <InspectorForm {...props} />
-    </div>
-    <Show when={props.node.type !== 'start'}>
-      <InspectorFooter node={props.node} onSwap={props.onSwap} onDelete={props.onDelete} />
-    </Show>
-  </aside>
-);
+const WorkflowInspector: Component<Props> = (props) => {
+  // A drawer: Escape closes it, like the backdrop and the close button.
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') props.onClose();
+  };
+  onMount(() => document.addEventListener('keydown', onKey));
+  onCleanup(() => document.removeEventListener('keydown', onKey));
+  return (
+    <Portal>
+      <div class="wf-drawer-backdrop" aria-hidden="true" onClick={props.onClose} />
+      <aside
+        class="wf-inspector wf-overlay"
+        role="dialog"
+        aria-label={`${NODE_KIND_LABELS[props.node.type]} settings`}
+      >
+        <InspectorHeader
+          node={props.node}
+          customProviders={props.customProviders}
+          onClose={props.onClose}
+        />
+        <div class="wf-inspector__body">
+          <Show when={props.issues.length > 0}>
+            <ul class="wf-inspector__issues">
+              <For each={props.issues}>
+                {(issue) => (
+                  <li>
+                    <IconAlert size={13} />
+                    {sentence(issue.message)}
+                  </li>
+                )}
+              </For>
+            </ul>
+          </Show>
+          <Show when={props.node.type !== 'start'}>
+            <Field label="Name" for="wf-node-name">
+              <input
+                id="wf-node-name"
+                class="modal-card__input wf-input"
+                type="text"
+                maxLength={WORKFLOW_LIMITS.label}
+                value={props.node.label}
+                onInput={(event) => props.onChange({ label: event.currentTarget.value })}
+              />
+            </Field>
+          </Show>
+          <InspectorForm {...props} />
+        </div>
+        <Show when={props.node.type !== 'start'}>
+          <InspectorFooter node={props.node} onSwap={props.onSwap} onDelete={props.onDelete} />
+        </Show>
+      </aside>
+    </Portal>
+  );
+};
 
 export default WorkflowInspector;

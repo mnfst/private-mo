@@ -24,7 +24,6 @@ function renderCard(node: WorkflowNode, options: Options = {}) {
       issues={options.issues ?? 0}
       traced={options.traced ?? false}
       step={options.step}
-      models={[availableModel()]}
       customProviders={[]}
       onSelect={onSelect}
     />
@@ -42,13 +41,14 @@ describe('WorkflowNodeCard', () => {
     expect(card.style.left).toBe('10px');
     expect(card.style.top).toBe('20px');
     expect(card.style.width).toBe('224px');
-    expect(card.textContent).toContain('private = true');
+    // Icon and title only: the condition lives in the side drawer.
+    expect(card.textContent).toBe('Already private?');
   });
 
   it('falls back to the kind name when the step has no label', () => {
     renderCard({ ...nodeOf(definition, 'request'), label: '' });
     expect(screen.getByRole('button', { name: 'Request: Request' })).toBeDefined();
-    expect(screen.getByText('Every request')).toBeDefined();
+    expect(screen.queryByText('Every request')).toBeNull();
   });
 
   it('selects the step on click without the click reaching the canvas', () => {
@@ -62,7 +62,6 @@ describe('WorkflowNodeCard', () => {
           selected={false}
           issues={0}
           traced={false}
-          models={[]}
           customProviders={[]}
           onSelect={onSelect}
         />
@@ -73,17 +72,18 @@ describe('WorkflowNodeCard', () => {
     expect(outer).not.toHaveBeenCalled();
   });
 
-  it('shows the chosen model and the marks a model step returns', () => {
+  it('draws the model that answers private requests in the private color', () => {
     const { card } = renderCard(nodeOf(definition, 'private'));
-    expect(card.textContent).toContain('GPT-5');
-    expect(card.querySelector('.wf-node__tag')?.textContent).toBe('private=true');
+    expect(card.textContent).toBe('Private model');
+    expect(card.classList.contains('wf-node--private')).toBe(true);
+    const standard = renderCard(nodeOf(definition, 'standard')).card;
+    expect(standard.classList.contains('wf-node--private')).toBe(false);
   });
 
-  it('flags a model step that has no model yet', () => {
-    const { container } = renderCard(nodeOf(privacy(null), 'standard'));
-    const sub = container.querySelector('.wf-node__sub')!;
-    expect(sub.textContent).toBe('Choose a model');
-    expect(sub.classList.contains('wf-node__sub--todo')).toBe(true);
+  it('flags a step that has no model yet with the warning badge only', () => {
+    const { container } = renderCard(nodeOf(privacy(null), 'standard'), { issues: 1 });
+    expect(container.querySelector('.wf-node__sub')).toBeNull();
+    expect(container.querySelector('.wf-node__badge--issue')).not.toBeNull();
   });
 
   it('draws an input handle, and one output per branch', () => {

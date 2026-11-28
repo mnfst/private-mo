@@ -87,7 +87,6 @@ const CanvasStage: Component<Props & { view: CanvasView; onOpenMenu: OpenMenu }>
                 issues={props.issues}
                 highlight={props.highlight}
                 steps={props.steps}
-                models={props.models}
                 customProviders={props.customProviders}
                 onSelect={props.onSelect}
                 onOpenAdd={(at, target) =>

@@ -1,6 +1,6 @@
 import { For, Show, type Component } from 'solid-js';
 import type { WorkflowIssue } from 'manifest-shared';
-import { IconAlert, IconCode, IconWand } from './icons.js';
+import { IconAlert } from './icons.js';
 
 interface Props {
   enabled: boolean;
@@ -11,67 +11,25 @@ interface Props {
   issues: WorkflowIssue[];
   onSave: () => void;
   onDiscard: () => void;
-  onToggle: () => void;
-  onTemplate: () => void;
-  onConnect: () => void;
   onIssue: (nodeId: string) => void;
 }
 
 const MAX_ISSUES_SHOWN = 3;
 
-const ToolbarHeading: Component<Pick<Props, 'enabled' | 'dirty'>> = (props) => (
+const ToolbarStatus: Component<Pick<Props, 'enabled' | 'dirty'>> = (props) => (
   <div class="wf-toolbar__left">
-    <div class="wf-toolbar__heading">
-      <span class="wf-status" classList={{ 'wf-status--on': props.enabled }}>
-        <span class="wf-status__dot" />
-        {props.enabled ? 'On' : 'Off'}
-      </span>
-      <Show when={props.dirty}>
-        <span class="wf-status wf-status--draft">Unsaved changes</span>
-      </Show>
-    </div>
-    <p class="wf-toolbar__desc">
-      <Show
-        when={props.enabled}
-        fallback="Decide, step by step, which model answers each request. While it is off, requests follow the Routing tab."
-      >
-        Every request to this harness follows these steps. The model named in the request is
-        ignored.
-      </Show>
-    </p>
+    <span class="wf-status" classList={{ 'wf-status--on': props.enabled }}>
+      <span class="wf-status__dot" />
+      {props.enabled ? 'Running' : 'Not running'}
+    </span>
+    <Show when={props.dirty}>
+      <span class="wf-status wf-status--draft">Unsaved changes</span>
+    </Show>
   </div>
-);
-
-const ActiveSwitch: Component<Pick<Props, 'enabled' | 'saving' | 'onToggle'>> = (props) => (
-  <span class="wf-toolbar__switch">
-    <span id="wf-active-label">Active</span>
-    <button
-      type="button"
-      class="settings-switch"
-      classList={{ 'settings-switch--on': props.enabled }}
-      role="switch"
-      aria-checked={props.enabled}
-      aria-labelledby="wf-active-label"
-      disabled={props.saving}
-      onClick={props.onToggle}
-    >
-      <span class="settings-switch__track">
-        <span class="settings-switch__thumb" />
-      </span>
-    </button>
-  </span>
 );
 
 const ToolbarActions: Component<Props> = (props) => (
   <div class="wf-toolbar__right">
-    <button type="button" class="btn btn--ghost btn--sm" onClick={props.onConnect}>
-      <IconCode size={14} />
-      <span>Connect your app</span>
-    </button>
-    <button type="button" class="btn btn--ghost btn--sm" onClick={props.onTemplate}>
-      <IconWand size={14} />
-      <span>Privacy template</span>
-    </button>
     <Show when={props.dirty && props.saved}>
       <button type="button" class="btn btn--ghost btn--sm" onClick={props.onDiscard}>
         Discard
@@ -86,15 +44,14 @@ const ToolbarActions: Component<Props> = (props) => (
     >
       {props.saving ? 'Saving…' : 'Save'}
     </button>
-    <ActiveSwitch enabled={props.enabled} saving={props.saving} onToggle={props.onToggle} />
   </div>
 );
 
-/** What is left to finish before the workflow can be switched on. */
+/** What is left to finish before the workflow can run. */
 const IssuesBar: Component<Pick<Props, 'issues' | 'onIssue'>> = (props) => (
   <div class="wf-issues" role="status">
     <IconAlert size={15} />
-    <span class="wf-issues__label">To finish before switching on:</span>
+    <span class="wf-issues__label">To finish:</span>
     <For each={props.issues.slice(0, MAX_ISSUES_SHOWN)}>
       {(issue) => (
         <button type="button" class="wf-issues__item" onClick={() => props.onIssue(issue.nodeId)}>
@@ -108,11 +65,11 @@ const IssuesBar: Component<Pick<Props, 'issues' | 'onIssue'>> = (props) => (
   </div>
 );
 
-/** Title, status and actions above the canvas, plus what is left to finish. */
+/** Status and Save above the canvas, plus what is left to finish. */
 const WorkflowToolbar: Component<Props> = (props) => (
   <>
     <header class="wf-toolbar">
-      <ToolbarHeading enabled={props.enabled} dirty={props.dirty} />
+      <ToolbarStatus enabled={props.enabled} dirty={props.dirty} />
       <ToolbarActions {...props} />
     </header>
     <Show when={props.issues.length > 0}>
