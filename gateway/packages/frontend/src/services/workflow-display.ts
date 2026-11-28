@@ -19,7 +19,7 @@ export const NODE_KIND_LABELS: Record<WorkflowNodeType, string> = {
 export const NODE_KIND_HINTS: Record<WorkflowNodeType, string> = {
   start: 'Every request sent to this harness starts here.',
   condition: 'Take one branch or the other, based on what the request carries.',
-  classifier: 'Ask a model a yes/no question about the last user message.',
+  classifier: 'Ask a model yes/no questions about the last user message.',
   inference: 'The model that answers the request.',
 };
 

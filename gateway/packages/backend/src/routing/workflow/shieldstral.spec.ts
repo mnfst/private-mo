@@ -33,7 +33,7 @@ describe('buildClassifierRequest', () => {
           content:
             '<Instruct>: You are a strict privacy reviewer.\n\n' +
             '<Query>: Is this a private matter?\n\n' +
-            '<Document>: [User] My test results came back',
+            '<Document>: My test results came back',
         },
       ],
       max_tokens: 1,
