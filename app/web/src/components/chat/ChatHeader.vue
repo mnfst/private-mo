@@ -24,29 +24,13 @@ const modeStore = useModeStore();
       </div>
 
       <div
-        class="pointer-events-auto absolute left-1/2 flex h-header-pill-h min-w-header-pill-w -translate-x-1/2 items-center justify-between rounded-full bg-bubble-bot px-pill-inset shadow-floating transition-colors duration-700"
+        class="pointer-events-auto absolute left-1/2 flex h-header-pill-h w-header-pill-w -translate-x-1/2 items-center justify-between rounded-full bg-bubble-bot px-pill-inset shadow-floating transition-colors duration-700"
       >
         <span
-          class="block size-header-segment shrink-0 rounded-full shadow-raised"
+          class="block size-header-segment rounded-full shadow-raised"
           :title="modeStore.isPrivate ? 'Private mode' : 'Mo'"
         >
           <MascotAvatar :mode="modeStore.isPrivate ? 'private' : 'default'" />
-        </span>
-        <!-- Private mode: a label slides out right of the mascot. -->
-        <span
-          class="grid transition-[grid-template-columns] duration-500 ease-out"
-          :class="modeStore.isPrivate ? 'grid-cols-[1fr]' : 'grid-cols-[0fr]'"
-          :aria-hidden="!modeStore.isPrivate"
-        >
-          <span class="overflow-hidden">
-            <span
-              class="flex items-center gap-1.5 whitespace-nowrap pr-1 pl-2.5 text-body font-semibold text-primary"
-              role="status"
-            >
-              <Lock class="size-icon-sm" :stroke-width="2.4" />
-              Private chat
-            </span>
-          </span>
         </span>
         <button
           type="button"
@@ -58,6 +42,18 @@ const modeStore = useModeStore();
           <SquarePen class="size-icon" :stroke-width="1.8" />
         </button>
       </div>
+
+      <!-- Private mode: a plain label right of the pill. -->
+      <Transition name="fade">
+        <span
+          v-if="modeStore.isPrivate"
+          class="absolute left-[calc(50%+var(--spacing-header-pill-w)/2+var(--spacing)*2)] flex items-center gap-1.5 whitespace-nowrap text-body font-semibold text-primary"
+          role="status"
+        >
+          <Lock class="size-icon-sm" :stroke-width="2.4" />
+          Private chat
+        </span>
+      </Transition>
 
       <div class="pointer-events-auto flex min-w-floating justify-end">
         <button
