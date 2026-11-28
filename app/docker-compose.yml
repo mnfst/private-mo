@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: privatemo
+      POSTGRES_PASSWORD: privatemo
+      POSTGRES_DB: privatemo
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    depends_on:
+      - db
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://privatemo:privatemo@db:5432/privatemo
+    ports:
+      - "3001:3001"
+    profiles: ["full"]
+
+volumes:
+  pgdata:

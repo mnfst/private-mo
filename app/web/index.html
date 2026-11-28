@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Private Mo</title>
+  </head>
+  <body>
+    <!-- Avoids a light flash when a private session is restored after a reload. -->
+    <script>
+      try {
+        if (sessionStorage.getItem('pmo:private-session')) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
