@@ -26,16 +26,9 @@ const baseProps = {
   onToggle: vi.fn(),
 };
 
-const renderTab = (
-  subs: ProviderDef[],
-  overrides: Partial<typeof baseProps> = {},
-) =>
+const renderTab = (subs: ProviderDef[], overrides: Partial<typeof baseProps> = {}) =>
   render(() => (
-    <ProviderSubscriptionTab
-      {...baseProps}
-      {...overrides}
-      subscriptionProviders={subs}
-    />
+    <ProviderSubscriptionTab {...baseProps} {...overrides} subscriptionProviders={subs} />
   ));
 
 describe('ProviderSubscriptionTab', () => {
@@ -80,10 +73,10 @@ describe('ProviderSubscriptionTab', () => {
   ])('opens detail view when provider has %s', (_, extra) => {
     const onOpenDetail = vi.fn();
     const onToggle = vi.fn();
-    const { container } = renderTab(
-      [provider({ id: 'dv', name: 'DV', ...extra })],
-      { onOpenDetail, onToggle },
-    );
+    const { container } = renderTab([provider({ id: 'dv', name: 'DV', ...extra })], {
+      onOpenDetail,
+      onToggle,
+    });
     fireEvent.click(container.querySelector('button.provider-toggle') as HTMLButtonElement);
     expect(onOpenDetail).toHaveBeenCalledWith('dv', 'subscription');
     expect(onToggle).not.toHaveBeenCalled();
@@ -151,10 +144,10 @@ describe('ProviderSubscriptionTab', () => {
   it('uses isSubscriptionConnected for providers with no auth mode (undefined)', () => {
     const isSubscriptionWithToken = vi.fn(() => false);
     const isSubscriptionConnected = vi.fn(() => false);
-    renderTab(
-      [provider({ id: 'plain2', name: 'Plain2' })],
-      { isSubscriptionWithToken, isSubscriptionConnected },
-    );
+    renderTab([provider({ id: 'plain2', name: 'Plain2' })], {
+      isSubscriptionWithToken,
+      isSubscriptionConnected,
+    });
     expect(isSubscriptionConnected).toHaveBeenCalledWith('plain2');
     expect(isSubscriptionWithToken).not.toHaveBeenCalled();
   });

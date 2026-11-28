@@ -249,7 +249,7 @@
 }
 
 .provider-toggle__switch--on {
-  background: hsl(var(--success));
+  background: hsl(var(--primary));
 }
 
 .provider-toggle__switch-thumb {

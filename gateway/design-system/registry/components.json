@@ -4,134 +4,185 @@
   "tokens": {
     "chart": {
       "--bar-input": {
-        "light": "178 75% 34%",
-        "dark": "178 70% 40%"
+        "light": "241 87% 65%",
+        "dark": "242 100% 77%"
       },
       "--bar-output": {
-        "light": "178 55% 72%",
-        "dark": "178 50% 70%"
+        "light": "241 89% 82%",
+        "dark": "242 44% 50%"
       },
       "--bar-output-axis": {
-        "light": "178 55% 48%",
-        "dark": "178 50% 55%"
+        "light": "241 60% 60%",
+        "dark": "242 60% 70%"
       },
       "--chart-1": {
-        "light": "178 75% 44%",
-        "dark": "178 70% 50%"
+        "light": "241 87% 65%",
+        "dark": "242 100% 77%"
       },
       "--chart-2": {
-        "light": "197 37% 24%",
-        "dark": "197 50% 55%"
+        "light": "238 56% 42%",
+        "dark": "241 87% 65%"
       },
       "--chart-3": {
-        "light": "167 70% 48%",
-        "dark": "167 70% 55%"
+        "light": "241 89% 82%",
+        "dark": "242 44% 50%"
       },
       "--chart-4": {
-        "light": "349 52% 61%",
-        "dark": "349 52% 65%"
+        "light": "351 56% 49%",
+        "dark": "352 100% 77%"
       },
       "--chart-5": {
-        "light": "43 96% 56%",
-        "dark": "43 96% 65%"
+        "light": "38 92% 50%",
+        "dark": "38 92% 60%"
       }
     },
     "color": {
       "--accent": {
-        "light": "40 33% 93%",
-        "dark": "0 0% 15%"
+        "light": "221 73% 96%",
+        "dark": "237 39% 19%"
       },
       "--accent-foreground": {
-        "light": "222.2 47.4% 11.2%",
-        "dark": "0 0% 93%"
+        "light": "241 87% 65%",
+        "dark": "242 100% 77%"
+      },
+      "--backdrop": {
+        "light": "rgb(40 40 48 / 0.2)"
       },
       "--background": {
-        "light": "45 49% 97%",
-        "dark": "0 0% 9%"
+        "light": "220 82% 98%",
+        "dark": "238 40% 12%"
       },
       "--border": {
-        "light": "36 25% 88%",
-        "dark": "0 0% 18%"
+        "light": "222 52% 94%",
+        "dark": "236 35% 25%"
       },
       "--card": {
-        "light": "44 60% 99%",
-        "dark": "0 0% 11%"
+        "light": "216 100% 99%",
+        "dark": "236 41% 16%"
       },
       "--card-foreground": {
-        "light": "222.2 84% 4.9%",
-        "dark": "0 0% 93%"
+        "light": "240 8% 17%",
+        "dark": "232 65% 95%"
       },
       "--destructive": {
-        "light": "0 84.2% 60.2%",
-        "dark": "0 80% 62%"
+        "light": "351 56% 49%",
+        "dark": "352 100% 77%"
       },
       "--destructive-foreground": {
-        "light": "45 30% 97%",
-        "dark": "0 0% 93%"
+        "light": "0 0% 100%",
+        "dark": "238 40% 12%"
+      },
+      "--divider": {
+        "light": "222 54% 91%",
+        "dark": "236 34% 26%"
       },
       "--foreground": {
-        "light": "222.2 84% 4.9%",
-        "dark": "0 0% 93%"
+        "light": "240 8% 17%",
+        "dark": "232 65% 95%"
+      },
+      "--icon-grey": {
+        "light": "228 12% 56%",
+        "dark": "232 22% 68%"
       },
       "--input": {
-        "light": "36 25% 88%",
-        "dark": "0 0% 18%"
+        "light": "224 48% 91%",
+        "dark": "237 37% 28%"
+      },
+      "--letter-spacing": {
+        "light": "-0.028em"
       },
       "--muted": {
-        "light": "40 33% 93%",
-        "dark": "0 0% 15%"
+        "light": "221 73% 96%",
+        "dark": "237 39% 19%"
       },
       "--muted-foreground": {
-        "light": "215 13% 34%",
-        "dark": "0 0% 55%"
+        "light": "233 8% 43%",
+        "dark": "233 22% 70%"
       },
       "--popover": {
-        "light": "44 60% 99%",
-        "dark": "0 0% 11%"
+        "light": "0 0% 100%",
+        "dark": "237 39% 20%"
       },
       "--popover-foreground": {
-        "light": "222.2 84% 4.9%",
-        "dark": "0 0% 93%"
+        "light": "240 8% 17%",
+        "dark": "232 65% 95%"
       },
       "--primary": {
-        "light": "222.2 47.4% 11.2%",
-        "dark": "0 0% 93%"
+        "light": "241 87% 65%",
+        "dark": "242 100% 77%"
       },
       "--primary-foreground": {
-        "light": "45 30% 97%",
-        "dark": "0 0% 9%"
+        "light": "0 0% 100%",
+        "dark": "238 40% 12%"
+      },
+      "--private": {
+        "light": "238 56% 42%",
+        "dark": "241 87% 65%"
+      },
+      "--private-foreground": {
+        "light": "0 0% 100%",
+        "dark": "0 0% 100%"
       },
       "--ring": {
-        "light": "222.2 84% 4.9%",
-        "dark": "0 0% 60%"
+        "light": "241 87% 65%",
+        "dark": "242 100% 77%"
       },
       "--secondary": {
-        "light": "40 33% 93%",
-        "dark": "0 0% 15%"
+        "light": "221 73% 96%",
+        "dark": "237 39% 19%"
       },
       "--secondary-foreground": {
-        "light": "222.2 47.4% 11.2%",
-        "dark": "0 0% 93%"
+        "light": "240 8% 17%",
+        "dark": "232 65% 95%"
+      },
+      "--size-button": {
+        "light": "40px"
+      },
+      "--size-button-sm": {
+        "light": "32px"
+      },
+      "--size-icon-button": {
+        "light": "38px"
       },
       "--success": {
-        "light": "178 75% 44%",
+        "light": "178 75% 34%",
         "dark": "178 70% 50%"
       },
       "--success-foreground": {
         "light": "0 0% 100%",
         "dark": "0 0% 100%"
       },
+      "--surface": {
+        "light": "0 0% 100%",
+        "dark": "236 41% 16%"
+      },
+      "--surface-tint": {
+        "light": "221 73% 96%",
+        "dark": "237 39% 19%"
+      },
+      "--text-default": {
+        "light": "235 8% 30%",
+        "dark": "233 32% 84%"
+      },
+      "--text-placeholder": {
+        "light": "228 17% 67%",
+        "dark": "232 18% 56%"
+      },
+      "--text-subtle": {
+        "light": "236 6% 49%",
+        "dark": "233 22% 70%"
+      },
       "--warning": {
         "light": "38 92% 50%",
-        "dark": "38 92% 50%"
+        "dark": "38 92% 60%"
       }
     },
     "font": {
       "--font-family": {
-        "light": "'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+        "light": "'Alan Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
       },
       "--font-heading": {
-        "light": "'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+        "light": "'Alan Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
       },
       "--font-mono": {
         "light": "'JetBrains Mono', 'SF Mono', ui-monospace, monospace"
@@ -154,14 +205,26 @@
       "--font-size-base": {
         "light": "0.9375rem"
       },
+      "--font-size-card-title": {
+        "light": "1.0625rem"
+      },
       "--font-size-lg": {
         "light": "1.125rem"
       },
       "--font-size-md": {
         "light": "1rem"
       },
+      "--font-size-meta": {
+        "light": "0.8125rem"
+      },
+      "--font-size-section": {
+        "light": "1.375rem"
+      },
       "--font-size-sm": {
         "light": "0.875rem"
+      },
+      "--font-size-title": {
+        "light": "1.5625rem"
       },
       "--font-size-xl": {
         "light": "1.5rem"
@@ -170,18 +233,24 @@
         "light": "0.75rem"
       },
       "--tooltip-font-size": {
-        "light": "var(--font-size-sm)"
+        "light": "var(--font-size-meta)"
       }
     },
     "gap": {
       "--gap-2xl": {
         "light": "48px"
       },
+      "--gap-card": {
+        "light": "14px"
+      },
       "--gap-lg": {
         "light": "24px"
       },
       "--gap-md": {
         "light": "16px"
+      },
+      "--gap-section": {
+        "light": "40px"
       },
       "--gap-sm": {
         "light": "8px"
@@ -198,72 +267,87 @@
         "light": "48px"
       },
       "--sidebar-width": {
-        "light": "230px"
+        "light": "248px"
       }
     },
     "radius": {
       "--radius": {
-        "light": "0.5rem"
+        "light": "16px"
+      },
+      "--radius-card": {
+        "light": "24px"
+      },
+      "--radius-icon-button": {
+        "light": "12px"
       },
       "--radius-pill": {
         "light": "9999px"
       },
+      "--radius-popover": {
+        "light": "16px"
+      },
       "--radius-sm": {
-        "light": "0.375rem"
+        "light": "12px"
       }
     },
     "shadow": {
       "--card-shadow": {
-        "light": "rgba(0, 0, 0, 0.06) 0px 0px 0px 1px, rgba(0, 0, 0, 0.03) 0px 2px 6px 0px"
+        "light": "0 0 0 1px hsl(var(--border))"
       },
       "--card-shadow-hover": {
-        "light": "rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px"
+        "light": "0 0 0 1px hsl(var(--input))"
+      },
+      "--shadow-floating": {
+        "light": "0 2px 10px rgb(40 40 48 / 0.06)"
       },
       "--shadow-lg": {
-        "light": "0 8px 28px rgb(0 0 0 / 0.18)"
+        "light": "0 8px 28px rgb(40 40 48 / 0.14)"
       },
       "--shadow-md": {
-        "light": "0 4px 12px rgb(0 0 0 / 0.08)"
+        "light": "0 4px 16px rgb(40 40 48 / 0.08)"
       },
       "--shadow-ring": {
-        "light": "0 0 0 1px rgb(0 0 0 / 0.08)"
+        "light": "0 0 0 1px hsl(var(--border))"
       },
       "--shadow-sm": {
-        "light": "0 1px 2px rgb(0 0 0 / 0.06)"
+        "light": "var(--shadow-floating)"
       }
     },
     "sidebar": {
       "--sidebar-accent": {
-        "light": "40 28% 93%",
-        "dark": "0 0% 14%"
+        "light": "221 73% 96%",
+        "dark": "237 39% 19%"
       },
       "--sidebar-accent-foreground": {
-        "light": "240 5.9% 10%",
-        "dark": "0 0% 93%"
+        "light": "241 87% 65%",
+        "dark": "242 100% 77%"
       },
       "--sidebar-background": {
-        "light": "43 38% 95%",
-        "dark": "0 0% 7%"
+        "light": "0 0% 100%",
+        "dark": "236 41% 16%"
       },
       "--sidebar-border": {
-        "light": "36 20% 89%",
-        "dark": "0 0% 18%"
+        "light": "222 52% 94%",
+        "dark": "236 35% 25%"
       },
       "--sidebar-foreground": {
-        "light": "240 5.3% 26.1%",
-        "dark": "0 0% 93%"
+        "light": "235 8% 30%",
+        "dark": "233 32% 84%"
+      },
+      "--sidebar-inset": {
+        "light": "12px"
       },
       "--sidebar-primary": {
-        "light": "240 5.9% 10%",
-        "dark": "0 0% 93%"
+        "light": "241 87% 65%",
+        "dark": "242 100% 77%"
       },
       "--sidebar-primary-foreground": {
-        "light": "45 30% 97%",
-        "dark": "0 0% 9%"
+        "light": "0 0% 100%",
+        "dark": "238 40% 12%"
       },
       "--sidebar-ring": {
-        "light": "217.2 91.2% 59.8%",
-        "dark": "0 0% 60%"
+        "light": "241 87% 65%",
+        "dark": "242 100% 77%"
       }
     },
     "transition": {
@@ -272,6 +356,9 @@
       },
       "--transition-fast": {
         "light": "150ms cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "--transition-reveal": {
+        "light": "260ms ease-out"
       }
     },
     "z-index": {
@@ -368,7 +455,6 @@
         "active"
       ],
       "files": [
-        "controls.css",
         "theme.css"
       ]
     },
@@ -791,6 +877,7 @@
         "layout.css",
         "limits.css",
         "modals.css",
+        "privacy-overview.css",
         "routing-providers.css",
         "routing.css",
         "skeleton.css",
@@ -1108,6 +1195,7 @@
         "routing-providers.css",
         "routing.css",
         "syntax-highlight.css",
+        "theme.css",
         "tokens.css",
         "welcome.css",
         "wizard.css",
@@ -1818,6 +1906,14 @@
         "syntax-highlight.css"
       ]
     },
+    "incognito-icon": {
+      "classes": [
+        "incognito-icon"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
     "info-card": {
       "classes": [
         "info-card__content",
@@ -1953,6 +2049,14 @@
       "files": [
         "layout.css",
         "theme.css"
+      ]
+    },
+    "mascot-avatar": {
+      "classes": [
+        "mascot-avatar"
+      ],
+      "files": [
+        "privacy-overview.css"
       ]
     },
     "masked-key": {
@@ -2290,6 +2394,14 @@
         "data.css"
       ]
     },
+    "nav-icon": {
+      "classes": [
+        "nav-icon"
+      ],
+      "files": [
+        "theme.css"
+      ]
+    },
     "no-connections-prompt": {
       "classes": [
         "no-connections-prompt",
@@ -2447,6 +2559,14 @@
         "analytics-overview.css",
         "connection-detail.css",
         "layout.css",
+        "theme.css"
+      ]
+    },
+    "page-title": {
+      "classes": [
+        "page-title"
+      ],
+      "files": [
         "theme.css"
       ]
     },
@@ -2690,6 +2810,137 @@
       ],
       "files": [
         "playground.css"
+      ]
+    },
+    "po-banner": {
+      "classes": [
+        "po-banner"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-card": {
+      "classes": [
+        "po-card"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-card-title": {
+      "classes": [
+        "po-card-title"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-decisions": {
+      "classes": [
+        "po-decisions",
+        "po-decisions__link",
+        "po-decisions__muted",
+        "po-decisions__reason",
+        "po-decisions__row"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-empty-state": {
+      "classes": [
+        "po-empty-state",
+        "po-empty-state__mascot",
+        "po-empty-state__text",
+        "po-empty-state__title"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-overview-row": {
+      "classes": [
+        "po-overview-row"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-question-bars": {
+      "classes": [
+        "po-question-bars",
+        "po-question-bars__count",
+        "po-question-bars__fill",
+        "po-question-bars__row",
+        "po-question-bars__track"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-route-badge": {
+      "classes": [
+        "po-route-badge",
+        "po-route-badge--private"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-segmented": {
+      "classes": [
+        "po-segmented",
+        "po-segmented__item",
+        "po-segmented__item--active"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-stat": {
+      "classes": [
+        "po-stat",
+        "po-stat__hint",
+        "po-stat__label",
+        "po-stat__value",
+        "po-stat__value--danger",
+        "po-stat__value--private"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-stat-grid": {
+      "classes": [
+        "po-stat-grid"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "privacy-chart": {
+      "classes": [
+        "privacy-chart",
+        "privacy-chart__axis",
+        "privacy-chart__key",
+        "privacy-chart__key--normal",
+        "privacy-chart__key--private",
+        "privacy-chart__legend",
+        "privacy-chart__line",
+        "privacy-chart__line--normal",
+        "privacy-chart__line--private"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "privacy-overview": {
+      "classes": [
+        "privacy-overview"
+      ],
+      "files": [
+        "privacy-overview.css"
       ]
     },
     "pro-range-badge": {
@@ -3391,19 +3642,6 @@
         "theme.css"
       ]
     },
-    "services-modal": {
-      "classes": [
-        "services-modal",
-        "services-modal__contact",
-        "services-modal__list",
-        "services-modal__offer",
-        "services-modal__sent",
-        "services-modal__textarea"
-      ],
-      "files": [
-        "modals.css"
-      ]
-    },
     "settings-card": {
       "classes": [
         "settings-card",
@@ -3622,31 +3860,32 @@
       "classes": [
         "sidebar",
         "sidebar--mobile-open",
-        "sidebar__badge",
         "sidebar__feedback",
         "sidebar__feedback-hint",
         "sidebar__feedback-title",
         "sidebar__footer",
         "sidebar__link",
         "sidebar__link--disabled",
-        "sidebar__link-row",
         "sidebar__logo",
-        "sidebar__logo-dot",
-        "sidebar__section-add",
-        "sidebar__section-label",
+        "sidebar__logo-img",
+        "sidebar__logo-img--dark",
+        "sidebar__logo-img--light",
+        "sidebar__nav",
         "sidebar__spacer"
       ],
       "files": [
-        "controls.css",
         "theme.css"
       ]
     },
-    "sidebar-services": {
+    "sidebar-status": {
       "classes": [
-        "sidebar-services"
+        "sidebar-status",
+        "sidebar-status__dot",
+        "sidebar-status__dot--ok",
+        "sidebar-status__row"
       ],
       "files": [
-        "modals.css"
+        "theme.css"
       ]
     },
     "sidebar-upgrade": {
@@ -4163,6 +4402,22 @@
         "modals.css"
       ]
     },
+    "user-menu": {
+      "classes": [
+        "user-menu",
+        "user-menu__avatar",
+        "user-menu__dropdown",
+        "user-menu__email",
+        "user-menu__identity",
+        "user-menu__item",
+        "user-menu__item--danger",
+        "user-menu__name",
+        "user-menu__trigger"
+      ],
+      "files": [
+        "theme.css"
+      ]
+    },
     "version-indicator": {
       "classes": [
         "version-indicator",
@@ -4559,6 +4814,14 @@
         "workflow-inspector.css"
       ]
     },
+    "wf-question": {
+      "classes": [
+        "wf-question"
+      ],
+      "files": [
+        "workflow-inspector.css"
+      ]
+    },
     "wf-range": {
       "classes": [
         "wf-range"
@@ -4797,6 +5060,20 @@
       "line": 106
     },
     {
+      "selector": ".privacy-chart__legend",
+      "prop": "justify-content",
+      "value": "flex-start",
+      "file": "privacy-overview.css",
+      "line": 123
+    },
+    {
+      "selector": ".privacy-chart__legend",
+      "prop": "color",
+      "value": "hsl(var(--muted-foreground))",
+      "file": "privacy-overview.css",
+      "line": 125
+    },
+    {
       "selector": ".request-tool",
       "prop": "border",
       "value": "1px solid hsl(36 80% 50% / 0.24)",
@@ -4829,154 +5106,154 @@
       "prop": "box-shadow",
       "value": "rgba(0, 0, 0, 0.08) 0px 0px 0px 1px",
       "file": "theme.css",
-      "line": 196
+      "line": 206
     },
     {
       "selector": ".trend--up",
       "prop": "color",
       "value": "hsl(var(--success))",
       "file": "theme.css",
-      "line": 237
+      "line": 247
     },
     {
       "selector": ".trend--up",
       "prop": "background",
       "value": "hsl(var(--success) / 0.1)",
       "file": "theme.css",
-      "line": 238
+      "line": 248
     },
     {
       "selector": ".trend--down",
       "prop": "color",
       "value": "hsl(var(--destructive))",
       "file": "theme.css",
-      "line": 242
+      "line": 252
     },
     {
       "selector": ".trend--down",
       "prop": "background",
       "value": "hsl(var(--destructive) / 0.1)",
       "file": "theme.css",
-      "line": 243
+      "line": 253
     },
     {
       "selector": ".panel",
       "prop": "box-shadow",
       "value": "rgba(0, 0, 0, 0.08) 0px 0px 0px 1px",
       "file": "theme.css",
-      "line": 268
+      "line": 278
     },
     {
       "selector": ".chart-card",
       "prop": "box-shadow",
       "value": "rgba(0, 0, 0, 0.08) 0px 0px 0px 1px",
       "file": "theme.css",
-      "line": 284
+      "line": 294
     },
     {
       "selector": ".chart-card__header",
       "prop": "align-items",
       "value": "flex-end",
       "file": "theme.css",
-      "line": 290
+      "line": 300
     },
     {
       "selector": ".chart-card__value-row",
       "prop": "align-items",
       "value": "baseline",
       "file": "theme.css",
-      "line": 322
+      "line": 332
     },
     {
       "selector": ".feed-item",
       "prop": "align-items",
       "value": "center",
       "file": "theme.css",
-      "line": 586
+      "line": 596
     },
     {
       "selector": ".feed-item",
       "prop": "gap",
       "value": "var(--gap-md)",
       "file": "theme.css",
-      "line": 587
+      "line": 597
     },
     {
       "selector": ".feed-item",
       "prop": "padding",
       "value": "10px 0",
       "file": "theme.css",
-      "line": 588
+      "line": 598
     },
     {
-      "selector": ".sidebar",
-      "prop": "padding",
-      "value": "var(--gap-lg) 0 0 0",
+      "selector": ".btn",
+      "prop": "border-radius",
+      "value": "var(--radius-pill)",
       "file": "theme.css",
-      "line": 784
+      "line": 729
     },
     {
       "selector": ".theme-toggle",
       "prop": "padding",
       "value": "6px 12px",
       "file": "theme.css",
-      "line": 942
+      "line": 1055
     },
     {
       "selector": ".theme-toggle",
       "prop": "width",
       "value": "100%",
       "file": "theme.css",
-      "line": 951
+      "line": 1064
     },
     {
       "selector": ".chart-tooltip",
       "prop": "font-size",
       "value": "var(--font-size-xs)",
       "file": "theme.css",
-      "line": 1028
+      "line": 1141
     },
     {
       "selector": ".expandable-card__fade",
       "prop": "height",
       "value": "64px",
       "file": "theme.css",
-      "line": 1059
+      "line": 1172
     },
     {
       "selector": ".expandable-card__fade",
       "prop": "background",
       "value": "linear-gradient(transparent, hsl(var(--card)) 70%)",
       "file": "theme.css",
-      "line": 1060
+      "line": 1173
     },
     {
       "selector": ".expandable-card__fade",
       "prop": "padding-bottom",
       "value": "12px",
       "file": "theme.css",
-      "line": 1065
+      "line": 1178
     },
     {
       "selector": ".modal",
       "prop": "box-shadow",
       "value": "rgba(0, 0, 0, 0.08) 0px 0px 0px 1px,\n    0 25px 50px -12px rgb(0 0 0 / 0.25)",
       "file": "theme.css",
-      "line": 1116
+      "line": 1229
     },
     {
       "selector": ".modal__close",
       "prop": "width",
       "value": "2rem",
       "file": "theme.css",
-      "line": 1141
+      "line": 1254
     },
     {
       "selector": ".modal__close",
       "prop": "height",
       "value": "2rem",
       "file": "theme.css",
-      "line": 1142
+      "line": 1255
     },
     {
       "selector": ".toast",
@@ -5056,7 +5333,7 @@
       "value": "var(--card-shadow)",
       "file": "cards.css",
       "line": 7,
-      "losesTo": "theme.css:196"
+      "losesTo": "theme.css:206"
     },
     {
       "selector": ".trend--up",
@@ -5064,7 +5341,7 @@
       "value": "hsl(var(--muted-foreground))",
       "file": "cards.css",
       "line": 48,
-      "losesTo": "theme.css:237"
+      "losesTo": "theme.css:247"
     },
     {
       "selector": ".trend--down",
@@ -5072,7 +5349,7 @@
       "value": "hsl(var(--muted-foreground))",
       "file": "cards.css",
       "line": 48,
-      "losesTo": "theme.css:242"
+      "losesTo": "theme.css:252"
     },
     {
       "selector": ".trend--up",
@@ -5080,7 +5357,7 @@
       "value": "hsl(var(--muted))",
       "file": "cards.css",
       "line": 49,
-      "losesTo": "theme.css:238"
+      "losesTo": "theme.css:248"
     },
     {
       "selector": ".trend--down",
@@ -5088,7 +5365,7 @@
       "value": "hsl(var(--muted))",
       "file": "cards.css",
       "line": 49,
-      "losesTo": "theme.css:243"
+      "losesTo": "theme.css:253"
     },
     {
       "selector": ".panel",
@@ -5096,7 +5373,7 @@
       "value": "var(--card-shadow)",
       "file": "cards.css",
       "line": 59,
-      "losesTo": "theme.css:268"
+      "losesTo": "theme.css:278"
     },
     {
       "selector": ".view-more-link",
@@ -5112,7 +5389,7 @@
       "value": "var(--card-shadow)",
       "file": "cards.css",
       "line": 86,
-      "losesTo": "theme.css:284"
+      "losesTo": "theme.css:294"
     },
     {
       "selector": ".chart-card__header",
@@ -5120,7 +5397,7 @@
       "value": "stretch",
       "file": "cards.css",
       "line": 92,
-      "losesTo": "theme.css:290"
+      "losesTo": "theme.css:300"
     },
     {
       "selector": ".chart-card__value-row",
@@ -5128,7 +5405,7 @@
       "value": "center",
       "file": "cards.css",
       "line": 160,
-      "losesTo": "theme.css:322"
+      "losesTo": "theme.css:332"
     },
     {
       "selector": ".chart-tooltip",
@@ -5136,7 +5413,7 @@
       "value": "var(--tooltip-font-size)",
       "file": "charts.css",
       "line": 78,
-      "losesTo": "theme.css:1028"
+      "losesTo": "theme.css:1141"
     },
     {
       "selector": ".expandable-card__fade",
@@ -5144,7 +5421,7 @@
       "value": "80px",
       "file": "charts.css",
       "line": 110,
-      "losesTo": "theme.css:1059"
+      "losesTo": "theme.css:1172"
     },
     {
       "selector": ".expandable-card__fade",
@@ -5152,7 +5429,7 @@
       "value": "linear-gradient(transparent, hsl(var(--card)) 60%)",
       "file": "charts.css",
       "line": 111,
-      "losesTo": "theme.css:1060"
+      "losesTo": "theme.css:1173"
     },
     {
       "selector": ".expandable-card__fade",
@@ -5160,7 +5437,15 @@
       "value": "16px",
       "file": "charts.css",
       "line": 116,
-      "losesTo": "theme.css:1065"
+      "losesTo": "theme.css:1178"
+    },
+    {
+      "selector": ".btn",
+      "prop": "border-radius",
+      "value": "var(--radius)",
+      "file": "controls.css",
+      "line": 78,
+      "losesTo": "theme.css:729"
     },
     {
       "selector": ".toast",
@@ -5203,14 +5488,6 @@
       "losesTo": "toast.css:26"
     },
     {
-      "selector": ".sidebar",
-      "prop": "padding",
-      "value": "var(--gap-md) 0",
-      "file": "controls.css",
-      "line": 213,
-      "losesTo": "theme.css:784"
-    },
-    {
       "selector": ".custom-select__option--top > svg",
       "prop": "margin-top",
       "value": "calc((18px - 13px) / 2)",
@@ -5248,7 +5525,7 @@
       "value": "flex-start",
       "file": "data.css",
       "line": 507,
-      "losesTo": "theme.css:586"
+      "losesTo": "theme.css:596"
     },
     {
       "selector": ".feed-item",
@@ -5256,7 +5533,7 @@
       "value": "12px",
       "file": "data.css",
       "line": 508,
-      "losesTo": "theme.css:587"
+      "losesTo": "theme.css:597"
     },
     {
       "selector": ".feed-item",
@@ -5264,23 +5541,23 @@
       "value": "12px 0",
       "file": "data.css",
       "line": 509,
-      "losesTo": "theme.css:588"
+      "losesTo": "theme.css:598"
     },
     {
       "selector": ".theme-toggle",
       "prop": "width",
       "value": "2rem",
       "file": "layout.css",
-      "line": 141,
-      "losesTo": "theme.css:951"
+      "line": 140,
+      "losesTo": "theme.css:1064"
     },
     {
       "selector": ".theme-toggle",
       "prop": "padding",
       "value": "0",
       "file": "layout.css",
-      "line": 149,
-      "losesTo": "theme.css:942"
+      "line": 148,
+      "losesTo": "theme.css:1055"
     },
     {
       "selector": ".modal",
@@ -5288,7 +5565,7 @@
       "value": "var(--card-shadow),\n    0 25px 50px -12px rgb(0 0 0 / 0.25)",
       "file": "modals.css",
       "line": 22,
-      "losesTo": "theme.css:1116"
+      "losesTo": "theme.css:1229"
     },
     {
       "selector": ".modal__close",
@@ -5296,7 +5573,7 @@
       "value": "32px",
       "file": "modals.css",
       "line": 47,
-      "losesTo": "theme.css:1141"
+      "losesTo": "theme.css:1254"
     },
     {
       "selector": ".modal__close",
@@ -5304,7 +5581,7 @@
       "value": "32px",
       "file": "modals.css",
       "line": 48,
-      "losesTo": "theme.css:1142"
+      "losesTo": "theme.css:1255"
     },
     {
       "selector": ".setup-modal__header",
@@ -5345,6 +5622,22 @@
       "file": "modals.css",
       "line": 110,
       "losesTo": "overview.css:55"
+    },
+    {
+      "selector": ".privacy-chart__legend",
+      "prop": "justify-content",
+      "value": "space-between",
+      "file": "privacy-overview.css",
+      "line": 116,
+      "losesTo": "privacy-overview.css:123"
+    },
+    {
+      "selector": ".privacy-chart__legend",
+      "prop": "color",
+      "value": "hsl(var(--text-placeholder))",
+      "file": "privacy-overview.css",
+      "line": 119,
+      "losesTo": "privacy-overview.css:125"
     },
     {
       "selector": ".request-tool",
@@ -5453,6 +5746,9 @@
     "playground.css": [
       "pages/Playground.tsx"
     ],
+    "privacy-overview.css": [
+      "pages/PrivacyOverview.tsx"
+    ],
     "reliability-card.css": [
       "components/ReliabilityChart.tsx"
     ],
@@ -5517,11 +5813,11 @@
   "orphanStylesheets": [],
   "tokensOutsideSource": [],
   "stats": {
-    "tokens": 79,
-    "darkOverrides": 38,
-    "blocks": 350,
-    "classes": 1844,
-    "canonicalRules": 46,
-    "ghostRules": 46
+    "tokens": 105,
+    "darkOverrides": 47,
+    "blocks": 368,
+    "classes": 1894,
+    "canonicalRules": 48,
+    "ghostRules": 48
   }
 }

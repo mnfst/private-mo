@@ -213,10 +213,7 @@ describe('ActiveProviderIcons', () => {
     expect(container.textContent).toMatch(/1 connection(?!s)/);
     unmount();
 
-    const multi: RoutingProvider[] = [
-      ...single,
-      { ...single[0], id: 'p2', provider: 'anthropic' },
-    ];
+    const multi: RoutingProvider[] = [...single, { ...single[0], id: 'p2', provider: 'anthropic' }];
     const { container: c2 } = render(() => (
       <ActiveProviderIcons activeProviders={() => multi} customProviders={() => []} />
     ));
@@ -246,7 +243,10 @@ describe('ActiveProviderIcons', () => {
       },
     ];
     const { container } = render(() => (
-      <ActiveProviderIcons activeProviders={() => providers} customProviders={() => customProviders} />
+      <ActiveProviderIcons
+        activeProviders={() => providers}
+        customProviders={() => customProviders}
+      />
     ));
     const letter = container.querySelector('.provider-card__logo-letter');
     expect(letter?.textContent).toBe('G');
@@ -294,7 +294,10 @@ describe('ActiveProviderIcons', () => {
       },
     ];
     const { container } = render(() => (
-      <ActiveProviderIcons activeProviders={() => providers} customProviders={() => customProviders} />
+      <ActiveProviderIcons
+        activeProviders={() => providers}
+        customProviders={() => customProviders}
+      />
     ));
     expect(container.querySelector('[data-testid="custom-logo"]')).not.toBeNull();
     expect(container.querySelector('.provider-card__logo-letter')).toBeNull();

@@ -104,11 +104,15 @@ const Discovery: Component = () => {
             <div class="auth-logo discovery-card__logo">
               <a href="https://manifest.build" class="auth-logo__link">
                 <img
-                  src="/logotype-white.svg"
-                  alt="Manifest LLM Gateway"
+                  src="/logotype-white.svg?v=alan"
+                  alt="Alan"
                   class="auth-logo__img auth-logo__img--light"
                 />
-                <img src="/logotype-dark.svg" alt="" class="auth-logo__img auth-logo__img--dark" />
+                <img
+                  src="/logotype-dark.svg?v=alan"
+                  alt=""
+                  class="auth-logo__img auth-logo__img--dark"
+                />
               </a>
             </div>
             <h1 class="discovery-card__title">Help us understand who uses Manifest</h1>

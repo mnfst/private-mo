@@ -5,8 +5,11 @@ import { Repository } from 'typeorm';
 import type { WorkflowRunRecord, WorkflowRunResult } from 'manifest-shared';
 import { WorkflowRun } from '../../entities/workflow-run.entity';
 
-/** Newest runs kept per agent; older ones are deleted as new ones arrive. */
-export const WORKFLOW_RUNS_KEPT = 100;
+/**
+ * Newest runs kept per agent; older ones are deleted as new ones arrive.
+ * Sized so the dashboard Overview covers its 30-day range.
+ */
+export const WORKFLOW_RUNS_KEPT = 5000;
 export const WORKFLOW_RUNS_LIST_MAX = 50;
 export const WORKFLOW_RUNS_LIST_DEFAULT = 20;
 
@@ -67,6 +70,27 @@ export class WorkflowRunService {
       .where('run.agent_id = :agentId', { agentId })
       .orderBy('run.created_at', 'DESC')
       .limit(take)
+      .getRawMany<RunRow>();
+    return rows.map((row) => ({
+      id: row.id,
+      created_at: row.created_at,
+      request_id: row.request_id,
+      result: row.result,
+    }));
+  }
+
+  /** Runs since a date, newest first: the input of the dashboard Overview. */
+  async since(agentId: string, from: Date): Promise<WorkflowRunRecord[]> {
+    const rows = await this.repo
+      .createQueryBuilder('run')
+      .select('run.id', 'id')
+      .addSelect('run.request_id', 'request_id')
+      .addSelect('run.result', 'result')
+      .addSelect(CREATED_AT_ISO, 'created_at')
+      .where('run.agent_id = :agentId', { agentId })
+      .andWhere('run.created_at >= :from', { from: from.toISOString() })
+      .orderBy('run.created_at', 'DESC')
+      .limit(WORKFLOW_RUNS_KEPT)
       .getRawMany<RunRow>();
     return rows.map((row) => ({
       id: row.id,

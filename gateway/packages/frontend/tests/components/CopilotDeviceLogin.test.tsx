@@ -530,12 +530,12 @@ describe('CopilotDeviceLogin', () => {
     expect(props.onConnected).toHaveBeenCalled();
   });
 
-  it("clears the pending poll timeout on unmount", async () => {
-    const clearTimeoutSpy = vi.spyOn(globalThis, "clearTimeout");
+  it('clears the pending poll timeout on unmount', async () => {
+    const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout');
     mockCopilotDeviceCode.mockResolvedValue({
-      device_code: "dc_test",
-      user_code: "ABCD-1234",
-      verification_uri: "https://github.com/login/device",
+      device_code: 'dc_test',
+      user_code: 'ABCD-1234',
+      verification_uri: 'https://github.com/login/device',
       expires_in: 900,
       interval: 5,
     });
@@ -543,9 +543,9 @@ describe('CopilotDeviceLogin', () => {
     mockCopilotPollToken.mockReturnValue(new Promise(() => {}));
 
     const { unmount } = renderComponent();
-    await fireEvent.click(screen.getByText("Sign in with GitHub"));
+    await fireEvent.click(screen.getByText('Sign in with GitHub'));
     await waitFor(() => {
-      expect(screen.getByText("ABCD-1234")).toBeDefined();
+      expect(screen.getByText('ABCD-1234')).toBeDefined();
     });
 
     unmount();

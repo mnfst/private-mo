@@ -54,9 +54,7 @@ function setup(o: PropsOverride = {}) {
     />
   ));
   const textarea = utils.container.querySelector('textarea') as HTMLTextAreaElement;
-  const button = utils.container.querySelector(
-    '.playground-prompt__send'
-  ) as HTMLButtonElement;
+  const button = utils.container.querySelector('.playground-prompt__send') as HTMLButtonElement;
   return { ...utils, textarea, button, onSubmit, onChange, onRecallPrevious };
 }
 

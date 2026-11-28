@@ -150,7 +150,9 @@ describe('RoutingSpecificitySection', () => {
   });
 
   it('renders the task-specific deprecation notice', () => {
-    render(() => <RoutingSpecificitySection {...makeProps({ assignments: () => [codingActive] })} />);
+    render(() => (
+      <RoutingSpecificitySection {...makeProps({ assignments: () => [codingActive] })} />
+    ));
     expect(screen.getByText("We're deprecating rule-based routing.")).toBeDefined();
   });
 
@@ -428,8 +430,7 @@ describe('RoutingSpecificitySection', () => {
     ));
     const cardProps = tierCardCalls[tierCardCalls.length - 1];
     const tier = (cardProps.tier as () => unknown)?.() as
-      | { tier: string; category: string }
-      | undefined;
+      { tier: string; category: string } | undefined;
     expect(tier?.tier).toBe('coding');
     expect(tier?.category).toBe('coding');
   });

@@ -125,7 +125,7 @@
 }
 
 .agent-filter-select__toggle--on {
-  background: #5bbcb4;
+  background: hsl(var(--primary));
 }
 
 .agent-filter-select__toggle-thumb {

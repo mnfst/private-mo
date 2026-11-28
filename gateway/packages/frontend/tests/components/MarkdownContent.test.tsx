@@ -52,9 +52,7 @@ describe('MarkdownContent', () => {
   });
 
   it('highlights javascript fences (js alias is registered)', async () => {
-    const { container } = render(() => (
-      <MarkdownContent text={'```js\nconst x = 1;\n```'} />
-    ));
+    const { container } = render(() => <MarkdownContent text={'```js\nconst x = 1;\n```'} />);
     await waitFor(() => {
       expect(container.querySelector('pre code')).not.toBeNull();
     });
@@ -62,9 +60,7 @@ describe('MarkdownContent', () => {
   });
 
   it('escapes a fenced code block that has no language', async () => {
-    const { container } = render(() => (
-      <MarkdownContent text={'```\n<b>&"\' not html\n```'} />
-    ));
+    const { container } = render(() => <MarkdownContent text={'```\n<b>&"\' not html\n```'} />);
     await waitFor(() => {
       expect(container.querySelector('pre code')).not.toBeNull();
     });
@@ -76,9 +72,7 @@ describe('MarkdownContent', () => {
   });
 
   it('escapes fenced blocks for unsupported languages instead of highlighting', async () => {
-    const { container } = render(() => (
-      <MarkdownContent text={'```rust\nlet x = "<i>";\n```'} />
-    ));
+    const { container } = render(() => <MarkdownContent text={'```rust\nlet x = "<i>";\n```'} />);
     await waitFor(() => {
       expect(container.querySelector('pre code')).not.toBeNull();
     });
@@ -126,9 +120,7 @@ describe('MarkdownContent', () => {
   });
 
   it('renders an empty container when text is nullish', async () => {
-    const { container } = render(() => (
-      <MarkdownContent text={undefined as unknown as string} />
-    ));
+    const { container } = render(() => <MarkdownContent text={undefined as unknown as string} />);
     await waitFor(() => {
       expect(container.querySelector('div')).not.toBeNull();
     });

@@ -159,7 +159,6 @@ describe('AddAgentModal', () => {
 
       expect(mockNavigate).not.toHaveBeenCalled();
     });
-
   });
 
   it('keeps Create disabled until a non-blank name is entered', () => {

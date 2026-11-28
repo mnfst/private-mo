@@ -17,7 +17,10 @@ function makeKey(label: string, overrides: Partial<RoutingProvider> = {}): Routi
   };
 }
 
-const twoKeys: RoutingProvider[] = [makeKey('key-1'), makeKey('key-2', { id: 'id-key-2', priority: 1 })];
+const twoKeys: RoutingProvider[] = [
+  makeKey('key-1'),
+  makeKey('key-2', { id: 'id-key-2', priority: 1 }),
+];
 
 function renderChip(propsOverride: Partial<Parameters<typeof RouteKeyChip>[0]> = {}) {
   const onPick = propsOverride.onPick ?? vi.fn();

@@ -25,7 +25,8 @@ import {
   type NotificationRule,
 } from '../services/api.js';
 
-const Limits: Component = () => {
+/** `embedded`: rendered as a section of Settings, without its own page title. */
+const Limits: Component<{ embedded?: boolean }> = (props) => {
   const params = useParams<{ agentName: string }>();
   const agentName = () => decodeURIComponent(params.agentName);
 
@@ -171,12 +172,14 @@ const Limits: Component = () => {
   };
 
   return (
-    <div class="container--lg">
-      <Title>{agentDisplayName() ?? agentName()} Limits - Manifest</Title>
-      <Meta
-        name="description"
-        content={`Configure limits and alerts for ${agentDisplayName() ?? agentName()}.`}
-      />
+    <div classList={{ 'container--lg': !props.embedded }}>
+      <Show when={!props.embedded}>
+        <Title>{agentDisplayName() ?? agentName()} Limits - Manifest</Title>
+        <Meta
+          name="description"
+          content={`Configure limits and alerts for ${agentDisplayName() ?? agentName()}.`}
+        />
+      </Show>
 
       <div class="page-header" style="border-bottom: none; padding-bottom: 0;">
         <span class="breadcrumb">

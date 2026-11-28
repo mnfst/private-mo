@@ -1,5 +1,10 @@
 import { BadRequestException, Logger } from '@nestjs/common';
-import { createDefaultWorkflow, type ModelRoute, type WorkflowState } from 'manifest-shared';
+import {
+  createDefaultWorkflow,
+  WORKFLOW_DEFAULT_QUESTIONS,
+  type ModelRoute,
+  type WorkflowState,
+} from 'manifest-shared';
 import type { TenantContext } from '../../common/decorators/tenant-context.decorator';
 import type { ResolveAgentService } from '../routing-core/resolve-agent.service';
 import type { ResolveService } from '../resolve/resolve.service';
@@ -27,7 +32,10 @@ function makeController() {
     prepare: jest.fn().mockResolvedValue(definition),
     getStored: jest.fn().mockResolvedValue(definition),
   };
-  const runService = { list: jest.fn().mockResolvedValue(['runs']) };
+  const runService = {
+    list: jest.fn().mockResolvedValue(['runs']),
+    since: jest.fn().mockResolvedValue([]),
+  };
   const runtime = { run: jest.fn().mockResolvedValue(runResult) };
   const resolveAgentService = {
     resolve: jest.fn().mockResolvedValue({ id: 'agent-1', tenant_id: 'tenant-1' }),
@@ -208,6 +216,43 @@ describe('WorkflowController', () => {
       const { controller, runService } = makeController();
       await controller.runs(ctx, 'my-agent', '5');
       expect(runService.list).toHaveBeenCalledWith('agent-1', 5);
+    });
+  });
+
+  describe('overview', () => {
+    afterEach(() => jest.useRealTimers());
+
+    it('reads the range and the stored privacy questions', async () => {
+      jest.useFakeTimers().setSystemTime(new Date('2026-11-28T12:00:00.000Z'));
+      const { controller, runService, workflowService } = makeController();
+      workflowService.getStored.mockResolvedValue({
+        ...definition,
+        nodes: [...definition.nodes, { id: 'check', type: 'classifier', questions: ['Health?'] }],
+      });
+      const overview = await controller.overview(ctx, 'my-agent', '24h');
+      expect(runService.since).toHaveBeenCalledWith('agent-1', new Date('2026-11-27T12:00:00.000Z'));
+      expect(overview.range).toBe('24h');
+      expect(overview.series).toHaveLength(25);
+      expect(overview.questions).toEqual([{ question: 'Health?', count: 0 }]);
+    });
+
+    it('falls back to 7 days on an unknown range and works without a stored workflow', async () => {
+      const { controller, workflowService } = makeController();
+      workflowService.getStored.mockResolvedValue(null);
+      const overview = await controller.overview(ctx, 'my-agent', 'year');
+      expect(overview.range).toBe('7d');
+      expect(overview.questions.map((q) => q.question)).toEqual([...WORKFLOW_DEFAULT_QUESTIONS]);
+    });
+
+    it('handles a workflow that has no privacy check', async () => {
+      const { controller, workflowService } = makeController();
+      workflowService.getStored.mockResolvedValue({
+        ...definition,
+        nodes: definition.nodes.filter((n) => n.type !== 'classifier'),
+      });
+      const overview = await controller.overview(ctx, 'my-agent');
+      expect(overview.range).toBe('7d');
+      expect(overview.questions).toEqual([]);
     });
   });
 });

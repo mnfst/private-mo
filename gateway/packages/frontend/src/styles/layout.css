@@ -58,12 +58,11 @@ body {
 .app-body {
   display: flex;
   flex: 1;
-  padding-top: var(--header-height);
 }
 
 .main-content {
   flex: 1;
-  margin-left: var(--sidebar-width);
+  margin-left: calc(var(--sidebar-width) + var(--sidebar-inset));
   padding: var(--gap-xl) var(--gap-xl) var(--gap-2xl);
   min-width: 0;
 }

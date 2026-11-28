@@ -75,10 +75,7 @@ describe('PlaygroundSummaryTable', () => {
   it('shows the raw output token count with NO winner trophy and NO delta', () => {
     const { container } = render(() => (
       <PlaygroundSummaryTable
-        columns={[
-          success('a', 'A', M(0.001, 100, 12)),
-          success('b', 'B', M(0.002, 200, 999)),
-        ]}
+        columns={[success('a', 'A', M(0.001, 100, 12)), success('b', 'B', M(0.002, 200, 999))]}
       />
     ));
     // Output tokens column is the 4th cell of each row.
@@ -179,10 +176,7 @@ describe('PlaygroundSummaryTable', () => {
       const onMarkBest = vi.fn();
       const { container } = render(() => (
         <PlaygroundSummaryTable
-          columns={[
-            success('a', 'A', M(0.001, 100), null),
-            success('b', 'B', M(0.002, 200), null),
-          ]}
+          columns={[success('a', 'A', M(0.001, 100), null), success('b', 'B', M(0.002, 200), null)]}
           onMarkBest={onMarkBest}
         />
       ));
@@ -223,9 +217,7 @@ describe('PlaygroundSummaryTable', () => {
       const bestRow = rows[1]!;
       expect(bestRow.classList.contains('playground-summary__row--best')).toBe(true);
       expect(bestRow.getAttribute('aria-pressed')).toBe('true');
-      expect(
-        bestRow.querySelector('.playground-summary__best-star--on'),
-      ).not.toBeNull();
+      expect(bestRow.querySelector('.playground-summary__best-star--on')).not.toBeNull();
       // The non-best row's star is not "on".
       expect(rows[0]!.querySelector('.playground-summary__best-star--on')).toBeNull();
     });

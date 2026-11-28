@@ -84,11 +84,7 @@ describe('PlaygroundColumn', () => {
 
   it('hides the Retry button in read-only mode', () => {
     const { queryByText } = render(() => (
-      <PlaygroundColumn
-        {...baseProps}
-        readOnly
-        column={col({ status: 'error', error: 'boom' })}
-      />
+      <PlaygroundColumn {...baseProps} readOnly column={col({ status: 'error', error: 'boom' })} />
     ));
     expect(queryByText('Retry')).toBeNull();
   });
@@ -177,9 +173,7 @@ describe('PlaygroundColumn', () => {
       const staticStar = container.querySelector('.playground-column__best--static');
       expect(staticStar).not.toBeNull();
       expect(staticStar!.tagName.toLowerCase()).toBe('span');
-      expect(staticStar!.getAttribute('aria-label')).toBe(
-        'GPT-4o Mini was marked the best answer',
-      );
+      expect(staticStar!.getAttribute('aria-label')).toBe('GPT-4o Mini was marked the best answer');
       expect(container.querySelector('button.playground-column__best')).toBeNull();
     });
 
@@ -303,8 +297,6 @@ describe('PlaygroundColumn', () => {
       <PlaygroundColumn {...baseProps} column={col({ provider: 'SomeWeirdProvider' })} />
     ));
     // Component still renders the title/name without throwing.
-    expect(container.querySelector('.playground-column__name')?.textContent).toBe(
-      'GPT-4o Mini',
-    );
+    expect(container.querySelector('.playground-column__name')?.textContent).toBe('GPT-4o Mini');
   });
 });

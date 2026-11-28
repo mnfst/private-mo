@@ -1,109 +1,138 @@
-/* ── shadcn/ui design tokens — single source of truth ─────────────────────
+/* ── Design tokens — single source of truth ──────────────────────────────
  * Every design token lives here and ONLY here. theme.css imports this file
  * and must never redeclare a token: a duplicate would silently win the
- * cascade and fork the palette (that exact bug is why this header exists).
- * Values below are the ones the app actually rendered before unification. */
+ * cascade and fork the palette.
+ *
+ * Values follow the Private Mo design system (app/mobile/DESIGN_SYSTEM.md):
+ * lilac-tinted greys, one saturated violet for everything interactive,
+ * a dark violet that means "private", soft round shapes.
+ * Colors are HSL triplets, used as hsl(var(--token)). */
 @layer base {
   :root {
-    --background: 45 49% 97%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 44 60% 99%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 44 60% 99%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 45 30% 97%;
-    --secondary: 40 33% 93%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 40 33% 93%;
-    --muted-foreground: 215 13% 34%;
-    --accent: 40 33% 93%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 45 30% 97%;
-    --border: 36 25% 88%;
-    --input: 36 25% 88%;
-    --ring: 222.2 84% 4.9%;
-    --radius: 0.5rem;
-    --radius-sm: 0.375rem;
-    --radius-pill: 9999px;
+    --background: 220 82% 98%; /* chat-bg #F5F8FE */
+    --foreground: 240 8% 17%; /* text-strong #28282F */
+    --card: 216 100% 99%; /* card-bg #FAFCFF */
+    --card-foreground: 240 8% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 8% 17%;
+    --primary: 241 87% 65%; /* #5C59F3 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 221 73% 96%; /* surface-tint #ECF1FC */
+    --secondary-foreground: 240 8% 17%;
+    --muted: 221 73% 96%;
+    --muted-foreground: 233 8% 43%; /* text-muted #656777 */
+    --accent: 221 73% 96%;
+    --accent-foreground: 241 87% 65%;
+    --destructive: 351 56% 49%; /* #C2364A */
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 52% 94%; /* card-border #E6EBF7 */
+    --input: 224 48% 91%; /* field-border #DDE3F3 */
+    --ring: 241 87% 65%;
 
-    /* Chart palette */
-    --chart-1: 178 75% 44%;
-    --chart-2: 197 37% 24%;
-    --chart-3: 167 70% 48%;
-    --chart-4: 349 52% 61%;
-    --chart-5: 43 96% 56%;
-    --bar-input: 178 75% 34%;
-    --bar-output: 178 55% 72%;
-    --bar-output-axis: 178 55% 48%;
+    /* Private Mo additions */
+    --private: 238 56% 42%; /* primary-dark #2F33A8: means "private" everywhere */
+    --private-foreground: 0 0% 100%;
+    --text-default: 235 8% 30%; /* #464753 */
+    --text-subtle: 236 6% 49%; /* #767786 */
+    --text-placeholder: 228 17% 67%; /* #9DA3BA */
+    --icon-grey: 228 12% 56%; /* #82879C */
+    --divider: 222 54% 91%; /* #DAE2F4 */
+    --surface-tint: 221 73% 96%; /* #ECF1FC */
+    --surface: 0 0% 100%;
 
-    /* Sidebar */
-    --sidebar-background: 43 38% 95%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 45 30% 97%;
-    --sidebar-accent: 40 28% 93%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 36 20% 89%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Chart palette: violet scale, private in dark violet */
+    --chart-1: 241 87% 65%;
+    --chart-2: 238 56% 42%;
+    --chart-3: 241 89% 82%;
+    --chart-4: 351 56% 49%;
+    --chart-5: 38 92% 50%;
+    --bar-input: 241 87% 65%;
+    --bar-output: 241 89% 82%;
+    --bar-output-axis: 241 60% 60%;
 
-    /* Success (emerald accent for our dashboard) */
-    --success: 178 75% 44%;
+    /* Sidebar: a floating white panel */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 235 8% 30%;
+    --sidebar-primary: 241 87% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 221 73% 96%;
+    --sidebar-accent-foreground: 241 87% 65%;
+    --sidebar-border: 222 52% 94%;
+    --sidebar-ring: 241 87% 65%;
+
+    /* Status: teal only for "healthy" */
+    --success: 178 75% 34%;
     --success-foreground: 0 0% 100%;
 
     --warning: 38 92% 50%;
+
+    --radius: 16px;
+    --radius-sm: 12px;
+    --radius-pill: 9999px;
   }
 
+  /* Dark theme: the Private Mo night palette. */
   .dark {
-    --background: 0 0% 9%;
-    --foreground: 0 0% 93%;
-    --card: 0 0% 11%;
-    --card-foreground: 0 0% 93%;
-    --popover: 0 0% 11%;
-    --popover-foreground: 0 0% 93%;
-    --primary: 0 0% 93%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 93%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 93%;
-    --destructive: 0 80% 62%;
-    --destructive-foreground: 0 0% 93%;
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 60%;
+    --background: 238 40% 12%; /* #12132A */
+    --foreground: 232 65% 95%;
+    --card: 236 41% 16%; /* #181A3A */
+    --card-foreground: 232 65% 95%;
+    --popover: 237 39% 20%;
+    --popover-foreground: 232 65% 95%;
+    --primary: 242 100% 77%; /* #8F8CFF */
+    --primary-foreground: 238 40% 12%;
+    --secondary: 237 39% 19%;
+    --secondary-foreground: 232 65% 95%;
+    --muted: 237 39% 19%;
+    --muted-foreground: 233 22% 70%;
+    --accent: 237 39% 19%;
+    --accent-foreground: 242 100% 77%;
+    --destructive: 352 100% 77%;
+    --destructive-foreground: 238 40% 12%;
+    --border: 236 35% 25%;
+    --input: 237 37% 28%;
+    --ring: 242 100% 77%;
 
-    --chart-1: 178 70% 50%;
-    --chart-2: 197 50% 55%;
-    --chart-3: 167 70% 55%;
-    --chart-4: 349 52% 65%;
-    --chart-5: 43 96% 65%;
-    --bar-input: 178 70% 40%;
-    --bar-output: 178 50% 70%;
-    --bar-output-axis: 178 50% 55%;
+    --private: 241 87% 65%;
+    --private-foreground: 0 0% 100%;
+    --text-default: 233 32% 84%;
+    --text-subtle: 233 22% 70%;
+    --text-placeholder: 232 18% 56%;
+    --icon-grey: 232 22% 68%;
+    --divider: 236 34% 26%;
+    --surface-tint: 237 39% 19%;
+    --surface: 236 41% 16%;
 
-    --sidebar-background: 0 0% 7%;
-    --sidebar-foreground: 0 0% 93%;
-    --sidebar-primary: 0 0% 93%;
-    --sidebar-primary-foreground: 0 0% 9%;
-    --sidebar-accent: 0 0% 14%;
-    --sidebar-accent-foreground: 0 0% 93%;
-    --sidebar-border: 0 0% 18%;
-    --sidebar-ring: 0 0% 60%;
+    --chart-1: 242 100% 77%;
+    --chart-2: 241 87% 65%;
+    --chart-3: 242 44% 50%;
+    --chart-4: 352 100% 77%;
+    --chart-5: 38 92% 60%;
+    --bar-input: 242 100% 77%;
+    --bar-output: 242 44% 50%;
+    --bar-output-axis: 242 60% 70%;
+
+    --sidebar-background: 236 41% 16%;
+    --sidebar-foreground: 233 32% 84%;
+    --sidebar-primary: 242 100% 77%;
+    --sidebar-primary-foreground: 238 40% 12%;
+    --sidebar-accent: 237 39% 19%;
+    --sidebar-accent-foreground: 242 100% 77%;
+    --sidebar-border: 236 35% 25%;
+    --sidebar-ring: 242 100% 77%;
 
     --success: 178 70% 50%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 50%;
+    --warning: 38 92% 60%;
   }
 }
 
 /* ── Shared tokens ────────────────────────────────── */
 :root {
-  --sidebar-width: 230px;
+  --sidebar-width: 248px;
+  /* Gap between the floating sidebar and the window edges. */
+  --sidebar-inset: 12px;
   --header-height: 48px;
 
   --gap-xs: 4px;
@@ -112,25 +141,41 @@
   --gap-lg: 24px;
   --gap-xl: 32px;
   --gap-2xl: 48px;
+  --gap-card: 14px;
+  --gap-section: 40px;
 
-  --font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-heading: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-family: 'Alan Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-heading: 'Alan Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  /* iOS renders Alan Sans tighter than its default metrics: same tracking here. */
+  --letter-spacing: -0.028em;
   --font-size-3xs: 0.625rem;
   --font-size-2xs: 0.6875rem;
   --font-size-xs: 0.75rem;
+  --font-size-meta: 0.8125rem; /* 13px: labels, table headers, timestamps */
   --font-size-sm: 0.875rem;
-  --tooltip-font-size: var(--font-size-sm);
-  --font-size-base: 0.9375rem;
+  --tooltip-font-size: var(--font-size-meta);
+  --font-size-base: 0.9375rem; /* 15px body */
   --font-size-md: 1rem;
+  --font-size-card-title: 1.0625rem; /* 17px */
   --font-size-lg: 1.125rem;
+  --font-size-section: 1.375rem; /* 22px */
   --font-size-xl: 1.5rem;
+  --font-size-title: 1.5625rem; /* 25px page title and big numbers */
   --font-size-2xl: 1.875rem;
   --font-size-3xl: 2.25rem;
   --font-size-4xl: 3rem;
 
+  --radius-card: 24px;
+  --radius-popover: 16px;
+  --radius-icon-button: 12px;
+  --size-icon-button: 38px;
+  --size-button: 40px;
+  --size-button-sm: 32px;
+
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-reveal: 260ms ease-out;
 
   /* Stacking layers. In-component stacking (z-index 0-2) needs no token;
      anything above it takes a layer from this scale. */
@@ -142,10 +187,13 @@
   --z-toast: 8000;
   --z-tooltip: 9999;
 
-  --card-shadow: rgba(0, 0, 0, 0.06) 0px 0px 0px 1px, rgba(0, 0, 0, 0.03) 0px 2px 6px 0px;
-  --card-shadow-hover: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
-  --shadow-lg: 0 8px 28px rgb(0 0 0 / 0.18);
-  --shadow-ring: 0 0 0 1px rgb(0 0 0 / 0.08);
+  /* Cards: a hairline border, no shadow. Only floating things get a shadow. */
+  --card-shadow: 0 0 0 1px hsl(var(--border));
+  --card-shadow-hover: 0 0 0 1px hsl(var(--input));
+  --shadow-floating: 0 2px 10px rgb(40 40 48 / 0.06);
+  --shadow-sm: var(--shadow-floating);
+  --shadow-md: 0 4px 16px rgb(40 40 48 / 0.08);
+  --shadow-lg: 0 8px 28px rgb(40 40 48 / 0.14);
+  --shadow-ring: 0 0 0 1px hsl(var(--border));
+  --backdrop: rgb(40 40 48 / 0.2);
 }

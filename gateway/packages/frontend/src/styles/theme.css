@@ -54,6 +54,7 @@ body {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
   line-height: 1.6;
+  letter-spacing: var(--letter-spacing);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -76,7 +77,7 @@ h6 {
 
 .main-content {
   flex: 1;
-  margin-left: var(--sidebar-width);
+  margin-left: calc(var(--sidebar-width) + var(--sidebar-inset));
   padding: var(--gap-xl) var(--gap-xl) var(--gap-2xl);
   min-width: 0;
 }
@@ -96,6 +97,15 @@ h6 {
 }
 .container--full {
   max-width: 100%;
+}
+
+/* ── Page title (25/34 bold, sits on the page background) ── */
+.page-title {
+  margin-bottom: var(--gap-lg);
+  font-size: var(--font-size-title);
+  line-height: 34px;
+  font-weight: 700;
+  color: hsl(var(--foreground));
 }
 
 /* ── Page Header ───────────────────────────────────── */
@@ -716,7 +726,7 @@ h6 {
   justify-content: center;
   height: 2.25rem;
   padding: 0 1rem;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   font-size: var(--font-size-sm);
   font-weight: 500;
   font-family: var(--font-family);
@@ -772,16 +782,17 @@ h6 {
   cursor: not-allowed;
 }
 
-/* ── Sidebar — shadcn Sidebar style ──────────────── */
+/* ── Sidebar: a floating panel ─────────────────────── */
 .sidebar {
   width: var(--sidebar-width);
-  height: calc(100vh - var(--header-height));
   position: fixed;
-  top: var(--header-height);
-  left: 0;
+  top: var(--sidebar-inset);
+  bottom: var(--sidebar-inset);
+  left: var(--sidebar-inset);
   background: hsl(var(--sidebar-background));
-  border-right: 1px solid hsl(var(--sidebar-border));
-  padding: var(--gap-lg) 0 0 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-floating);
+  padding: var(--gap-md) var(--gap-sm);
   display: flex;
   flex-direction: column;
   z-index: 10;
@@ -789,105 +800,207 @@ h6 {
 }
 
 .sidebar__logo {
-  padding: 0 var(--gap-lg);
-  margin-bottom: var(--gap-xl);
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  letter-spacing: -0.025em;
   display: flex;
   align-items: center;
-  gap: var(--gap-sm);
-  color: hsl(var(--sidebar-foreground));
+  padding: var(--gap-xs) var(--gap-sm) var(--gap-lg);
 }
 
-.sidebar__logo-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: hsl(var(--success));
+.sidebar__logo-img {
+  height: 28px;
+  width: auto;
 }
 
-.sidebar__section-label {
-  padding: var(--gap-md) var(--gap-lg) var(--gap-xs);
-  font-size: var(--font-size-xs);
-  font-weight: 500;
-  color: hsl(var(--muted-foreground));
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.sidebar__logo-img--dark,
+.dark .sidebar__logo-img--light {
+  display: none;
+}
+
+.dark .sidebar__logo-img--dark {
+  display: block;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .sidebar__link {
   display: flex;
   align-items: center;
-  gap: var(--gap-xs);
-  padding: 6px var(--gap-lg);
-  margin: 1px 0.5rem;
-  font-size: var(--font-size-sm);
-  color: hsl(var(--sidebar-foreground));
+  gap: var(--gap-sm);
+  height: var(--size-button);
+  padding: 0 var(--gap-md);
+  font-size: var(--font-size-card-title);
+  font-weight: 500;
+  color: hsl(var(--text-default));
   text-decoration: none;
-  border-radius: var(--radius);
-  transition: all var(--transition-fast);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-fast);
+}
+
+.sidebar__link .nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: hsl(var(--icon-grey));
 }
 
 .sidebar__link:hover {
-  background: hsl(var(--sidebar-accent));
-  color: hsl(var(--sidebar-accent-foreground));
+  background: hsl(var(--surface-tint));
 }
 
-.sidebar__link.active {
-  background: hsl(var(--sidebar-accent));
-  color: hsl(var(--sidebar-primary));
-  font-weight: 500;
+.sidebar__link--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: default;
 }
 
-/* "New" pill on a nav entry. A showcase device with a short life: delete this
-   rule and the matching spans in Sidebar.tsx once the entries stop being new.
-   Same token pair as .setup-method__badge, so it follows the theme. */
-.sidebar__badge {
-  margin-left: auto;
-  flex: none;
-  padding: 1px 7px;
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-3xs);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  background: hsl(var(--chart-1) / 0.15);
-  color: hsl(var(--chart-1));
+.sidebar__link.active,
+.sidebar__link.active .nav-icon {
+  background: hsl(var(--surface-tint));
+  color: hsl(var(--primary));
 }
 
-/* Nav row pairing a link with the create button (Harnesses). */
-.sidebar__link-row {
+.sidebar-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  margin: var(--gap-sm) 0;
+  padding: var(--gap-sm) var(--gap-md);
+  border-radius: var(--radius-popover);
+  font-size: var(--font-size-meta);
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+}
+
+.sidebar-status:hover {
+  background: hsl(var(--surface-tint));
+}
+
+.sidebar-status__row {
   display: flex;
   align-items: center;
+  gap: var(--gap-sm);
 }
 
-.sidebar__link-row .sidebar__link {
+.sidebar-status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: hsl(var(--destructive));
+  flex-shrink: 0;
+}
+
+.sidebar-status__dot--ok {
+  background: hsl(var(--success));
+}
+
+.sidebar .sidebar__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  margin-top: 0;
+  padding: var(--gap-sm) 0 0;
+  border-top: 1px solid hsl(var(--divider));
+}
+
+.user-menu {
+  position: relative;
   flex: 1;
   min-width: 0;
 }
 
-.sidebar__section-add {
+.user-menu__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  width: 100%;
+  padding: var(--gap-xs);
+  border: 0;
+  border-radius: var(--radius-popover);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.user-menu__trigger:hover {
+  background: hsl(var(--surface-tint));
+}
+
+.user-menu__avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
-  background: transparent;
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 0;
-  margin-right: var(--gap-md);
-  color: hsl(var(--muted-foreground));
-  cursor: pointer;
-  transition:
-    color var(--transition-fast),
-    background var(--transition-fast);
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-icon-button);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-weight: 700;
+  font-size: var(--font-size-sm);
 }
 
-.sidebar__section-add:hover,
-.sidebar__section-add:focus-visible {
-  color: hsl(var(--sidebar-foreground));
-  background: hsl(var(--border));
+.user-menu__identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.user-menu__name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.user-menu__email,
+.user-menu__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu__email {
+  font-size: var(--font-size-xs);
+  color: hsl(var(--muted-foreground));
+}
+
+.user-menu__dropdown {
+  position: absolute;
+  bottom: calc(100% + var(--gap-xs));
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--gap-xs);
+  border-radius: var(--radius-popover);
+  background: hsl(var(--popover));
+  box-shadow: var(--shadow-md);
+  z-index: var(--z-dropdown);
+}
+
+.user-menu__item {
+  padding: var(--gap-sm) var(--gap-md);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: hsl(var(--foreground));
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.user-menu__item:hover {
+  background: hsl(var(--surface-tint));
+}
+
+.user-menu__item--danger {
+  color: hsl(var(--destructive));
 }
 
 .sidebar__spacer {
@@ -1333,28 +1446,29 @@ h6 {
     margin-left: 0;
     padding: var(--gap-md);
   }
+  /* Small screens: the sidebar becomes a drawer opened from a floating button. */
+  .main-content {
+    padding-top: calc(var(--size-icon-button) + var(--gap-lg));
+  }
   .mobile-nav-toggle {
+    position: fixed;
+    top: var(--sidebar-inset);
+    left: var(--sidebar-inset);
+    z-index: var(--z-sticky);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
+    width: var(--size-icon-button);
+    height: var(--size-icon-button);
     flex-direction: column;
     gap: 4px;
     padding: 0;
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius);
-    background: hsl(var(--card));
-    color: hsl(var(--foreground));
+    border: 0;
+    border-radius: var(--radius-icon-button);
+    background: hsl(var(--surface));
+    box-shadow: var(--shadow-floating);
+    color: hsl(var(--icon-grey));
     cursor: pointer;
-    transition:
-      background var(--transition-fast),
-      border-color var(--transition-fast),
-      color var(--transition-fast);
-  }
-  .mobile-nav-toggle:hover {
-    background: hsl(var(--accent));
   }
   .mobile-nav-toggle:focus-visible {
     outline: 2px solid hsl(var(--ring));
@@ -1363,80 +1477,25 @@ h6 {
   .mobile-nav-toggle span {
     width: 16px;
     height: 2px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: currentColor;
-    transition:
-      opacity var(--transition-fast),
-      transform var(--transition-fast);
-  }
-  .mobile-nav-toggle[aria-expanded='true'] span:nth-child(1) {
-    transform: translateY(6px) rotate(45deg);
-  }
-  .mobile-nav-toggle[aria-expanded='true'] span:nth-child(2) {
-    opacity: 0;
-  }
-  .mobile-nav-toggle[aria-expanded='true'] span:nth-child(3) {
-    transform: translateY(-6px) rotate(-45deg);
   }
   .mobile-nav-backdrop {
     display: block;
     position: fixed;
-    inset: var(--header-height) 0 0;
+    inset: 0;
     z-index: 44;
     border: 0;
-    background: hsl(var(--background) / 0.9);
+    background: var(--backdrop);
   }
   .sidebar {
-    position: fixed;
-    top: var(--header-height);
-    bottom: 0;
-    left: 0;
     z-index: 45;
-    display: flex;
-    width: min(82vw, 300px);
-    height: calc(100vh - var(--header-height));
-    max-height: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: var(--gap-md) 0 calc(var(--gap-md) + env(safe-area-inset-bottom, 0px));
-    overflow-x: hidden;
-    overflow-y: auto;
-    border-top: 0;
-    border-right: 1px solid hsl(var(--sidebar-border));
-    background: hsl(var(--sidebar-background));
-    box-shadow: none;
-    transform: translateX(-100%);
+    width: min(82vw, var(--sidebar-width));
+    transform: translateX(calc(-100% - var(--sidebar-inset) * 2));
     transition: transform var(--transition-base);
   }
   .sidebar--mobile-open {
     transform: translateX(0);
-  }
-  .sidebar__section-label,
-  .sidebar__spacer,
-  .sidebar__feedback {
-    display: block;
-  }
-  .sidebar__link {
-    flex: 0 0 auto;
-    min-width: 0;
-    margin: 1px 0.5rem;
-    padding: 8px var(--gap-lg);
-    border-radius: var(--radius);
-    line-height: 1.3;
-    white-space: nowrap;
-  }
-  .sidebar__link:hover {
-    background: hsl(var(--sidebar-accent));
-    color: hsl(var(--sidebar-accent-foreground));
-  }
-  .sidebar__link.active {
-    background: hsl(var(--sidebar-accent));
-    color: hsl(var(--sidebar-primary));
-  }
-  .sidebar__link.active:hover {
-    background: hsl(var(--sidebar-accent));
-    color: hsl(var(--sidebar-primary));
   }
   .cards-grid {
     grid-template-columns: 1fr 1fr;

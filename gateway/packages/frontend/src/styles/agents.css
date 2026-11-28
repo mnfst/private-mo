@@ -265,7 +265,7 @@
   background: hsl(var(--background));
   color: hsl(var(--foreground));
   border: 1px solid hsl(var(--input));
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   font-size: var(--font-size-sm);
   font-family: var(--font-family);
   transition:
@@ -522,7 +522,7 @@
 .upgrade-plan-card__amount {
   color: hsl(var(--foreground));
   font-size: 2rem;
-  font-family: 'Bricolage Grotesque', var(--font-family);
+  font-family: var(--font-heading);
   font-weight: 650;
   letter-spacing: 0;
   line-height: 1;
@@ -729,7 +729,7 @@
 }
 
 .settings-switch--on .settings-switch__track {
-  background: #5bbcb4;
+  background: hsl(var(--primary));
 }
 
 .settings-switch__thumb {

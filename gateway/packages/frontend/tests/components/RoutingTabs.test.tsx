@@ -123,8 +123,12 @@ describe('RoutingTabs', () => {
     renderTabs();
     fireEvent.click(screen.getByRole('tab', { name: /Task-specific/ }));
 
-    expect(screen.getByRole('tab', { name: /Default/ }).getAttribute('aria-selected')).toBe('false');
-    expect(screen.getByRole('tab', { name: /Task-specific/ }).getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('tab', { name: /Default/ }).getAttribute('aria-selected')).toBe(
+      'false',
+    );
+    expect(screen.getByRole('tab', { name: /Task-specific/ }).getAttribute('aria-selected')).toBe(
+      'true',
+    );
   });
 
   it('renders tabpanel with correct role', () => {
@@ -216,10 +220,7 @@ describe('RoutingTabs', () => {
 
   it('does not render headerRight wrapper when no slot is provided', () => {
     const { container } = render(() => (
-      <RoutingTabs
-        specificityEnabled={() => false}
-        customEnabled={() => false}
-      >
+      <RoutingTabs specificityEnabled={() => false} customEnabled={() => false}>
         {{
           default: <div>Default</div>,
           specificity: <div>Specificity</div>,

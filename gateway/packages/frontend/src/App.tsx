@@ -9,7 +9,6 @@ import {
   Suspense,
   type ParentComponent,
 } from 'solid-js';
-import Header from './components/Header.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import AuthGuard from './components/AuthGuard.jsx';
 import VersionIndicator from './components/VersionIndicator.jsx';
@@ -17,6 +16,7 @@ import UsageLimitBanner from './components/UsageLimitBanner.jsx';
 import SubscriptionRequiredModal from './components/SubscriptionRequiredModal.jsx';
 import { connectSse } from './services/sse.js';
 import { RightSidebarProvider, useRightSidebar } from './services/right-sidebar.jsx';
+import { resolvePrimaryHarness } from './services/primary-harness.js';
 
 // Dev-only gateway tester. Gating the dynamic import behind the compile-time
 // `__DEV_MODE__` flag lets rollup drop both the component and its transitive
@@ -28,6 +28,8 @@ const WingmanDevTools = __DEV_MODE__
 
 const SseConnector: ParentComponent = (props) => {
   onMount(() => {
+    // The dashboard serves one harness; resolve it before the nav needs its links.
+    void resolvePrimaryHarness().catch(() => undefined);
     const cleanup = connectSse();
     onCleanup(cleanup);
   });
@@ -56,12 +58,19 @@ const AppInner: ParentComponent = (props) => {
       <a href="#main-content" class="skip-link">
         Skip to main content
       </a>
-      <Header
-        showMobileNavToggle={showSidebar()}
-        mobileNavOpen={mobileNavOpen()}
-        onMobileNavToggle={() => setMobileNavOpen((open) => !open)}
-      />
       <Show when={showSidebar()}>
+        <button
+          type="button"
+          class="mobile-nav-toggle"
+          aria-label={mobileNavOpen() ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileNavOpen()}
+          aria-controls="agent-navigation"
+          onClick={() => setMobileNavOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
         <Show when={mobileNavOpen()}>
           <button
             type="button"

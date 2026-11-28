@@ -58,10 +58,7 @@ describe('LimitHistoryTable', () => {
   });
 
   it('renders multiple rows in order', () => {
-    const logs = makeLogs([
-      { actual_value: 100000 },
-      { actual_value: 200000 },
-    ]);
+    const logs = makeLogs([{ actual_value: 100000 }, { actual_value: 200000 }]);
     render(() => <LimitHistoryTable logs={logs} loading={false} />);
     const rows = qa('tbody tr');
     expect(rows.length).toBe(2);
@@ -78,10 +75,7 @@ describe('LimitHistoryTable', () => {
 
   it('normalizes UTC timestamps for local display', () => {
     render(() => (
-      <LimitHistoryTable
-        logs={makeLogs([{ sent_at: '2026-03-29 12:00:00' }])}
-        loading={false}
-      />
+      <LimitHistoryTable logs={makeLogs([{ sent_at: '2026-03-29 12:00:00' }])} loading={false} />
     ));
     const dateCell = qa('tbody tr td')[0];
     // Should not contain raw "12:00:00" — it should be formatted by toLocaleDateString

@@ -7,6 +7,7 @@ vi.mock('../../../src/services/toast-store.js', () => ({
 
 import {
   getWorkflow,
+  getWorkflowOverview,
   getWorkflowRuns,
   saveWorkflow,
   testWorkflow,
@@ -81,6 +82,14 @@ describe('workflow API client', () => {
     await getWorkflowRuns('a');
     expect(fetchMock.mock.calls[0][0]).toBe(
       'http://localhost/api/v1/routing/a/workflow/runs?limit=20',
+    );
+  });
+
+  it('getWorkflowOverview asks for the range', async () => {
+    const fetchMock = setupFetch({ range: '24h' });
+    await expect(getWorkflowOverview('a', '24h')).resolves.toEqual({ range: '24h' });
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      'http://localhost/api/v1/routing/a/workflow/overview?range=24h',
     );
   });
 

@@ -67,9 +67,7 @@ describe('CliAuth', () => {
   it('states the full scope and how to revoke', () => {
     render(() => <CliAuth />);
     // The informed-consent boundary: understating the grant is a spec failure.
-    expect(
-      screen.getByText(/full access to your workspace\. Revoke it any time/i),
-    ).toBeTruthy();
+    expect(screen.getByText(/full access to your workspace\. Revoke it any time/i)).toBeTruthy();
     expect(screen.getByText('mnfst logout')).toBeTruthy();
   });
 

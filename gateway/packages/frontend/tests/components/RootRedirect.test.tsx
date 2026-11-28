@@ -1,19 +1,21 @@
-import { describe, it, expect, vi } from "vitest";
-import { render } from "@solidjs/testing-library";
+import { describe, it, expect, vi } from 'vitest';
+import { render } from '@solidjs/testing-library';
 
-vi.mock("@solidjs/router", () => ({
-  Navigate: (props: Record<string, unknown>) => (
-    <div data-testid="navigate" data-href={props.href as string} />
-  ),
+const navigate = vi.fn();
+vi.mock('@solidjs/router', () => ({ useNavigate: () => navigate }));
+vi.mock('../../src/services/primary-harness.js', () => ({
+  resolvePrimaryHarness: vi.fn().mockResolvedValue('private-mo'),
+  harnessPath: (sub: string) => `/harnesses/private-mo${sub}`,
 }));
 
-import RootRedirect from "../../src/components/RootRedirect";
+import RootRedirect from '../../src/components/RootRedirect';
 
-describe("RootRedirect", () => {
-  it("redirects the root path to the global Overview", () => {
+describe('RootRedirect', () => {
+  it('lands on the harness Overview once the harness is resolved', async () => {
     const { container } = render(() => <RootRedirect />);
-    const navigate = container.querySelector('[data-testid="navigate"]');
-    expect(navigate).not.toBeNull();
-    expect(navigate?.getAttribute("data-href")).toBe("/overview");
+    expect(container.innerHTML).toBe('');
+    await vi.waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith('/harnesses/private-mo/overview', { replace: true }),
+    );
   });
 });
