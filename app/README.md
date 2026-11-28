@@ -22,6 +22,13 @@ docker compose --profile full up --build
 
 The image serves the built web app and the `/api` routes on port 3001. On Qovery, set `DATABASE_URL`, `MANIFEST_BASE_URL`, `MANIFEST_API_KEY`, `MANIFEST_MODEL` and `MANIFEST_MODE_HEADER` as environment variables and attach a Qovery PostgreSQL database.
 
+## Deployment
+
+The app runs on Qovery, in the `team-Manifest` project:
+
+- `production` and `preprod` build this folder from `main` and redeploy on every push to `main`.
+- Each pull request into `main` gets its own preview environment, copied from `preprod` with an empty database. Qovery deletes it when the pull request is merged or closed.
+
 ## Rules
 
 - No streaming: one request to `/api/chat/completions`, one JSON reply carrying the answer and the mode.
