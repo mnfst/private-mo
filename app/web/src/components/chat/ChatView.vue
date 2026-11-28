@@ -18,6 +18,8 @@ const showDevControl = import.meta.env.DEV || new URLSearchParams(location.searc
 watch(
   () => route.params.id,
   async (id) => {
+    // Before the router resolves the first route there is no match yet. Acting now would wipe a restored session.
+    if (!route.matched.length) return;
     if (typeof id === 'string') {
       if (chat.chatId !== id) await chat.loadChat(id);
     } else if (chat.chatId && !chat.chatId.startsWith('private:')) {
@@ -64,6 +66,16 @@ watch(
       </button>
     </div>
   </header>
+
+  <Transition name="fade">
+    <p
+      v-if="chat.notice"
+      role="status"
+      class="mx-auto mt-3 rounded-full bg-neutral-100 px-4 py-1.5 text-xs text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
+    >
+      {{ chat.notice }}
+    </p>
+  </Transition>
 
   <div ref="scroller" class="flex-1 overflow-y-auto">
     <div v-if="!chat.messages.length" class="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">

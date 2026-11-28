@@ -48,3 +48,21 @@ export function removeMessage(history: History, id: string) {
   }
   delete history.messages[id];
 }
+
+/** After a reload, drops replies that never finished, and user messages left without any reply. */
+export function dropUnfinished(history: History): History {
+  for (const m of Object.values(history.messages)) {
+    if (m.role === 'assistant' && !m.done) {
+      const parentId = m.parentId;
+      removeMessage(history, m.id);
+      const parent = parentId ? history.messages[parentId] : undefined;
+      if (parent && parent.role === 'user' && !parent.childrenIds.length) removeMessage(history, parent.id);
+    }
+  }
+  const current = history.currentId;
+  if (!current || !history.messages[current]) {
+    const roots = Object.values(history.messages).filter((m) => m.parentId === null);
+    history.currentId = roots.length ? deepest(history, roots[roots.length - 1].id) : null;
+  }
+  return history;
+}

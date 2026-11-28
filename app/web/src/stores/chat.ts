@@ -1,7 +1,8 @@
 import { defineStore } from 'pinia';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { api, ApiError } from '../lib/api';
-import { addMessage, branch, deepest, removeMessage, siblingsOf } from '../lib/history';
+import { addMessage, branch, deepest, dropUnfinished, removeMessage, siblingsOf } from '../lib/history';
+import { clearPrivateSession, loadPrivateSession, savePrivateSession } from '../lib/privateSession';
 import { router } from '../router';
 import type { History, Message } from '../types';
 import { useChatListStore } from './chatList';
@@ -25,6 +26,40 @@ export const useChatStore = defineStore('chat', () => {
   const sending = ref(false);
   /** Text put back in the input when the user stops a request. */
   const draft = ref('');
+
+  /** Short message shown when the session enters or leaves private mode. */
+  const notice = ref('');
+  let noticeTimer: ReturnType<typeof setTimeout> | undefined;
+
+  // A reload inside the same tab restores the private session. A new tab starts clean.
+  const restored = loadPrivateSession();
+  if (restored) {
+    chatId.value = restored.chatId;
+    title.value = restored.title;
+    history.value = dropUnfinished(restored.history);
+    mode.enterPrivate();
+  }
+
+  // The state machine has two states. Private turns follow the mode: kept in sessionStorage while private, erased otherwise.
+  watch(
+    [history, chatId, title, () => mode.isPrivate],
+    () => {
+      if (mode.isPrivate) savePrivateSession({ chatId: chatId.value, title: title.value, history: history.value });
+      else clearPrivateSession();
+    },
+    { deep: true },
+  );
+
+  watch(
+    () => mode.isPrivate,
+    (isPrivate) => {
+      notice.value = isPrivate
+        ? 'This conversation is private. Nothing from now on is saved.'
+        : 'Back to normal mode. The private messages were removed.';
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => (notice.value = ''), 5000);
+    },
+  );
 
   let controller: AbortController | null = null;
   let pending: { userId: string; assistantId: string; removeUser: boolean; userParentId: string | null } | null = null;
@@ -216,6 +251,7 @@ export const useChatStore = defineStore('chat', () => {
     messages,
     sending,
     draft,
+    notice,
     newChat,
     loadChat,
     send,
