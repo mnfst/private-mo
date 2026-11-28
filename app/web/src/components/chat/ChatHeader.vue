@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ChevronLeft, Lock, SquarePen } from 'lucide-vue-next';
+import { ChevronLeft, SquarePen } from 'lucide-vue-next';
 import { useModeStore } from '../../stores/mode';
 import FloatingIconButton from '../shared/FloatingIconButton.vue';
+import IncognitoIcon from '../shared/IncognitoIcon.vue';
 import MascotAvatar from '../shared/MascotAvatar.vue';
 
 const emit = defineEmits<{ openChats: []; newChat: [] }>();
@@ -49,7 +50,7 @@ const modeStore = useModeStore();
           class="absolute left-[calc(50%+var(--spacing-header-pill-w)/2+var(--spacing)*2)] flex items-center gap-1.5 whitespace-nowrap text-body font-semibold text-primary"
           role="status"
         >
-          <Lock class="size-icon-sm" :stroke-width="2.4" />
+          <IncognitoIcon class="size-icon" />
           Private chat
         </span>
       </Transition>

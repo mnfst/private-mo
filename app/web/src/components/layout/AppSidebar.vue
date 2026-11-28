@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Lock, Pencil, SquarePen, Trash2, X } from 'lucide-vue-next';
+import { Pencil, SquarePen, Trash2, X } from 'lucide-vue-next';
 import { computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { groupByDate } from '../../lib/dates';
@@ -7,6 +7,7 @@ import { useChatStore } from '../../stores/chat';
 import { useChatListStore } from '../../stores/chatList';
 import { useModeStore } from '../../stores/mode';
 import { useUiStore } from '../../stores/ui';
+import IncognitoIcon from '../shared/IncognitoIcon.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -90,11 +91,10 @@ function onScroll(e: Event) {
         type="button"
         title="New private chat: nothing is saved"
         aria-label="New private chat"
-        class="flex h-floating flex-1 items-center justify-center gap-1.5 rounded-icon-button bg-primary-dark text-body font-semibold text-text-on-primary shadow-floating transition-opacity hover:opacity-90"
+        class="flex size-floating shrink-0 items-center justify-center rounded-icon-button bg-primary-dark text-text-on-primary shadow-floating transition-opacity hover:opacity-90"
         @click="newPrivateChat"
       >
-        <Lock class="size-icon-sm" :stroke-width="2.4" />
-        Private
+        <IncognitoIcon class="size-icon" />
       </button>
     </div>
 
