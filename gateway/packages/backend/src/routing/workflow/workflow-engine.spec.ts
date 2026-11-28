@@ -74,7 +74,7 @@ describe('runWorkflow', () => {
       matched: false,
     });
     expect(result.steps[2].detail).toEqual({
-      threshold: 0.5,
+      threshold: 0.13,
       model: 'shieldstral',
       score: 0.93,
       verdict: 'yes',

@@ -4,12 +4,24 @@ import { input, privacy, scoring, withClassifier } from './__tests__/workflow-en
 
 describe('runWorkflow classifier step', () => {
   it('needs a score strictly above the threshold to say yes', async () => {
-    const atThreshold = await runWorkflow(privacy(), input(), scoring(0.5));
+    const atThreshold = await runWorkflow(privacy(), input(), scoring(0.13));
     expect(atThreshold.steps[2].output).toBe('no');
 
     const strict = withClassifier({ threshold: 0.9 });
     expect((await runWorkflow(strict, input(), scoring(0.89))).steps[2].output).toBe('no');
     expect((await runWorkflow(strict, input(), scoring(0.91))).steps[2].output).toBe('yes');
+  });
+
+  it('reports the score of each question when the classifier gives them', async () => {
+    const classify: WorkflowClassify = jest.fn(async () => ({
+      score: 0.8,
+      scores: [0.8, 0.02, 0.0104],
+    }));
+    const result = await runWorkflow(privacy(), input(), classify);
+
+    expect(result.steps[2].detail).toMatchObject({ score: 0.8, scores: '0.800, 0.020, 0.010' });
+    const single = await runWorkflow(privacy(), input(), scoring(0.8));
+    expect(single.steps[2].detail).not.toHaveProperty('scores');
   });
 
   it('does not call the classifier for an empty message', async () => {

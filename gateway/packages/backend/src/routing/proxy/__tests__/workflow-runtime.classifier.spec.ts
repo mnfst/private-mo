@@ -44,16 +44,17 @@ describe('WorkflowRuntimeService classifier calls', () => {
       expect(result.route).toEqual(privateRoute);
     });
 
-    it.each([[429], [503]])('takes the failure branch on HTTP %i', async (status) => {
-      const { runtime, fallbackService } = makeRuntime();
-      fallbackService.tryForwardToProvider.mockResolvedValue(
-        forwardOf(new Response('busy', { status })),
+    it('takes the failure branch on an HTTP error that is not a busy signal', async () => {
+      const { runtime, fallbackService, pause } = makeRuntime();
+      fallbackService.tryForwardToProvider.mockImplementation(async () =>
+        forwardOf(new Response('nope', { status: 401 })),
       );
 
       const result = await runtime.run(privacy(), request(chat('hello')));
 
-      expect(result.steps[2].detail.failed).toBe(`http_${status}`);
-      expect(warn).toHaveBeenCalledWith(expect.stringContaining(`HTTP ${status}`));
+      expect(result.steps[2].detail.failed).toBe('http_401');
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('HTTP 401'));
+      expect(pause).not.toHaveBeenCalled();
     });
 
     it('takes the failure branch when the answer is not JSON', async () => {
@@ -86,13 +87,15 @@ describe('WorkflowRuntimeService classifier calls', () => {
 
     it('does not stack calls behind a classifier that is still starting', async () => {
       const { runtime, fallbackService } = makeRuntime();
-      let finishColdStart: (value: ReturnType<typeof forwardOf>) => void = () => undefined;
-      fallbackService.tryForwardToProvider.mockImplementationOnce(
-        () =>
-          new Promise<ReturnType<typeof forwardOf>>((resolve) => {
-            finishColdStart = resolve;
-          }),
-      );
+      let finishColdStart: () => void = () => undefined;
+      const cold = new Promise<void>((resolve) => {
+        finishColdStart = resolve;
+      });
+      const answer = async () => forwardOf(classifierResponse(-0.05, -4));
+      // One call per question: all three wait for the cold start.
+      for (let i = 0; i < 3; i++) {
+        fallbackService.tryForwardToProvider.mockImplementationOnce(() => cold.then(answer));
+      }
 
       // First request: the classifier is cold, the step times out after 1.5 s.
       const first = runtime.run(privacy(), request(chat('hello')));
@@ -102,14 +105,14 @@ describe('WorkflowRuntimeService classifier calls', () => {
       // Second request: answered at once, without another classifier call.
       const second = await runtime.run(privacy(), request(chat('hello again')));
       expect(second.steps[2]).toMatchObject({ output: 'yes', detail: { failed: 'warming_up' } });
-      expect(fallbackService.tryForwardToProvider).toHaveBeenCalledTimes(1);
+      expect(fallbackService.tryForwardToProvider).toHaveBeenCalledTimes(3);
 
       // The cold start ends: the next request is classified normally again.
-      finishColdStart(forwardOf(classifierResponse(-0.05, -4)));
+      finishColdStart();
       await jest.advanceTimersByTimeAsync(0);
       const third = await runtime.run(privacy(), request(chat('third')));
       expect(third.steps[2].detail.failed).toBeNull();
-      expect(fallbackService.tryForwardToProvider).toHaveBeenCalledTimes(2);
+      expect(fallbackService.tryForwardToProvider).toHaveBeenCalledTimes(6);
     });
 
     it('lets requests run side by side while the classifier answers in time', async () => {
@@ -125,7 +128,7 @@ describe('WorkflowRuntimeService classifier calls', () => {
       const first = runtime.run(privacy(), request(chat('one')));
       const second = runtime.run(privacy(), request(chat('two')));
       await jest.advanceTimersByTimeAsync(200);
-      expect(fallbackService.tryForwardToProvider).toHaveBeenCalledTimes(2);
+      expect(fallbackService.tryForwardToProvider).toHaveBeenCalledTimes(6);
 
       answers.forEach((answer) => answer(forwardOf(classifierResponse(-0.05, -4))));
       await jest.advanceTimersByTimeAsync(0);
@@ -140,7 +143,7 @@ describe('WorkflowRuntimeService classifier calls', () => {
       await runtime.run(privacy(), request(chat('hello')));
 
       expect(timeout).toHaveBeenCalledWith(CLASSIFIER_SAFETY_TIMEOUT_MS);
-      expect(CLASSIFIER_SAFETY_TIMEOUT_MS).toBe(300_000);
+      expect(CLASSIFIER_SAFETY_TIMEOUT_MS).toBe(600_000);
       timeout.mockRestore();
     });
   });

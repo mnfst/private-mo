@@ -19,7 +19,8 @@ export const WORKFLOW_LIMITS = {
   value: 128,
   text: 500,
   metadataEntries: 8,
-  thresholdDefault: 0.5,
+  questions: 5,
+  thresholdDefault: 0.13,
   timeoutMin: 200,
   timeoutMax: 10_000,
   timeoutDefault: 1_500,
@@ -126,13 +127,24 @@ function parseCondition(base: NodeBase, raw: RawNode, what: string): WorkflowCon
   };
 }
 
+/** The questions of an AI check. A workflow saved with a single `question` is still read. */
+function parseQuestions(raw: RawNode, what: string): string[] {
+  const list = Array.isArray(raw.questions) ? raw.questions : [raw.question];
+  if (list.length > WORKFLOW_LIMITS.questions) {
+    fail(`${what} has more than ${WORKFLOW_LIMITS.questions} questions`);
+  }
+  return list
+    .map((entry) => text(entry, WORKFLOW_LIMITS.text, `${what} question`))
+    .filter((entry) => entry !== '');
+}
+
 function parseClassifier(base: NodeBase, raw: RawNode, what: string): WorkflowClassifierNode {
   const { timeoutMin, timeoutMax, timeoutDefault, thresholdDefault } = WORKFLOW_LIMITS;
   return {
     ...base,
     type: 'classifier',
     route: parseRoute(raw.route, what),
-    question: text(raw.question, WORKFLOW_LIMITS.text, `${what} question`),
+    questions: parseQuestions(raw, what),
     instruction: text(raw.instruction, WORKFLOW_LIMITS.text, `${what} instruction`),
     threshold: clampNumber(raw.threshold, 0, 1, thresholdDefault),
     timeoutMs: Math.round(clampNumber(raw.timeoutMs, timeoutMin, timeoutMax, timeoutDefault)),

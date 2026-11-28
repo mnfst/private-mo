@@ -257,7 +257,7 @@ export type { WorkflowParseResult } from './workflow-validate';
 export {
   WORKFLOW_PRIVATE_KEY,
   WORKFLOW_PRIVATE_VALUE,
-  WORKFLOW_DEFAULT_QUESTION,
+  WORKFLOW_DEFAULT_QUESTIONS,
   WORKFLOW_DEFAULT_INSTRUCTION,
   WORKFLOW_NODE_LABELS,
   createConditionNode,

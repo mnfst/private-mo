@@ -9,7 +9,11 @@ import {
 import type { ResolveResponse } from '../dto/resolve-response';
 import { WorkflowService } from '../workflow/workflow.service';
 import { WorkflowRunService } from '../workflow/workflow-run.service';
-import { runWorkflow, type RoutedClassifierNode } from '../workflow/workflow-engine';
+import {
+  runWorkflow,
+  type RoutedClassifierNode,
+  type WorkflowClassification,
+} from '../workflow/workflow-engine';
 import { buildWorkflowInput } from '../workflow/workflow-request';
 import { buildClassifierRequest, scoreFromChatCompletion } from '../workflow/shieldstral';
 import { ProxyFallbackService, normalizeProviderModel } from './proxy-fallback.service';
@@ -20,7 +24,11 @@ import type { ResolveChatBody } from './proxy-types';
  * timeout: when the engine stops waiting, the call keeps running so a cold
  * classifier (a scale-to-zero instance) finishes starting in the background.
  */
-export const CLASSIFIER_SAFETY_TIMEOUT_MS = 5 * 60_000;
+export const CLASSIFIER_SAFETY_TIMEOUT_MS = 10 * 60_000;
+
+/** A cold or busy classifier answers with these; the call is tried again, with a growing pause. */
+const RETRYABLE_STATUSES = new Set([429, 502, 503, 504]);
+export const CLASSIFIER_RETRY_DELAYS_MS = [2_000, 4_000, 8_000, 16_000, 30_000];
 
 /** A workflow walk that ended without a model: a Manifest bug or a broken config. */
 export class WorkflowRoutingError extends Error {
@@ -63,7 +71,12 @@ export interface WorkflowRouting {
 interface PendingCall {
   startedAt: number;
   timeoutMs: number;
+  /** The classifier answered that it is starting or overloaded. */
+  busy?: boolean;
 }
+
+/** The classifier is starting or overloaded (HTTP 429, 502, 503 or 504). */
+class ClassifierBusyError extends Error {}
 
 function routeKey(route: ModelRoute): string {
   return [route.provider.toLowerCase(), route.authType, route.model].join('\u0000');
@@ -138,7 +151,7 @@ export class WorkflowRuntimeService {
     node: RoutedClassifierNode,
     message: string,
     context: WorkflowContext,
-  ): Promise<{ score: number }> {
+  ): Promise<WorkflowClassification> {
     const key = routeKey(node.route);
     // An earlier call that outlived its timeout means the classifier is cold.
     // Do not stack more calls behind it: fail now and let that one warm it up.
@@ -148,27 +161,94 @@ export class WorkflowRuntimeService {
     const calls = this.pending.get(key) ?? new Set<PendingCall>();
     calls.add(call);
     this.pending.set(key, calls);
-    try {
-      return { score: await this.callClassifier(node, message, context) };
-    } finally {
+    const signal = AbortSignal.timeout(CLASSIFIER_SAFETY_TIMEOUT_MS);
+    const release = () => {
       calls.delete(call);
       if (calls.size === 0) this.pending.delete(key);
+    };
+    try {
+      // One call per question, in parallel; the step goes by the highest score.
+      const scores = await Promise.all(
+        node.questions.map((question) => this.ask(node, question, message, context, signal)),
+      );
+      release();
+      return { score: Math.max(...scores), scores };
+    } catch (error) {
+      if (!(error instanceof ClassifierBusyError)) {
+        release();
+        throw error;
+      }
+      // The request takes the failure branch now; the classifier keeps being
+      // called in the background until it answers, so it finishes starting.
+      call.busy = true;
+      void this.warmUp(node, message, context, signal).finally(release);
+      throw error;
     }
   }
 
   private isWarmingUp(key: string): boolean {
     const now = Date.now();
     for (const call of this.pending.get(key) ?? []) {
-      if (now - call.startedAt > call.timeoutMs) return true;
+      if (call.busy || now - call.startedAt > call.timeoutMs) return true;
     }
     return false;
   }
 
-  private async callClassifier(
+  private async ask(
+    node: RoutedClassifierNode,
+    question: string,
+    message: string,
+    context: WorkflowContext,
+    signal: AbortSignal,
+  ): Promise<number> {
+    const response = await this.callClassifier(node, question, message, context, signal);
+    if (RETRYABLE_STATUSES.has(response.status)) {
+      throw new ClassifierBusyError(`http_${response.status}`);
+    }
+    return this.readScore(node, response);
+  }
+
+  /** Calls a busy classifier again, with a growing pause, until it answers. Never throws. */
+  private async warmUp(
     node: RoutedClassifierNode,
     message: string,
     context: WorkflowContext,
-  ): Promise<number> {
+    signal: AbortSignal,
+  ): Promise<void> {
+    const question = node.questions[0] ?? '';
+    for (const delay of CLASSIFIER_RETRY_DELAYS_MS) {
+      await this.pause(delay);
+      try {
+        await this.ask(node, question, message, context, signal);
+        return;
+      } catch (error) {
+        if (!(error instanceof ClassifierBusyError)) return;
+      }
+    }
+  }
+
+  /** Overridable in tests, so retries do not wait for real. */
+  protected pause(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  private async readScore(node: RoutedClassifierNode, response: Response): Promise<number> {
+    if (!response.ok) {
+      this.logger.warn(
+        `Workflow classifier ${node.route.provider}/${node.route.model} answered HTTP ${response.status}`,
+      );
+      throw new Error(`http_${response.status}`);
+    }
+    return scoreFromChatCompletion(await this.readJson(response));
+  }
+
+  private async callClassifier(
+    node: RoutedClassifierNode,
+    question: string,
+    message: string,
+    context: WorkflowContext,
+    signal: AbortSignal,
+  ): Promise<Response> {
     const { agentId, tenantId } = context;
     const { route } = node;
     const credentials = await this.fallbackService.resolveCredentialsForRoute({
@@ -185,10 +265,10 @@ export class WorkflowRuntimeService {
       provider: route.provider,
       apiKey: credentials.apiKey,
       model,
-      body: buildClassifierRequest(model, node.instruction, node.question, message),
+      body: buildClassifierRequest(model, node.instruction, question, message),
       stream: false,
       sessionKey: 'workflow',
-      signal: AbortSignal.timeout(CLASSIFIER_SAFETY_TIMEOUT_MS),
+      signal,
       agentId,
       tenantId,
       rawApiKey: credentials.rawApiKey,
@@ -199,13 +279,7 @@ export class WorkflowRuntimeService {
       providerRegion: credentials.providerRegion,
       tenantProviderId: credentials.tenantProviderId,
     });
-    if (!forward.response.ok) {
-      this.logger.warn(
-        `Workflow classifier ${route.provider}/${model} answered HTTP ${forward.response.status}`,
-      );
-      throw new Error(`http_${forward.response.status}`);
-    }
-    return scoreFromChatCompletion(await this.readJson(forward.response));
+    return forward.response;
   }
 
   private async readJson(response: Response): Promise<unknown> {

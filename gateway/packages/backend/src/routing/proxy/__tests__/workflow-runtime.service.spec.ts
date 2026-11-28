@@ -96,9 +96,7 @@ describe('WorkflowRuntimeService', () => {
         role: 'system',
         content: CLASSIFIER_SYSTEM_PROMPT,
       });
-      expect(forwardArgs.body.messages[1].content).toContain(
-        '<Document>: [User] My biopsy came back',
-      );
+      expect(forwardArgs.body.messages[1].content).toContain('<Document>: My biopsy came back');
       expect(forwardArgs.signal).toBeInstanceOf(AbortSignal);
       // Never recorded as a provider attempt, never merged with saved parameters.
       expect(forwardArgs.startProviderAttempt).toBeUndefined();
@@ -107,7 +105,7 @@ describe('WorkflowRuntimeService', () => {
 
     it('routes to the standard model when the classifier says no', async () => {
       const { runtime, fallbackService } = makeRuntime();
-      fallbackService.tryForwardToProvider.mockResolvedValue(
+      fallbackService.tryForwardToProvider.mockImplementation(async () =>
         forwardOf(classifierResponse(-5, -0.01)),
       );
 
@@ -152,7 +150,7 @@ describe('WorkflowRuntimeService', () => {
       expect(resolveChatBody).toHaveBeenCalledTimes(1);
       expect(
         fallbackService.tryForwardToProvider.mock.calls[0][0].body.messages[1].content,
-      ).toContain('[User] converted from the Responses API');
+      ).toContain('<Document>: converted from the Responses API');
     });
 
     it('fails the request when the walk cannot reach a model', async () => {
@@ -161,7 +159,7 @@ describe('WorkflowRuntimeService', () => {
         node.type === 'classifier' ? { ...node, outputs: { yes: 'private', no: null } } : node,
       );
       const { runtime, runs, fallbackService } = makeRuntime({ ...broken, nodes });
-      fallbackService.tryForwardToProvider.mockResolvedValue(
+      fallbackService.tryForwardToProvider.mockImplementation(async () =>
         forwardOf(classifierResponse(-5, -0.01)),
       );
 

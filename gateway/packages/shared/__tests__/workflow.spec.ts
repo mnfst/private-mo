@@ -91,6 +91,9 @@ describe('workflow templates', () => {
     expect(classifier.outputs).toEqual({ yes: null, no: null });
     expect(classifier.onError).toBe('yes');
     expect(classifier.threshold).toBe(WORKFLOW_LIMITS.thresholdDefault);
+    expect(classifier.threshold).toBe(0.13);
+    expect(classifier.questions).toHaveLength(3);
+    expect(classifier.instruction).toBe('Apply a low tolerance threshold.');
     expect(createInferenceNode('c', null)).toMatchObject({
       route: null,
       metadata: {},
@@ -133,7 +136,7 @@ describe('workflowIssues', () => {
     condition.key = '';
     condition.value = '';
     condition.label = '';
-    classifier.question = '';
+    classifier.questions = [];
     expect(workflowIssues(definition).map((issue) => issue.code)).toEqual([
       'missing_key',
       'missing_value',

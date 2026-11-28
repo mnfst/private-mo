@@ -1,4 +1,4 @@
-import { Show, type Component } from 'solid-js';
+import { Index, Show, type Component } from 'solid-js';
 import {
   WORKFLOW_LIMITS,
   WORKFLOW_PRIVATE_KEY,
@@ -10,6 +10,7 @@ import {
 } from 'manifest-shared';
 import type { AvailableModel, CustomProviderData } from '../../services/api.js';
 import { Field, ModelButton, Segmented } from './WorkflowFields.js';
+import { IconClose, IconPlus } from './icons.js';
 
 interface ModelFormProps {
   models: AvailableModel[];
@@ -27,35 +28,79 @@ const FAILURE_BRANCHES: { value: WorkflowClassifierFailureOutput; label: string 
   { value: 'no', label: 'No branch' },
 ];
 
-/** What the classifier is asked. */
-const ClassifierPrompt: Component<Pick<ClassifierProps, 'node' | 'onChange'>> = (props) => (
-  <>
-    <Field
-      label="Question"
-      for="wf-classifier-question"
-      hint="One yes/no question about the last user message."
-    >
-      <textarea
-        id="wf-classifier-question"
-        class="modal-card__input wf-input wf-input--area"
-        rows={3}
-        maxLength={WORKFLOW_LIMITS.text}
-        value={props.node.question}
-        onInput={(event) => props.onChange({ question: event.currentTarget.value })}
-      />
-    </Field>
-    <Field label="Guidance" for="wf-classifier-instruction" hint="Context and how strict to be.">
-      <textarea
-        id="wf-classifier-instruction"
-        class="modal-card__input wf-input wf-input--area"
-        rows={3}
-        maxLength={WORKFLOW_LIMITS.text}
-        value={props.node.instruction}
-        onInput={(event) => props.onChange({ instruction: event.currentTarget.value })}
-      />
-    </Field>
-  </>
+interface QuestionProps {
+  index: number;
+  value: string;
+  removable: boolean;
+  onInput: (value: string) => void;
+  onRemove: () => void;
+}
+
+const QuestionInput: Component<QuestionProps> = (props) => (
+  <div class="wf-question">
+    <textarea
+      class="modal-card__input wf-input wf-input--area"
+      rows={2}
+      aria-label={`Question ${props.index + 1}`}
+      maxLength={WORKFLOW_LIMITS.text}
+      value={props.value}
+      onInput={(event) => props.onInput(event.currentTarget.value)}
+    />
+    <Show when={props.removable}>
+      <button
+        type="button"
+        class="wf-icon-button"
+        aria-label={`Remove question ${props.index + 1}`}
+        onClick={() => props.onRemove()}
+      >
+        <IconClose size={14} />
+      </button>
+    </Show>
+  </div>
 );
+
+/** What the classifier is asked: one call per question, the highest score counts. */
+const ClassifierPrompt: Component<Pick<ClassifierProps, 'node' | 'onChange'>> = (props) => {
+  // An emptied list still shows one box to type in.
+  const questions = () => (props.node.questions.length > 0 ? props.node.questions : ['']);
+  const set = (next: string[]) => props.onChange({ questions: next });
+  return (
+    <>
+      <Field
+        label="Questions"
+        hint="Yes/no questions about the last user message, asked at the same time. The highest score counts."
+      >
+        <Index each={questions()}>
+          {(question, index) => (
+            <QuestionInput
+              index={index}
+              value={question()}
+              removable={questions().length > 1}
+              onInput={(value) => set(questions().map((q, i) => (i === index ? value : q)))}
+              onRemove={() => set(questions().filter((_, i) => i !== index))}
+            />
+          )}
+        </Index>
+        <Show when={questions().length < WORKFLOW_LIMITS.questions}>
+          <button type="button" class="wf-text-button" onClick={() => set([...questions(), ''])}>
+            <IconPlus size={13} />
+            Add a question
+          </button>
+        </Show>
+      </Field>
+      <Field label="Guidance" for="wf-classifier-instruction" hint="Context and how strict to be.">
+        <textarea
+          id="wf-classifier-instruction"
+          class="modal-card__input wf-input wf-input--area"
+          rows={2}
+          maxLength={WORKFLOW_LIMITS.text}
+          value={props.node.instruction}
+          onInput={(event) => props.onChange({ instruction: event.currentTarget.value })}
+        />
+      </Field>
+    </>
+  );
+};
 
 /** When the answer counts as "yes", and what happens when no answer comes. */
 const ClassifierLimits: Component<Pick<ClassifierProps, 'node' | 'onChange'>> = (props) => (
@@ -68,9 +113,9 @@ const ClassifierLimits: Component<Pick<ClassifierProps, 'node' | 'onChange'>> = 
         id="wf-classifier-threshold"
         class="wf-range"
         type="range"
-        min="0.05"
-        max="0.95"
-        step="0.05"
+        min="0.01"
+        max="0.99"
+        step="0.01"
         value={props.node.threshold}
         onInput={(event) => props.onChange({ threshold: Number(event.currentTarget.value) })}
       />

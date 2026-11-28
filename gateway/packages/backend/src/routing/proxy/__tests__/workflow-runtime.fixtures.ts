@@ -80,7 +80,10 @@ export function makeRuntime(active: WorkflowDefinition | null = privacy()) {
     runs as unknown as WorkflowRunService,
     fallbackService as unknown as ProxyFallbackService,
   );
-  return { runtime, workflows, runs, fallbackService };
+  // Retries of a busy classifier pause for seconds: tests do not wait for real.
+  const pause = jest.fn().mockResolvedValue(undefined);
+  (runtime as unknown as { pause: typeof pause }).pause = pause;
+  return { runtime, workflows, runs, fallbackService, pause };
 }
 
 export const chat = (content: string, metadata?: Record<string, string>) => ({

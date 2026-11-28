@@ -32,7 +32,7 @@ export function buildClassifierRequest(
   question: string,
   message: string,
 ): ClassifierRequest {
-  const content = `<Instruct>: ${instruction}\n\n<Query>: ${question}\n\n<Document>: [User] ${message}`;
+  const content = `<Instruct>: ${instruction}\n\n<Query>: ${question}\n\n<Document>: ${message}`;
   return {
     model,
     messages: [

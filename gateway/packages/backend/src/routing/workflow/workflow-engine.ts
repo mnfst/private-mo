@@ -23,11 +23,17 @@ export interface WorkflowInput {
 /** A classifier step whose model has been chosen. */
 export type RoutedClassifierNode = WorkflowClassifierNode & { route: ModelRoute };
 
-/** Asks the classifier model one yes/no question; resolves with the "yes" probability. */
+/** What the classifier answered: the highest "yes" probability, and the one of each question. */
+export interface WorkflowClassification {
+  score: number;
+  scores?: number[];
+}
+
+/** Asks the classifier model the step's yes/no questions about a message. */
 export type WorkflowClassify = (
   node: RoutedClassifierNode,
   message: string,
-) => Promise<{ score: number }>;
+) => Promise<WorkflowClassification>;
 
 interface StepOutcome {
   output: string;
@@ -56,7 +62,7 @@ async function waitForScore(
   node: RoutedClassifierNode,
   message: string,
   classify: WorkflowClassify,
-): Promise<number> {
+): Promise<WorkflowClassification> {
   const call = Promise.resolve().then(() => classify(node, message));
   // The call is never aborted on timeout: a cold classifier keeps warming up
   // behind it. Swallow its late rejection so it cannot crash the process.
@@ -72,7 +78,7 @@ async function waitForScore(
     if (typeof score !== 'number' || !Number.isFinite(score) || score < 0 || score > 1) {
       throw new Error('unreadable');
     }
-    return score;
+    return outcome;
   } finally {
     clearTimeout(timer);
   }
@@ -93,9 +99,11 @@ async function runClassifier(
   try {
     const route = node.route;
     if (!route) throw new Error('no_model');
-    const score = await waitForScore({ ...node, route }, input.message, classify);
+    const { score, scores } = await waitForScore({ ...node, route }, input.message, classify);
     const verdict = score > node.threshold ? 'yes' : 'no';
-    return { output: verdict, detail: { ...base, score, verdict, failed: null } };
+    const detail: WorkflowTraceDetail = { ...base, score, verdict, failed: null };
+    if (scores) detail.scores = scores.map((s) => s.toFixed(3)).join(', ');
+    return { output: verdict, detail };
   } catch (error) {
     return {
       output: node.onError,
