@@ -79,6 +79,12 @@ vi.mock("../../src/components/SetupStepAddProvider.jsx", () => ({
 }));
 
 const mockMarkAgentCreated = vi.fn();
+vi.mock("../../src/pages/Limits.jsx", () => ({
+  default: (props: { embedded?: boolean }) => (
+    <div data-testid="limits-section" data-embedded={String(!!props.embedded)} />
+  ),
+}));
+
 vi.mock("../../src/services/recent-agents.js", () => ({
   markAgentCreated: (...args: unknown[]) => mockMarkAgentCreated(...args),
 }));
@@ -190,6 +196,14 @@ describe("Settings", () => {
   it("renders Setup section", () => {
     render(() => <Settings />);
     expect(screen.getByText("Setup")).toBeDefined();
+  });
+
+  it("renders Limits as an embedded section before the Danger zone", async () => {
+    const { container, getByTestId } = render(() => <Settings />);
+    await vi.waitFor(() => {
+      expect(getByTestId("limits-section").dataset.embedded).toBe("true");
+    });
+    expect(container.querySelector("#limits")?.textContent).toBe("Limits");
   });
 
   it("renders Danger zone", () => {

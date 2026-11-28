@@ -9,23 +9,6 @@ vi.mock("@solidjs/router", () => ({
   useLocation: () => routerState,
 }));
 
-vi.mock("../../src/components/Header.jsx", () => ({
-  default: (props: any) => (
-    <div data-testid="header">
-      Header
-      {props.showMobileNavToggle && (
-        <button
-          data-testid="mobile-nav-toggle"
-          aria-expanded={String(props.mobileNavOpen)}
-          onClick={props.onMobileNavToggle}
-        >
-          Menu
-        </button>
-      )}
-    </div>
-  ),
-}));
-
 vi.mock("../../src/components/Sidebar.jsx", () => ({
   default: (props: any) => (
     <div data-testid="sidebar" data-mobile-open={props.mobileOpen ? "true" : "false"}>
@@ -43,6 +26,9 @@ vi.mock("../../src/components/SubscriptionRequiredModal.jsx", () => ({
 }));
 
 
+const resolvePrimaryHarness = vi.hoisted(() => vi.fn());
+vi.mock("../../src/services/primary-harness.js", () => ({ resolvePrimaryHarness }));
+
 vi.mock("../../src/services/sse.js", () => ({
   connectSse: () => () => {},
   analyticsPing: () => 0,
@@ -51,6 +37,7 @@ vi.mock("../../src/services/sse.js", () => ({
 import App from "../../src/App";
 
 beforeEach(() => {
+  resolvePrimaryHarness.mockReset().mockResolvedValue("private-mo");
   sessionStorage.clear();
   routerState.pathname = "/";
 });
@@ -66,9 +53,17 @@ describe("App", () => {
     expect(container.querySelector('[data-testid="auth-guard"]')).not.toBeNull();
   });
 
-  it("renders Header", () => {
+  it("renders no header bar and resolves the harness on load", () => {
     const { container } = render(() => <App />);
-    expect(container.querySelector('[data-testid="header"]')).not.toBeNull();
+    expect(container.querySelector("header")).toBeNull();
+    expect(resolvePrimaryHarness).toHaveBeenCalled();
+  });
+
+  it("swallows a failed harness lookup", async () => {
+    resolvePrimaryHarness.mockReset().mockRejectedValue(new Error("offline"));
+    const { container } = render(() => <App />);
+    await Promise.resolve();
+    expect(container.querySelector('[data-testid="auth-guard"]')).not.toBeNull();
   });
 
   it("renders main content area", () => {
@@ -91,7 +86,7 @@ describe("App", () => {
   it("does not show mobile navigation toggle on root redirect path", () => {
     routerState.pathname = "/";
     const { container } = render(() => <App />);
-    expect(container.querySelector('[data-testid="mobile-nav-toggle"]')).toBeNull();
+    expect(container.querySelector(".mobile-nav-toggle")).toBeNull();
   });
 });
 
@@ -144,7 +139,7 @@ describe("App with authenticated paths", () => {
     routerState.pathname = "/agents/demo";
 
     const { container } = render(() => <App />);
-    const toggle = container.querySelector('[data-testid="mobile-nav-toggle"]');
+    const toggle = container.querySelector(".mobile-nav-toggle");
     const sidebar = container.querySelector('[data-testid="sidebar"]');
 
     expect(toggle).not.toBeNull();

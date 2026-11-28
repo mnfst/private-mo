@@ -8,6 +8,7 @@ import SetupStepAddProvider from '../components/SetupStepAddProvider.jsx';
 import SetupModal from '../components/SetupModal.jsx';
 import SettingsAutofixSection from './SettingsAutofixSection.jsx';
 import SettingsRecordingSection from './SettingsRecordingSection.jsx';
+import Limits from './Limits.jsx';
 import { agentDisplayName } from '../services/agent-display-name.js';
 import { installOrigin } from '../services/install-endpoints.js';
 import {
@@ -332,6 +333,12 @@ const Settings: Component = () => {
           </div>
         </Show>
       </ErrorBoundary>
+
+      {/* -- Limits (was its own page) ------------------ */}
+      <h2 class="settings-section__title" id="limits">
+        Limits
+      </h2>
+      <Limits embedded />
 
       {/* -- Danger Zone -------------------------------- */}
       <h2 class="settings-section__title settings-section__title--danger">Danger zone</h2>

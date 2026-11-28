@@ -7,11 +7,11 @@ const AuthLayout: ParentComponent = (props) => {
         <div class="auth-logo">
           <a href="https://manifest.build" class="auth-logo__link">
             <img
-              src="/logotype-white.svg"
+              src="/logotype-white.svg?v=alan"
               alt="Manifest LLM Gateway"
               class="auth-logo__img auth-logo__img--light"
             />
-            <img src="/logotype-dark.svg" alt="" class="auth-logo__img auth-logo__img--dark" />
+            <img src="/logotype-dark.svg?v=alan" alt="" class="auth-logo__img auth-logo__img--dark" />
           </a>
         </div>
         {props.children}

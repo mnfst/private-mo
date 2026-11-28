@@ -1,10 +1,10 @@
 /* @refresh reload */
 import { render } from 'solid-js/web';
-import { Router, Route, Navigate } from '@solidjs/router';
+import { Router, Route, Navigate, useParams } from '@solidjs/router';
+import { agentPath } from './services/routing.js';
 import { MetaProvider, Title } from '@solidjs/meta';
 import App from './App.jsx';
 import AuthLayout from './layouts/AuthLayout.jsx';
-import Workspace from './pages/Workspace.jsx';
 import RootRedirect from './components/RootRedirect.jsx';
 import AgentGuard from './components/AgentGuard.jsx';
 import AuthGuard from './components/AuthGuard.jsx';
@@ -18,7 +18,12 @@ import './styles/theme.css';
 
 clearReloadFlag();
 
-const GlobalOverview = lazyReload(() => import('./pages/GlobalOverview.jsx'));
+/** Limits moved into Settings. */
+const LimitsRedirect = () => {
+  const params = useParams<{ agentName: string }>();
+  return <Navigate href={agentPath(params.agentName, '/settings#limits')} />;
+};
+
 const AgentDetail = lazyReload(() => import('./pages/AgentDetail.jsx'));
 const AgentOverview = lazyReload(() => import('./pages/AgentOverview.jsx'));
 const AgentProviders = lazyReload(() => import('./pages/AgentProviders.jsx'));
@@ -28,8 +33,6 @@ const MessageLog = lazyReload(() => import('./pages/MessageLog.jsx'));
 const Settings = lazyReload(() => import('./pages/Settings.jsx'));
 const Routing = lazyReload(() => import('./pages/Routing.jsx'));
 const Workflow = lazyReload(() => import('./pages/Workflow.jsx'));
-const Playground = lazyReload(() => import('./pages/Playground.jsx'));
-const Limits = lazyReload(() => import('./pages/Limits.jsx'));
 const Account = lazyReload(() => import('./pages/Account.jsx'));
 const Upgrade = lazyReload(() => import('./pages/Upgrade.jsx'));
 const CliAuth = lazyReload(() => import('./pages/CliAuth.jsx'));
@@ -49,8 +52,6 @@ const Subscriptions = lazyReload(() => import('./pages/providers/Subscriptions.j
 const Byok = lazyReload(() => import('./pages/providers/Byok.jsx'));
 const LocalProviders = lazyReload(() => import('./pages/providers/Local.jsx'));
 const ConnectionDetail = lazyReload(() => import('./pages/providers/ConnectionDetail.jsx'));
-const McpServer = lazyReload(() => import('./pages/integrations/McpServer.jsx'));
-const Cli = lazyReload(() => import('./pages/integrations/Cli.jsx'));
 
 const GuestLayout: ParentComponent = (props) => (
   <GuestGuard>
@@ -93,16 +94,16 @@ render(
       <Router>
         <Route path="/" component={App}>
           <Route path="/" component={RootRedirect} />
-          <Route path="/overview" component={GlobalOverview} />
+          {/* One harness only: the cross-harness pages land on its Overview. */}
+          <Route path="/overview" component={RootRedirect} />
           <Route path="/messages" component={MessageLog} />
-          <Route path="/harnesses" component={Workspace} />
-          <Route path="/playground" component={Playground} />
+          <Route path="/harnesses" component={RootRedirect} />
+          <Route path="/playground" component={RootRedirect} />
           <Route path="/providers/subscriptions" component={Subscriptions} />
           <Route path="/providers/usage-based" component={Byok} />
           <Route path="/providers/local" component={LocalProviders} />
           <Route path="/providers/connections/:connectionId" component={ConnectionDetail} />
-          <Route path="/integrations/mcp" component={McpServer} />
-          <Route path="/integrations/cli" component={Cli} />
+          <Route path="/integrations/*" component={RootRedirect} />
           <Route path="/harnesses/:agentName" component={AgentGuard}>
             {/* Redirects: /limits → /guardrails, /messages → global /messages */}
             <Route path="/limits" component={AgentLimitsRedirect} />
@@ -115,7 +116,8 @@ render(
               <Route path="/routing" component={Routing} />
               <Route path="/workflow" component={Workflow} />
               <Route path="/providers" component={AgentProviders} />
-              <Route path="/guardrails" component={Limits} />
+              {/* Limits now live in Settings. */}
+              <Route path="/guardrails" component={LimitsRedirect} />
               <Route path="/settings/*" component={Settings} />
             </Route>
 
