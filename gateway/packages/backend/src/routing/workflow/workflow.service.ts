@@ -2,7 +2,6 @@ import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import {
-  createDefaultWorkflow,
   parseWorkflowDefinition,
   workflowIssues,
   type ModelRoute,
@@ -14,7 +13,7 @@ import { AgentWorkflow } from '../../entities/agent-workflow.entity';
 import { TtlCache } from '../../common/utils/ttl-cache';
 import { ModelDiscoveryService } from '../../model-discovery/model-discovery.service';
 import { RoutingCacheService } from '../routing-core/routing-cache.service';
-import { canonicalizeWorkflowRoutes, workflowHasRoutes } from './workflow-routes';
+import { canonicalizeWorkflowRoutes, defaultWorkflow, workflowHasRoutes } from './workflow-routes';
 
 const ACTIVE_CACHE_TTL_MS = 120_000;
 const ACTIVE_CACHE_MAX_AGENTS = 5_000;
@@ -67,7 +66,8 @@ export class WorkflowService {
     const row = await this.repo.findOne({ where: { agent_id: agentId, tenant_id: tenantId } });
     const stored = row ? this.storedDefinition(row) : null;
     if (!row || !stored) {
-      const definition = createDefaultWorkflow(defaultRoute);
+      const models = await this.discoveryService.getModelsForAgent(tenantId, agentId);
+      const definition = defaultWorkflow(models, defaultRoute);
       return {
         enabled: false,
         saved: false,

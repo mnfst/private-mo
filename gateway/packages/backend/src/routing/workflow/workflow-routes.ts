@@ -1,4 +1,9 @@
-import type { ModelRoute, WorkflowDefinition } from 'manifest-shared';
+import {
+  WORKFLOW_DEFAULT_MODELS,
+  createPrivacyWorkflow,
+  type ModelRoute,
+  type WorkflowDefinition,
+} from 'manifest-shared';
 import type { DiscoveredModel } from '../../model-discovery/model-fetcher';
 import { resolveModelRoute } from '../routing-core/resolve-model-route';
 
@@ -39,4 +44,26 @@ export function workflowHasRoutes(definition: WorkflowDefinition): boolean {
   return definition.nodes.some(
     (node) => (node.type === 'classifier' || node.type === 'inference') && node.route !== null,
   );
+}
+
+/** The route of a model the harness can reach under this name, or null. */
+function connectedRoute(name: string, models: readonly DiscoveredModel[]): ModelRoute | null {
+  const resolution = resolveModelRoute(name, models);
+  return resolution.ok ? { ...resolution.route, keyLabel: null } : null;
+}
+
+/**
+ * The workflow a harness starts with: the privacy flow, with each step's model
+ * filled in when the harness has it connected. The standard model falls back
+ * to what the harness routes to today.
+ */
+export function defaultWorkflow(
+  models: readonly DiscoveredModel[],
+  currentRoute: ModelRoute | null,
+): WorkflowDefinition {
+  return createPrivacyWorkflow({
+    classifier: connectedRoute(WORKFLOW_DEFAULT_MODELS.classifier, models),
+    private: connectedRoute(WORKFLOW_DEFAULT_MODELS.private, models),
+    standard: connectedRoute(WORKFLOW_DEFAULT_MODELS.standard, models) ?? currentRoute,
+  });
 }
