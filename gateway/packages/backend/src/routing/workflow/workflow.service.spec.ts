@@ -34,8 +34,8 @@ describe('WorkflowService', () => {
       expect(state).toEqual({
         enabled: false,
         saved: false,
-        definition: createDefaultWorkflow(standard),
-        issues: [],
+        definition: createPrivacyWorkflow({ standard, private: null, classifier: null }),
+        issues: expect.arrayContaining([expect.objectContaining({ nodeId: 'private' })]),
         updated_at: null,
       });
     });
@@ -45,8 +45,10 @@ describe('WorkflowService', () => {
       const state = await service.getState('agent-1', 'tenant-1', null);
 
       expect(state.saved).toBe(false);
-      expect(state.issues).toEqual([
-        expect.objectContaining({ nodeId: 'standard', code: 'missing_model' }),
+      expect(state.issues.map((issue) => issue.nodeId)).toEqual([
+        'privacy-check',
+        'private',
+        'standard',
       ]);
     });
 
@@ -67,7 +69,9 @@ describe('WorkflowService', () => {
       const state = await service.getState('agent-1', 'tenant-1', standard);
 
       expect(state).toMatchObject({ enabled: false, saved: false, updated_at: null });
-      expect(state.definition).toEqual(createDefaultWorkflow(standard));
+      expect(state.definition).toEqual(
+        createPrivacyWorkflow({ standard, private: null, classifier: null }),
+      );
       expect(warn).toHaveBeenCalledWith(expect.stringContaining('agent=agent-1 is unreadable'));
     });
   });

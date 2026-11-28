@@ -5,7 +5,12 @@ import {
   type WorkflowDefinition,
 } from 'manifest-shared';
 import type { DiscoveredModel } from '../../model-discovery/model-fetcher';
-import { canonicalRoute, canonicalizeWorkflowRoutes, workflowHasRoutes } from './workflow-routes';
+import {
+  canonicalRoute,
+  canonicalizeWorkflowRoutes,
+  defaultWorkflow,
+  workflowHasRoutes,
+} from './workflow-routes';
 
 function discovered(overrides: Partial<DiscoveredModel>): DiscoveredModel {
   return {
@@ -135,5 +140,47 @@ describe('workflowHasRoutes', () => {
     const definition = createPrivacyWorkflow({ standard: null, private: null, classifier: null });
     expect(workflowHasRoutes(definition)).toBe(false);
     expect(workflowHasRoutes({ ...definition, nodes: [createClassifierNode('c')] })).toBe(false);
+  });
+});
+
+describe('defaultWorkflow', () => {
+  const current: ModelRoute = { provider: 'openai', authType: 'api_key', model: 'gpt-4o' };
+  const routeOf = (definition: WorkflowDefinition, id: string) => {
+    const node = definition.nodes.find((candidate) => candidate.id === id);
+    return node && 'route' in node ? node.route : undefined;
+  };
+
+  it('is the privacy flow, with the models the harness has connected', () => {
+    const shield = 'custom:11111111-1111-1111-1111-111111111111';
+    const credits = 'custom:22222222-2222-2222-2222-222222222222';
+    const definition = defaultWorkflow(
+      [
+        discovered({ id: `${shield}/mistralai/Shieldstral-1.0-3B`, provider: shield }),
+        discovered({ id: `${credits}/claude-opus`, provider: credits }),
+      ],
+      current,
+    );
+    const opus = {
+      provider: credits,
+      authType: 'api_key',
+      model: `${credits}/claude-opus`,
+      keyLabel: null,
+    };
+    expect(routeOf(definition, 'privacy-check')).toEqual({
+      provider: shield,
+      authType: 'api_key',
+      model: `${shield}/mistralai/Shieldstral-1.0-3B`,
+      keyLabel: null,
+    });
+    expect(routeOf(definition, 'private')).toEqual(opus);
+    expect(routeOf(definition, 'standard')).toEqual(opus);
+  });
+
+  it('leaves models to choose when they are not connected, keeping the current one as standard', () => {
+    const definition = defaultWorkflow([], current);
+    expect(routeOf(definition, 'privacy-check')).toBeNull();
+    expect(routeOf(definition, 'private')).toBeNull();
+    expect(routeOf(definition, 'standard')).toEqual(current);
+    expect(routeOf(defaultWorkflow([], null), 'standard')).toBeNull();
   });
 });

@@ -23,6 +23,16 @@ export const WORKFLOW_DEFAULT_QUESTIONS: readonly string[] = [
 ];
 export const WORKFLOW_DEFAULT_INSTRUCTION = 'Apply a low tolerance threshold.';
 
+/**
+ * Models the default workflow looks for among the harness's connected
+ * providers. A step whose model is not connected is left for the user to choose.
+ */
+export const WORKFLOW_DEFAULT_MODELS = {
+  classifier: 'mistralai/Shieldstral-1.0-3B',
+  standard: 'claude-opus',
+  private: 'claude-opus',
+} as const;
+
 export const WORKFLOW_NODE_LABELS: Record<WorkflowNodeType, string> = {
   start: 'Request',
   condition: 'If',
