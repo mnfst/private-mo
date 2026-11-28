@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Pencil, SquarePen, Trash2, X } from 'lucide-vue-next';
+import { Lock, Pencil, SquarePen, Trash2, X } from 'lucide-vue-next';
 import { computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { groupByDate } from '../../lib/dates';
 import { useChatStore } from '../../stores/chat';
 import { useChatListStore } from '../../stores/chatList';
+import { useModeStore } from '../../stores/mode';
 import { useUiStore } from '../../stores/ui';
 
 const router = useRouter();
@@ -12,6 +13,7 @@ const route = useRoute();
 const chat = useChatStore();
 const list = useChatListStore();
 const ui = useUiStore();
+const modeStore = useModeStore();
 
 const groups = computed(() => groupByDate(list.items));
 
@@ -23,6 +25,12 @@ async function newChat() {
   chat.newChat();
   ui.sidebarOpen = false;
   await router.push('/');
+}
+
+/** Starts an empty chat already in private mode: nothing from it is stored. */
+async function newPrivateChat() {
+  await newChat();
+  modeStore.enterPrivate();
 }
 
 async function rename(id: string, current: string) {
@@ -58,22 +66,35 @@ function onScroll(e: Event) {
     :class="ui.sidebarOpen ? 'translate-x-0 shadow-floating' : '-translate-x-full'"
     aria-label="Chats"
   >
+    <div class="flex h-floating items-center justify-end md:hidden">
+      <button
+        type="button"
+        aria-label="Close chats"
+        class="flex size-floating items-center justify-center rounded-icon-button text-icon-grey hover:text-primary"
+        @click="ui.sidebarOpen = false"
+      >
+        <X class="size-icon" />
+      </button>
+    </div>
+
     <div class="flex h-header-row items-center gap-2">
       <button
         type="button"
-        class="flex h-floating flex-1 items-center gap-2 rounded-icon-button bg-bubble-bot px-bubble-x text-body font-semibold text-primary shadow-floating hover:opacity-80"
+        class="flex h-floating flex-1 items-center justify-center gap-1.5 rounded-icon-button bg-bubble-bot text-body font-semibold text-primary shadow-floating transition-opacity hover:opacity-80 dark:bg-surface-tint"
         @click="newChat"
       >
-        <SquarePen class="size-icon" :stroke-width="2" />
+        <SquarePen class="size-icon-sm" :stroke-width="2.2" />
         New chat
       </button>
       <button
         type="button"
-        aria-label="Close"
-        class="flex size-floating items-center justify-center rounded-icon-button text-icon-grey md:hidden"
-        @click="ui.sidebarOpen = false"
+        title="New private chat: nothing is saved"
+        aria-label="New private chat"
+        class="flex h-floating flex-1 items-center justify-center gap-1.5 rounded-icon-button bg-primary-dark text-body font-semibold text-text-on-primary shadow-floating transition-opacity hover:opacity-90"
+        @click="newPrivateChat"
       >
-        <X class="size-icon" />
+        <Lock class="size-icon-sm" :stroke-width="2.4" />
+        Private
       </button>
     </div>
 

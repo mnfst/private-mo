@@ -2,7 +2,6 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useChatStore } from '../../stores/chat';
-import { useModeStore } from '../../stores/mode';
 import { useUiStore } from '../../stores/ui';
 import ChatHeader from './ChatHeader.vue';
 import Composer from './Composer.vue';
@@ -14,14 +13,10 @@ import ScrollToBottomButton from './ScrollToBottomButton.vue';
 const route = useRoute();
 const router = useRouter();
 const chat = useChatStore();
-const modeStore = useModeStore();
 const ui = useUiStore();
 const scroller = ref<HTMLElement | null>(null);
 const content = ref<HTMLElement | null>(null);
 const atBottom = ref(true);
-
-// Hidden dev control: force the private mode before the gateway is ready.
-const showDevControl = import.meta.env.DEV || new URLSearchParams(location.search).has('dev');
 
 // The URL drives the chat, as in Open WebUI. After a first message, chatId already matches and nothing reloads.
 watch(
@@ -89,10 +84,8 @@ async function newChat() {
 <template>
   <div class="relative flex min-h-0 flex-1 flex-col">
     <ChatHeader
-      :show-dev-control="showDevControl"
       @open-chats="ui.sidebarOpen = true"
       @new-chat="newChat"
-      @force-private="modeStore.enterPrivate()"
     />
 
     <div ref="scroller" class="flex-1 overflow-y-auto" @scroll="onScroll">

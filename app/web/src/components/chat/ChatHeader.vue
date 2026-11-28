@@ -4,8 +4,7 @@ import { useModeStore } from '../../stores/mode';
 import FloatingIconButton from '../shared/FloatingIconButton.vue';
 import MascotAvatar from '../shared/MascotAvatar.vue';
 
-defineProps<{ showDevControl: boolean }>();
-const emit = defineEmits<{ openChats: []; newChat: []; forcePrivate: [] }>();
+const emit = defineEmits<{ openChats: []; newChat: [] }>();
 const modeStore = useModeStore();
 </script>
 
@@ -55,16 +54,6 @@ const modeStore = useModeStore();
         </span>
       </Transition>
 
-      <div class="pointer-events-auto flex min-w-floating justify-end">
-        <button
-          v-if="showDevControl && !modeStore.isPrivate"
-          type="button"
-          class="rounded-full px-2 py-1 text-meta text-text-placeholder hover:text-primary"
-          @click="emit('forcePrivate')"
-        >
-          Dev: private
-        </button>
-      </div>
     </div>
   </header>
 </template>
