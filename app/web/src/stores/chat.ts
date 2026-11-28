@@ -139,13 +139,13 @@ export const useChatStore = defineStore('chat', () => {
     try {
       const res = await api.complete(
         {
-          mode: mode.mode,
           chatId: mode.isPrivate ? undefined : savedChatId.value,
           id: assistant.id,
           parentId: user.parentId,
           userMessage: { id: user.id, content: user.content },
           ...(mode.isPrivate ? { messages: prior } : {}),
         },
+        mode.isPrivate,
         signal,
       );
       const live = history.value.messages[assistant.id];
