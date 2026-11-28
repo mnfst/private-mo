@@ -2,17 +2,20 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useChatStore } from '../../stores/chat';
+import { useModeStore } from '../../stores/mode';
 import { useUiStore } from '../../stores/ui';
 import ChatHeader from './ChatHeader.vue';
 import Composer from './Composer.vue';
 import DisclaimerBanner from './DisclaimerBanner.vue';
 import EmptyState from './EmptyState.vue';
 import MessageItem from './MessageItem.vue';
+import PrivateNotice from './PrivateNotice.vue';
 import ScrollToBottomButton from './ScrollToBottomButton.vue';
 
 const route = useRoute();
 const router = useRouter();
 const chat = useChatStore();
+const modeStore = useModeStore();
 const ui = useUiStore();
 const scroller = ref<HTMLElement | null>(null);
 const content = ref<HTMLElement | null>(null);
@@ -40,6 +43,16 @@ const receipt = computed(() => {
     if (list[i].role !== 'user') continue;
     const reply = list[i + 1];
     return { id: list[i].id, status: reply?.done && !reply.error ? ('read' as const) : ('sent' as const) };
+  }
+  return null;
+});
+
+/** The first user message of the private part of the thread: the notice sits under it. */
+const privateTurnId = computed(() => {
+  const list = chat.messages;
+  for (let i = 0; i < list.length; i++) {
+    const m = list[i];
+    if (m.role === 'user' && m.private && !(i > 0 && list[i - 1].private)) return m.id;
   }
   return null;
 });
@@ -97,7 +110,7 @@ async function newChat() {
 
         <Transition name="fade">
           <p
-            v-if="chat.notice"
+            v-if="chat.notice && !modeStore.isPrivate"
             role="status"
             class="mx-auto mt-group-gap rounded-full bg-surface-tint px-banner-x py-1.5 text-center text-meta text-text-default"
           >
@@ -107,13 +120,15 @@ async function newChat() {
 
         <EmptyState v-if="!chat.messages.length" />
         <div v-else class="mt-header-gap flex flex-col gap-group-gap">
-          <MessageItem
-            v-for="m in chat.messages"
-            :key="m.id"
-            :message="m"
-            :receipt="receipt?.id === m.id ? receipt.status : undefined"
-            :latest="m.id === latestAnswerId"
-          />
+          <template v-for="(m, i) in chat.messages" :key="m.id">
+            <MessageItem
+              :message="m"
+              :receipt="receipt?.id === m.id ? receipt.status : undefined"
+              :latest="m.id === latestAnswerId"
+            />
+            <!-- Stays in the thread under the message that made the conversation private. -->
+            <PrivateNotice v-if="privateTurnId === m.id" :from-start="i === 0" />
+          </template>
         </div>
       </div>
     </div>
