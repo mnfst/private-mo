@@ -20,7 +20,7 @@
   width: clamp(480px, 50vw, 760px);
   max-width: 100vw;
   overflow: hidden;
-  border-radius: var(--radius-card) 0 0 var(--radius-card);
+  border-radius: 0;
   background: hsl(var(--popover));
   box-shadow: var(--shadow-lg);
   animation: wf-drawer-in var(--transition-reveal);
