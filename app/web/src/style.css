@@ -191,6 +191,17 @@ body {
 .bubble-md > :last-child {
   margin-bottom: 0;
 }
+/* Loose lists wrap items in <p>: keep the bubble padding as the only outer space. */
+.bubble-md li > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.bubble-md :is(ol, ul) > li:first-child {
+  margin-top: 0;
+}
+.bubble-md :is(ol, ul) > li:last-child {
+  margin-bottom: 0;
+}
 .bubble-md a {
   font-weight: 500;
   text-decoration: none;
