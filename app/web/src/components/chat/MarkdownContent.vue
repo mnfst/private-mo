@@ -12,5 +12,5 @@ const html = computed(() =>
 
 <template>
   <!-- Sanitized with DOMPurify before rendering. -->
-  <div class="prose prose-neutral max-w-none dark:prose-invert" v-html="html" />
+  <div class="bubble-md prose max-w-none" v-html="html" />
 </template>

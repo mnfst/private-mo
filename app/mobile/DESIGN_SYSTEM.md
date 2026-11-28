@@ -107,6 +107,16 @@ Shared (`src/components/shared/`): `MascotAvatar`, `CoinIcon`, `RichText`, `Pres
 
 Interactive elements carry an `accessibilityRole` and an `accessibilityLabel`.
 
+## Web app (`app/web`)
+
+The Vue web chat uses the same tokens, written as Tailwind v4 theme variables in `app/web/src/style.css`. Components use the token utilities only (`bg-bubble-user`, `rounded-bubble`, `px-screen`, `text-message`) and never the Tailwind palette or raw values.
+
+- Private mode keeps its switch to a dark theme: `.dark` redefines the same color tokens with a night palette, and the header shows the private mascot.
+- A bot answer splits into one bubble per top-level markdown block (paragraph, list, code block). A new answer reveals its bubbles 400ms apart, and a reloaded chat shows them at once.
+- Copy, regenerate and version arrows show on hover on desktop. On a touch screen they show under the latest answer only.
+- The header's left button opens the chat list drawer below 768px. The second pill segment starts a new chat.
+- The web composer has no + or mic button because the API takes text only. The send button stays visible and turns into a stop button while Mo answers.
+
 ## Adding a component
 
 1. Add any new value to `tokens.ts`.

@@ -8,7 +8,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/alan-sans": "^5.3.1",
     "dompurify": "^3.5.0",
+    "lucide-vue-next": "^1.0.0",
     "marked": "^18.3.0",
     "pinia": "^4.1.0",
     "vue": "^3.5.46",

@@ -1,20 +1,27 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { Pencil, SquarePen, Trash2, X } from 'lucide-vue-next';
+import { computed, onMounted, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { groupByDate } from '../../lib/dates';
 import { useChatStore } from '../../stores/chat';
 import { useChatListStore } from '../../stores/chatList';
+import { useUiStore } from '../../stores/ui';
 
 const router = useRouter();
+const route = useRoute();
 const chat = useChatStore();
 const list = useChatListStore();
+const ui = useUiStore();
 
 const groups = computed(() => groupByDate(list.items));
 
 onMounted(() => list.refresh());
+// On small screens the drawer closes once a chat is picked.
+watch(() => route.fullPath, () => (ui.sidebarOpen = false));
 
 async function newChat() {
   chat.newChat();
+  ui.sidebarOpen = false;
   await router.push('/');
 }
 
@@ -37,35 +44,70 @@ function onScroll(e: Event) {
 </script>
 
 <template>
-  <aside
-    class="flex w-64 shrink-0 flex-col border-r border-neutral-200 bg-neutral-50 p-3 transition-colors duration-700 dark:border-neutral-800 dark:bg-neutral-900"
-  >
-    <button
-      class="rounded-lg px-3 py-2 text-left text-sm font-medium hover:bg-neutral-200 dark:hover:bg-neutral-800"
-      @click="newChat"
-    >
-      New chat
-    </button>
+  <Transition name="fade">
+    <div
+      v-if="ui.sidebarOpen"
+      class="fixed inset-0 z-20 bg-text-strong/20 md:hidden"
+      aria-hidden="true"
+      @click="ui.sidebarOpen = false"
+    />
+  </Transition>
 
-    <nav class="mt-3 flex-1 overflow-y-auto" @scroll="onScroll">
-      <p v-if="!list.items.length" class="px-3 py-2 text-xs text-neutral-500">No saved chats yet.</p>
-      <section v-for="group in groups" :key="group.label" class="mb-3">
-        <h2 class="px-3 py-1 text-xs font-medium text-neutral-500">{{ group.label }}</h2>
+  <aside
+    class="fixed inset-y-0 left-0 z-30 flex w-sidebar flex-col bg-bubble-bot px-bubble-x pt-bubble-y transition-[transform,background-color] duration-300 md:static md:translate-x-0 md:bg-transparent"
+    :class="ui.sidebarOpen ? 'translate-x-0 shadow-floating' : '-translate-x-full'"
+    aria-label="Chats"
+  >
+    <div class="flex h-header-row items-center gap-2">
+      <button
+        type="button"
+        class="flex h-floating flex-1 items-center gap-2 rounded-icon-button bg-bubble-bot px-bubble-x text-body font-semibold text-primary shadow-floating hover:opacity-80"
+        @click="newChat"
+      >
+        <SquarePen class="size-icon" :stroke-width="2" />
+        New chat
+      </button>
+      <button
+        type="button"
+        aria-label="Close"
+        class="flex size-floating items-center justify-center rounded-icon-button text-icon-grey md:hidden"
+        @click="ui.sidebarOpen = false"
+      >
+        <X class="size-icon" />
+      </button>
+    </div>
+
+    <nav class="mt-bubble-y flex-1 overflow-y-auto pb-screen" @scroll="onScroll">
+      <p v-if="!list.items.length" class="px-bubble-x py-2 text-meta text-text-placeholder">No saved chats yet.</p>
+      <section v-for="group in groups" :key="group.label" class="mb-bubble-y">
+        <h2 class="px-bubble-x py-1 text-meta font-semibold text-text-placeholder">{{ group.label }}</h2>
         <div
           v-for="item in group.items"
           :key="item.id"
-          class="group flex items-center rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800"
-          :class="{ 'bg-neutral-200 dark:bg-neutral-800': chat.chatId === item.id }"
+          class="group flex items-center rounded-icon-button transition-colors hover:bg-surface-tint"
+          :class="chat.chatId === item.id ? 'bg-surface-tint text-primary' : 'text-text-default'"
         >
-          <router-link :to="`/c/${item.id}`" class="min-w-0 flex-1 truncate px-3 py-2 text-sm">
+          <router-link :to="`/c/${item.id}`" class="min-w-0 flex-1 truncate px-bubble-x py-2 text-body">
             {{ item.title }}
           </router-link>
-          <span class="hidden pr-2 group-hover:flex">
-            <button class="px-1 text-xs text-neutral-500 hover:text-neutral-900 dark:hover:text-white" title="Rename" @click="rename(item.id, item.title)">
-              Edit
+          <span class="hidden pr-1 group-hover:flex group-focus-within:flex">
+            <button
+              type="button"
+              aria-label="Rename"
+              title="Rename"
+              class="rounded-full p-1.5 text-text-placeholder hover:text-primary"
+              @click="rename(item.id, item.title)"
+            >
+              <Pencil class="size-icon-sm" />
             </button>
-            <button class="px-1 text-xs text-neutral-500 hover:text-red-500" title="Delete" @click="remove(item.id)">
-              Delete
+            <button
+              type="button"
+              aria-label="Delete"
+              title="Delete"
+              class="rounded-full p-1.5 text-text-placeholder hover:text-danger"
+              @click="remove(item.id)"
+            >
+              <Trash2 class="size-icon-sm" />
             </button>
           </span>
         </div>
