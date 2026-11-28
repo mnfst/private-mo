@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft, SquarePen } from 'lucide-vue-next';
+import { ChevronLeft, Lock, SquarePen } from 'lucide-vue-next';
 import { useModeStore } from '../../stores/mode';
 import FloatingIconButton from '../shared/FloatingIconButton.vue';
 import MascotAvatar from '../shared/MascotAvatar.vue';
@@ -24,13 +24,29 @@ const modeStore = useModeStore();
       </div>
 
       <div
-        class="pointer-events-auto absolute left-1/2 flex h-header-pill-h w-header-pill-w -translate-x-1/2 items-center justify-between rounded-full bg-bubble-bot px-pill-inset shadow-floating transition-colors duration-700"
+        class="pointer-events-auto absolute left-1/2 flex h-header-pill-h min-w-header-pill-w -translate-x-1/2 items-center justify-between rounded-full bg-bubble-bot px-pill-inset shadow-floating transition-colors duration-700"
       >
         <span
-          class="block size-header-segment rounded-full shadow-raised"
+          class="block size-header-segment shrink-0 rounded-full shadow-raised"
           :title="modeStore.isPrivate ? 'Private mode' : 'Mo'"
         >
           <MascotAvatar :mode="modeStore.isPrivate ? 'private' : 'default'" />
+        </span>
+        <!-- Private mode: a label slides out right of the mascot. -->
+        <span
+          class="grid transition-[grid-template-columns] duration-500 ease-out"
+          :class="modeStore.isPrivate ? 'grid-cols-[1fr]' : 'grid-cols-[0fr]'"
+          :aria-hidden="!modeStore.isPrivate"
+        >
+          <span class="overflow-hidden">
+            <span
+              class="flex items-center gap-1.5 whitespace-nowrap pr-1 pl-2.5 text-body font-semibold text-primary"
+              role="status"
+            >
+              <Lock class="size-icon-sm" :stroke-width="2.4" />
+              Private chat
+            </span>
+          </span>
         </span>
         <button
           type="button"
