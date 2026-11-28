@@ -2,7 +2,8 @@
 
 The Private Mo chat app.
 
-- `web/`: Vue 3, Vite, TypeScript, Pinia, Vue Router and Tailwind.
+- `web/`: Vue 3, Vite, TypeScript, Pinia, Vue Router and Tailwind. Its UI follows the design system in `mobile/DESIGN_SYSTEM.md`.
+- `mobile/`: Expo app holding the reference design system, demo screens and `/storybook`.
 - `server/`: NestJS, TypeORM, PostgreSQL and the `openai` SDK pointed at the Manifest gateway.
 
 ## Run locally

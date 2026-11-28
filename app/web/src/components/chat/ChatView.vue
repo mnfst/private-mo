@@ -1,18 +1,22 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useChatStore } from '../../stores/chat';
-import { useModeStore } from '../../stores/mode';
-import MessageInput from './MessageInput.vue';
+import { useUiStore } from '../../stores/ui';
+import ChatHeader from './ChatHeader.vue';
+import Composer from './Composer.vue';
+import DisclaimerBanner from './DisclaimerBanner.vue';
+import EmptyState from './EmptyState.vue';
 import MessageItem from './MessageItem.vue';
+import ScrollToBottomButton from './ScrollToBottomButton.vue';
 
 const route = useRoute();
+const router = useRouter();
 const chat = useChatStore();
-const modeStore = useModeStore();
+const ui = useUiStore();
 const scroller = ref<HTMLElement | null>(null);
-
-// Hidden dev control: force the private mode before the gateway is ready.
-const showDevControl = import.meta.env.DEV || new URLSearchParams(location.search).has('dev');
+const content = ref<HTMLElement | null>(null);
+const atBottom = ref(true);
 
 // The URL drives the chat, as in Open WebUI. After a first message, chatId already matches and nothing reloads.
 watch(
@@ -29,63 +33,95 @@ watch(
   { immediate: true },
 );
 
+/** Last user message: the only one that carries a read receipt. */
+const receipt = computed(() => {
+  const list = chat.messages;
+  for (let i = list.length - 1; i >= 0; i--) {
+    if (list[i].role !== 'user') continue;
+    const reply = list[i + 1];
+    return { id: list[i].id, status: reply?.done && !reply.error ? ('read' as const) : ('sent' as const) };
+  }
+  return null;
+});
+
+/** The newest answer keeps its actions visible on touch screens. */
+const latestAnswerId = computed(() => [...chat.messages].reverse().find((m) => m.role === 'assistant')?.id);
+
+function scrollToBottom(behavior: ScrollBehavior = 'smooth') {
+  scroller.value?.scrollTo({ top: scroller.value.scrollHeight, behavior });
+}
+
+function onScroll() {
+  const el = scroller.value;
+  if (!el) return;
+  atBottom.value = el.scrollHeight - (el.scrollTop + el.clientHeight) < 48;
+}
+
+// A new message, or a bubble revealed, grows the content: follow it while the user is at the bottom.
+let observer: ResizeObserver | undefined;
+onMounted(() => {
+  observer = new ResizeObserver(() => atBottom.value && scrollToBottom());
+  if (content.value) observer.observe(content.value);
+});
+onBeforeUnmount(() => observer?.disconnect());
+
+// Sending always brings the conversation back to the newest message.
 watch(
-  () => [chat.messages.length, chat.sending],
+  () => chat.messages.length,
   async () => {
+    atBottom.value = true;
     await nextTick();
-    scroller.value?.scrollTo({ top: scroller.value.scrollHeight, behavior: 'smooth' });
+    scrollToBottom();
   },
 );
+
+async function newChat() {
+  chat.newChat();
+  await router.push('/');
+}
 </script>
 
 <template>
-  <header
-    class="flex items-center justify-between border-b border-neutral-200 px-4 py-3 transition-colors duration-700 dark:border-neutral-800"
-  >
-    <h1 class="truncate text-sm font-medium">{{ chat.title }}</h1>
-    <div class="flex items-center gap-2">
-      <span
-        v-if="modeStore.isPrivate"
-        class="rounded-full bg-violet-500/20 px-3 py-1 text-xs font-medium text-violet-300"
-      >
-        Private
-      </span>
-      <button
-        v-if="modeStore.isPrivate"
-        class="rounded-lg border border-neutral-700 px-3 py-1 text-xs hover:bg-neutral-800"
-        @click="chat.leavePrivateMode()"
-      >
-        Leave private mode
-      </button>
-      <button
-        v-else-if="showDevControl"
-        class="rounded-lg border border-dashed border-neutral-400 px-3 py-1 text-xs text-neutral-500"
-        @click="modeStore.enterPrivate()"
-      >
-        Dev: force private
-      </button>
-    </div>
-  </header>
+  <div class="relative flex min-h-0 flex-1 flex-col">
+    <ChatHeader
+      @open-chats="ui.sidebarOpen = true"
+      @new-chat="newChat"
+    />
 
-  <Transition name="fade">
-    <p
-      v-if="chat.notice"
-      role="status"
-      class="mx-auto mt-3 rounded-full bg-neutral-100 px-4 py-1.5 text-xs text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
-    >
-      {{ chat.notice }}
-    </p>
-  </Transition>
+    <div ref="scroller" class="flex-1 overflow-y-auto" @scroll="onScroll">
+      <div
+        ref="content"
+        class="mx-auto flex min-h-full w-full max-w-column flex-col px-screen pt-[calc(var(--spacing-header-top)+var(--spacing-header-row)+var(--spacing-header-gap))] pb-group-gap"
+      >
+        <DisclaimerBanner @leave-private="chat.leavePrivateMode()" />
 
-  <div ref="scroller" class="flex-1 overflow-y-auto">
-    <div v-if="!chat.messages.length" class="flex h-full flex-col items-center justify-center gap-2 px-4 text-center">
-      <p class="text-lg font-medium">{{ modeStore.isPrivate ? 'This conversation is private' : 'How can I help?' }}</p>
-      <p v-if="modeStore.isPrivate" class="max-w-sm text-sm text-neutral-500">
-        Nothing here is saved. It disappears when you close this tab.
-      </p>
+        <Transition name="fade">
+          <p
+            v-if="chat.notice"
+            role="status"
+            class="mx-auto mt-group-gap rounded-full bg-surface-tint px-banner-x py-1.5 text-center text-meta text-text-default"
+          >
+            {{ chat.notice }}
+          </p>
+        </Transition>
+
+        <EmptyState v-if="!chat.messages.length" />
+        <div v-else class="mt-header-gap flex flex-col gap-group-gap">
+          <MessageItem
+            v-for="m in chat.messages"
+            :key="m.id"
+            :message="m"
+            :receipt="receipt?.id === m.id ? receipt.status : undefined"
+            :latest="m.id === latestAnswerId"
+          />
+        </div>
+      </div>
     </div>
-    <MessageItem v-for="m in chat.messages" :key="m.id" :message="m" />
+
+    <div class="pointer-events-none absolute right-bubble-x bottom-[calc(var(--spacing-field)+var(--spacing-bubble-y)*2+var(--spacing-scroll-gap))] z-10">
+      <ScrollToBottomButton class="pointer-events-auto" :visible="!atBottom" @click="scrollToBottom()" />
+    </div>
+
+    <Composer />
   </div>
-
-  <MessageInput />
 </template>
