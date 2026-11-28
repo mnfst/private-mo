@@ -3,6 +3,7 @@ import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { isUUID } from 'class-validator';
 import { DataSource, Repository } from 'typeorm';
 import { ChatTurn, ManifestService } from '../manifest/manifest.service';
+import { SYSTEM_PROMPT, withPrivateWelcome } from './assistant-prompt';
 import { CompletionDto } from './dto/completion.dto';
 import { ChatMessage } from './entities/chat-message.entity';
 import { Chat } from './entities/chat.entity';
@@ -71,16 +72,16 @@ export class ChatsService {
   }
 
   /**
-   * One turn. The server reads the mode from the Manifest response headers before it stores anything.
+   * One turn. The server reads the private mark from the Manifest response before it stores anything.
    * Private turns are never written to the database and never read from it.
    */
-  async complete(ownerId: string, dto: CompletionDto, signal: AbortSignal) {
+  async complete(ownerId: string, dto: CompletionDto, isPrivate: boolean, signal: AbortSignal) {
     const user = dto.userMessage;
 
-    if (dto.mode === 'private') {
+    if (isPrivate) {
       const prior: ChatTurn[] = dto.messages ?? [];
-      const result = await this.manifest.complete([...prior, { role: 'user', content: user.content }], {
-        forcePrivate: true,
+      const result = await this.ask(prior, user.content, {
+        private: true,
         signal,
       });
       return this.reply(dto.chatId ?? null, 'private', dto, user.id, result);
@@ -108,11 +109,13 @@ export class ChatsService {
       prior = this.walk(byId, parentId);
     }
 
-    const result = await this.manifest.complete([...prior, { role: 'user', content: user.content }], { signal });
+    const result = await this.ask(prior, user.content, { signal });
 
-    if (result.mode === 'private-mo') {
-      // Manifest flagged this turn. Store nothing. The browser switches to private mode.
-      return this.reply(dto.chatId ?? null, 'private', dto, user.id, result);
+    if (result.private) {
+      // Manifest flagged this turn. Store nothing. The browser switches to private mode,
+      // and the reply opens by telling the user so.
+      const welcomed = { ...result, content: withPrivateWelcome(result.content) };
+      return this.reply(dto.chatId ?? null, 'private', dto, user.id, welcomed);
     }
 
     const isNewChat = !chat;
@@ -156,6 +159,12 @@ export class ChatsService {
 
     if (isNewChat) void this.generateTitle(chat.id, user.content, result.content);
     return this.reply(chat.id, 'normal', dto, user.id, result);
+  }
+
+  /** Sends the conversation to the model, with Mo's instructions first. */
+  private ask(prior: ChatTurn[], text: string, opts: { private?: boolean; signal: AbortSignal }) {
+    const system: ChatTurn = { role: 'system', content: SYSTEM_PROMPT };
+    return this.manifest.complete([system, ...prior, { role: 'user', content: text }], opts);
   }
 
   private reply(
@@ -205,7 +214,7 @@ export class ChatsService {
         { role: 'user', content: `User: ${userText}\nAssistant: ${assistantText}` },
       ]);
       const title = r.content.trim().replace(/^["']+|["']+$/g, '').slice(0, 80);
-      if (title && r.mode === 'mo') await this.chats.update(chatId, { title });
+      if (title && !r.private) await this.chats.update(chatId, { title });
     } catch (e) {
       this.logger.warn(`Title generation failed: ${(e as Error).name}`);
     }

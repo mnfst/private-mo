@@ -24,7 +24,6 @@ export interface ChatListItem {
 }
 
 export interface CompletionRequest {
-  mode: 'normal' | 'private';
   chatId?: string | null;
   id: string;
   parentId: string | null;
