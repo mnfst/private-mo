@@ -1,5 +1,7 @@
 import type {
   WorkflowDefinition,
+  WorkflowOverview,
+  WorkflowOverviewRange,
   WorkflowRunRecord,
   WorkflowRunResult,
   WorkflowState,
@@ -9,6 +11,8 @@ import { fetchJson, fetchMutate, routingPath } from './core.js';
 
 export type {
   WorkflowDefinition,
+  WorkflowOverview,
+  WorkflowOverviewRange,
   WorkflowRunRecord,
   WorkflowRunResult,
   WorkflowState,
@@ -43,6 +47,15 @@ export function getWorkflowRuns(agentName: string, limit = 20) {
   return fetchJson<WorkflowRunRecord[]>(
     routingPath(agentName, 'workflow/runs'),
     { limit: String(limit) },
+    { cache: false },
+  );
+}
+
+/** Dashboard Overview: requests, private share and recent decisions. Never cached. */
+export function getWorkflowOverview(agentName: string, range: WorkflowOverviewRange) {
+  return fetchJson<WorkflowOverview>(
+    routingPath(agentName, 'workflow/overview'),
+    { range },
     { cache: false },
   );
 }

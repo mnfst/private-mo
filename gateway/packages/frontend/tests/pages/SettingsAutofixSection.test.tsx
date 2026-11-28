@@ -126,9 +126,7 @@ describe('SettingsAutofixSection', () => {
       const { container } = render(() => <SettingsAutofixSection agentName={() => 'demo'} />);
       expect(container.querySelector('.settings-card--highlight')).not.toBeNull();
       await vi.advanceTimersByTimeAsync(1_500);
-      await waitFor(() =>
-        expect(container.querySelector('.settings-card--highlight')).toBeNull(),
-      );
+      await waitFor(() => expect(container.querySelector('.settings-card--highlight')).toBeNull());
     } finally {
       vi.useRealTimers();
     }

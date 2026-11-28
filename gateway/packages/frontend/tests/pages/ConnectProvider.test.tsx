@@ -5,7 +5,9 @@ const mockNavigate = vi.fn();
 
 vi.mock('@solidjs/router', () => ({
   useNavigate: () => mockNavigate,
-  useSearchParams: () => [{ name: 'Groq', baseUrl: 'https://api.groq.com/v1', apiKey: 'sk-test', models: 'llama-3.1' }],
+  useSearchParams: () => [
+    { name: 'Groq', baseUrl: 'https://api.groq.com/v1', apiKey: 'sk-test', models: 'llama-3.1' },
+  ],
 }));
 
 const mockGetAgents = vi.fn();
@@ -135,10 +137,7 @@ describe('ConnectProvider', () => {
 
   it('falls back to agent_name when display_name is missing', async () => {
     mockGetAgents.mockResolvedValue({
-      agents: [
-        { agent_name: 'raw-name-1' },
-        { agent_name: 'raw-name-2' },
-      ],
+      agents: [{ agent_name: 'raw-name-1' }, { agent_name: 'raw-name-2' }],
     });
 
     render(() => <ConnectProvider />);

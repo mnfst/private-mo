@@ -23,6 +23,7 @@ function makeService(rows: unknown[] = []) {
     select: jest.fn().mockReturnThis(),
     addSelect: jest.fn().mockReturnThis(),
     where: jest.fn().mockReturnThis(),
+    andWhere: jest.fn().mockReturnThis(),
     orderBy: jest.fn().mockReturnThis(),
     limit: jest.fn().mockReturnThis(),
     getRawMany: jest.fn().mockResolvedValue(rows),
@@ -136,5 +137,21 @@ describe('WorkflowRunService', () => {
         expect(builder.limit).toHaveBeenCalledWith(WORKFLOW_RUNS_LIST_DEFAULT);
       },
     );
+  });
+
+  describe('since', () => {
+    it('returns the runs from a date, newest first, capped at the kept count', async () => {
+      const row = { id: 'r1', created_at: '2026-11-28T12:00:00.000Z', request_id: null, result };
+      const { service, builder } = makeService([row]);
+      const from = new Date('2026-11-21T12:00:00.000Z');
+
+      await expect(service.since('agent-1', from)).resolves.toEqual([row]);
+      expect(builder.where).toHaveBeenCalledWith('run.agent_id = :agentId', { agentId: 'agent-1' });
+      expect(builder.andWhere).toHaveBeenCalledWith('run.created_at >= :from', {
+        from: '2026-11-21T12:00:00.000Z',
+      });
+      expect(builder.orderBy).toHaveBeenCalledWith('run.created_at', 'DESC');
+      expect(builder.limit).toHaveBeenCalledWith(WORKFLOW_RUNS_KEPT);
+    });
   });
 });

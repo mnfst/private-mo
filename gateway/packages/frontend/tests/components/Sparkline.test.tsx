@@ -66,9 +66,7 @@ describe('Sparkline', () => {
   });
 
   it('applies custom color to stroke and gradient stops', () => {
-    const { container } = render(() => (
-      <Sparkline data={[1, 2, 3]} color="rgb(255, 0, 0)" />
-    ));
+    const { container } = render(() => <Sparkline data={[1, 2, 3]} color="rgb(255, 0, 0)" />);
     const linePath = container.querySelectorAll('path')[1];
     expect(linePath!.getAttribute('stroke')).toBe('rgb(255, 0, 0)');
     const stops = container.querySelectorAll('stop');

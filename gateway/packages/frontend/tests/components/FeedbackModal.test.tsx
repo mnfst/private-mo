@@ -56,10 +56,7 @@ describe('FeedbackModal', () => {
     const submitBtn = container.querySelector('.btn--primary') as HTMLElement;
     fireEvent.click(submitBtn);
 
-    expect(onSubmit).toHaveBeenCalledWith(
-      [FEEDBACK_TAGS[0], FEEDBACK_TAGS[2]],
-      'test details',
-    );
+    expect(onSubmit).toHaveBeenCalledWith([FEEDBACK_TAGS[0], FEEDBACK_TAGS[2]], 'test details');
   });
 
   it('calls onClose when close button is clicked', () => {

@@ -35,8 +35,8 @@ describe('ProviderLocalTab', () => {
         customProviders={[]}
       />
     ));
-    const names = Array.from(container.querySelectorAll('.provider-toggle__name')).map((n) =>
-      n.textContent?.trim() ?? '',
+    const names = Array.from(container.querySelectorAll('.provider-toggle__name')).map(
+      (n) => n.textContent?.trim() ?? '',
     );
     expect(names).toEqual(['LM Studio', 'Ollama']);
   });
@@ -92,8 +92,8 @@ describe('ProviderLocalTab', () => {
       />
     ));
     // Only one LM Studio row — the custom one takes over.
-    const lmsRows = Array.from(container.querySelectorAll('.provider-toggle__name')).filter(
-      (n) => n.textContent?.includes('LM Studio'),
+    const lmsRows = Array.from(container.querySelectorAll('.provider-toggle__name')).filter((n) =>
+      n.textContent?.includes('LM Studio'),
     );
     expect(lmsRows.length).toBe(1);
   });

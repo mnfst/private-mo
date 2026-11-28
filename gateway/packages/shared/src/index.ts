@@ -222,6 +222,7 @@ export {
   WORKFLOW_PORTS,
   WORKFLOW_PASSTHROUGH_PORT,
   WORKFLOW_ISSUE_CODES,
+  WORKFLOW_OVERVIEW_RANGES,
   findWorkflowNode,
   workflowMetadataHeader,
   evaluateWorkflowCondition,
@@ -245,6 +246,9 @@ export type {
   WorkflowState,
   WorkflowTestInput,
   WorkflowRunRecord,
+  WorkflowOverviewRange,
+  WorkflowDecision,
+  WorkflowOverview,
 } from './workflow';
 export {
   WORKFLOW_LIMITS,

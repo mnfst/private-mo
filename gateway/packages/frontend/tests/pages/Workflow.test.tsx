@@ -142,7 +142,8 @@ describe('Workflow page', () => {
     const { container } = await renderPage();
     expect(container.querySelector('title')?.textContent).toBe('Workflow | Manifest');
     expect(api.getWorkflow.mock.calls[0][0]).toBe('my agent');
-    expect(screen.getByRole('heading', { name: 'Workflow' })).toBeDefined();
+    // The page title comes from the page frame; the toolbar adds no second heading.
+    expect(screen.queryByRole('heading', { name: 'Workflow' })).toBeNull();
     expect(await screen.findByText('Already private?: true')).toBeDefined();
   });
 

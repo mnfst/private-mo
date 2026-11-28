@@ -11,7 +11,7 @@ function renderHelp(specificity: boolean, custom: boolean, complexity: boolean) 
 describe('buildPipelineHelp', () => {
   it('always shows Default routing even when no opt-in layers are enabled', () => {
     renderHelp(false, false, false);
-    expect(screen.getByText('Default routing:')).toBeNull
+    expect(screen.getByText('Default routing:')).toBeNull;
     expect(screen.queryByText('Complexity routing')).toBeNull();
     expect(screen.queryByText('Task-specific routing')).toBeNull();
     expect(screen.queryByText('Custom routing')).toBeNull();

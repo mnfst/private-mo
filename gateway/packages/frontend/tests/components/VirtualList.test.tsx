@@ -94,7 +94,11 @@ describe('VirtualList', () => {
       </VirtualList>
     ));
     const scroller = container.querySelector('.vl') as HTMLElement;
-    Object.defineProperty(scroller, 'scrollTop', { configurable: true, writable: true, value: 1600 });
+    Object.defineProperty(scroller, 'scrollTop', {
+      configurable: true,
+      writable: true,
+      value: 1600,
+    });
     fireEvent.scroll(scroller);
     setItems(rows(5));
 
@@ -111,7 +115,11 @@ describe('VirtualList', () => {
       </VirtualList>
     ));
     const scroller = container.querySelector('.vl') as HTMLElement;
-    Object.defineProperty(scroller, 'scrollTop', { configurable: true, writable: true, value: 1600 });
+    Object.defineProperty(scroller, 'scrollTop', {
+      configurable: true,
+      writable: true,
+      value: 1600,
+    });
     fireEvent.scroll(scroller);
     expect(container.querySelector('[data-testid="row-0"]')).toBeNull();
 
@@ -129,7 +137,11 @@ describe('VirtualList', () => {
       </VirtualList>
     ));
     const scroller = container.querySelector('.vl') as HTMLElement;
-    Object.defineProperty(scroller, 'scrollTop', { configurable: true, writable: true, value: 1600 });
+    Object.defineProperty(scroller, 'scrollTop', {
+      configurable: true,
+      writable: true,
+      value: 1600,
+    });
     fireEvent.scroll(scroller);
     expect(container.querySelector('[data-testid="row-0"]')).toBeNull();
 

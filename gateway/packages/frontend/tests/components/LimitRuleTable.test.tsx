@@ -28,12 +28,7 @@ describe('LimitRuleTable', () => {
   it('renders rules with aria-hidden on decorative SVGs', () => {
     const rules = [makeRule({ action: 'notify', id: 'r1' })];
     const { container } = render(() => (
-      <LimitRuleTable
-        rules={rules}
-        loading={false}
-        hasProvider={false}
-        onToggleMenu={vi.fn()}
-      />
+      <LimitRuleTable rules={rules} loading={false} hasProvider={false} onToggleMenu={vi.fn()} />
     ));
     // Warning SVG (no provider) should have aria-hidden
     const svgs = container.querySelectorAll('svg[aria-hidden="true"]');
@@ -43,36 +38,21 @@ describe('LimitRuleTable', () => {
   it('renders kebab button with aria-label', () => {
     const rules = [makeRule()];
     render(() => (
-      <LimitRuleTable
-        rules={rules}
-        loading={false}
-        hasProvider={true}
-        onToggleMenu={vi.fn()}
-      />
+      <LimitRuleTable rules={rules} loading={false} hasProvider={true} onToggleMenu={vi.fn()} />
     ));
     expect(screen.getByLabelText('Rule options')).toBeDefined();
   });
 
   it('shows loading skeleton when loading', () => {
     const { container } = render(() => (
-      <LimitRuleTable
-        rules={undefined}
-        loading={true}
-        hasProvider={false}
-        onToggleMenu={vi.fn()}
-      />
+      <LimitRuleTable rules={undefined} loading={true} hasProvider={false} onToggleMenu={vi.fn()} />
     ));
     expect(container.querySelectorAll('.skeleton').length).toBeGreaterThan(0);
   });
 
   it('shows empty state when no rules', () => {
     render(() => (
-      <LimitRuleTable
-        rules={[]}
-        loading={false}
-        hasProvider={false}
-        onToggleMenu={vi.fn()}
-      />
+      <LimitRuleTable rules={[]} loading={false} hasProvider={false} onToggleMenu={vi.fn()} />
     ));
     expect(screen.getByText('No rules yet')).toBeDefined();
   });
@@ -80,12 +60,7 @@ describe('LimitRuleTable', () => {
   it('renders threshold and period', () => {
     const rules = [makeRule({ threshold: 1000, period: 'day' })];
     const { container } = render(() => (
-      <LimitRuleTable
-        rules={rules}
-        loading={false}
-        hasProvider={true}
-        onToggleMenu={vi.fn()}
-      />
+      <LimitRuleTable rules={rules} loading={false} hasProvider={true} onToggleMenu={vi.fn()} />
     ));
     expect(container.textContent).toContain('1,000 tokens');
     expect(container.textContent).toContain('per day');

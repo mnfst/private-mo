@@ -37,9 +37,7 @@ describe('SettingsRecordingSection', () => {
     expect(getByText('Logs')).toBeTruthy();
     expect(container.textContent).toContain('see what your agent sends');
     await waitFor(() =>
-      expect(container.textContent).toContain(
-        'logs stay in your own database and never reach',
-      ),
+      expect(container.textContent).toContain('logs stay in your own database and never reach'),
     );
     expect(getRecording).toHaveBeenCalledWith('demo', expect.anything());
   });

@@ -133,7 +133,9 @@ describe('RequestMessages', () => {
     const { getByText } = render(() => <RequestMessages recording={null} />);
     expect(getByText('No logs for this attempt')).toBeTruthy();
     expect(
-      getByText('Logs were off when this attempt ran. Enable logs in Settings to inspect future requests.'),
+      getByText(
+        'Logs were off when this attempt ran. Enable logs in Settings to inspect future requests.',
+      ),
     ).toBeTruthy();
   });
 

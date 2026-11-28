@@ -764,10 +764,14 @@ const Welcome: Component = () => {
         <div class="welcome__sidebar-top">
           <img
             src="/logotype-white.svg?v=alan"
-            alt="Manifest LLM Gateway"
+            alt="Alan"
             class="welcome__logo-mark welcome__logo-light"
           />
-          <img src="/logotype-dark.svg?v=alan" alt="" class="welcome__logo-mark welcome__logo-dark" />
+          <img
+            src="/logotype-dark.svg?v=alan"
+            alt=""
+            class="welcome__logo-mark welcome__logo-dark"
+          />
         </div>
 
         <section

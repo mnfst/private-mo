@@ -187,3 +187,40 @@ export function evaluateWorkflowCondition(
   if (node.operator === 'contains') return right.length > 0 && left.includes(right);
   return left === right;
 }
+
+export const WORKFLOW_OVERVIEW_RANGES = ['24h', '7d', '30d'] as const;
+export type WorkflowOverviewRange = (typeof WORKFLOW_OVERVIEW_RANGES)[number];
+
+/** One request in the Overview's "Recent decisions" list. Never carries message text. */
+export interface WorkflowDecision {
+  id: string;
+  created_at: string;
+  request_id: string | null;
+  route: 'private' | 'normal';
+  /** Highest privacy-check score, null when the check did not run or failed. */
+  score: number | null;
+  threshold: number | null;
+  /** The privacy question with the highest score, when the check answered yes. */
+  question: string | null;
+  model: string | null;
+  durationMs: number;
+  failed: string | null;
+}
+
+/** `GET /api/v1/routing/:agentName/workflow/overview?range=` */
+export interface WorkflowOverview {
+  range: WorkflowOverviewRange;
+  totals: {
+    requests: number;
+    private: number;
+    /** Median time the privacy check added, in ms; null without a check. */
+    medianCheckMs: number | null;
+    /** Privacy checks that timed out or failed and took their fallback branch. */
+    checkFailures: number;
+  };
+  /** Bucketed counts, oldest first: hourly for 24h, daily otherwise. */
+  series: { bucket: string; normal: number; private: number }[];
+  /** How often each privacy question was the reason a request went private. */
+  questions: { question: string; count: number }[];
+  recent: WorkflowDecision[];
+}

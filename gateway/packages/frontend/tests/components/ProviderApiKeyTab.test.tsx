@@ -29,8 +29,13 @@ describe('ProviderApiKeyTab', () => {
   it('sorts standard and custom providers alphabetically in the merged list', async () => {
     const { container } = render(() => (
       <ProviderApiKeyTab
-        apiKeyProviders={[provider({ id: 'zee', name: 'Zeta' }), provider({ id: 'ant', name: 'Anthropic' })]}
-        customProviders={[{ id: 'c1', name: 'Custom-B', base_url: 'https://b', models: [] } as never]}
+        apiKeyProviders={[
+          provider({ id: 'zee', name: 'Zeta' }),
+          provider({ id: 'ant', name: 'Anthropic' }),
+        ]}
+        customProviders={[
+          { id: 'c1', name: 'Custom-B', base_url: 'https://b', models: [] } as never,
+        ]}
         isConnected={() => false}
         isNoKeyConnected={() => false}
         onOpenDetail={vi.fn()}
@@ -117,8 +122,8 @@ describe('ProviderApiKeyTab', () => {
     ));
     await flushMicrotasks();
 
-    const names = Array.from(container.querySelectorAll('.provider-toggle__name')).map((n) =>
-      n.textContent?.trim() ?? '',
+    const names = Array.from(container.querySelectorAll('.provider-toggle__name')).map(
+      (n) => n.textContent?.trim() ?? '',
     );
     expect(names[0]).toContain('Alpha-Custom');
     expect(names[1]).toContain('MidProvider');
@@ -146,7 +151,7 @@ describe('ProviderApiKeyTab', () => {
     expect(names).toEqual(['OpenAI']);
   });
 
-  it('hides a custom provider named after a canonical local tile so it doesn\'t duplicate the Local tab', async () => {
+  it("hides a custom provider named after a canonical local tile so it doesn't duplicate the Local tab", async () => {
     // LM Studio lives under the Local tab now; if someone created a custom
     // provider named "LM Studio" it would otherwise show up in both tabs.
     const { container } = render(() => (

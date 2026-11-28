@@ -29,8 +29,7 @@ vi.mock('../../src/services/api/providers.js', () => ({
 
 vi.mock('../../src/services/api.js', () => ({
   getEnabledProviders: (...args: unknown[]) => mockGetEnabledProviders(...args),
-  getAgentProviderDisableImpact: (...args: unknown[]) =>
-    mockGetAgentProviderDisableImpact(...args),
+  getAgentProviderDisableImpact: (...args: unknown[]) => mockGetAgentProviderDisableImpact(...args),
   enableProviderForAgent: (...args: unknown[]) => mockEnableEnabledProviders(...args),
   disableProviderForAgent: (...args: unknown[]) => mockDisableEnabledProviders(...args),
   getCustomProviders: (...args: unknown[]) => mockGetCustomProviders(...args),

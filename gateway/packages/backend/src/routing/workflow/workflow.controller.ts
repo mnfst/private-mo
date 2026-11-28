@@ -10,9 +10,13 @@ import {
   Put,
   Query,
 } from '@nestjs/common';
+import { WORKFLOW_DEFAULT_QUESTIONS, WORKFLOW_OVERVIEW_RANGES } from 'manifest-shared';
 import type {
   ModelRoute,
+  WorkflowClassifierNode,
   WorkflowDefinition,
+  WorkflowOverview,
+  WorkflowOverviewRange,
   WorkflowRunRecord,
   WorkflowRunResult,
   WorkflowState,
@@ -25,6 +29,7 @@ import { ResolveService } from '../resolve/resolve.service';
 import { WorkflowRuntimeService } from '../proxy/workflow-runtime.service';
 import { WorkflowService } from './workflow.service';
 import { WorkflowRunService } from './workflow-run.service';
+import { buildOverview, rangeStart } from './workflow-overview';
 
 interface SaveWorkflowBody {
   definition?: unknown;
@@ -107,6 +112,32 @@ export class WorkflowController {
   ): Promise<WorkflowRunRecord[]> {
     const agent = await this.resolveAgentService.resolve(ctx.tenantId, agentName);
     return this.runService.list(agent.id, limit === undefined ? undefined : Number(limit));
+  }
+
+  /** Dashboard Overview: how many requests went private, and why. Never returns message text. */
+  @Get(':agentName/workflow/overview')
+  async overview(
+    @TenantCtx() ctx: TenantContext,
+    @Param('agentName') agentName: string,
+    @Query('range') range?: string,
+  ): Promise<WorkflowOverview> {
+    const window: WorkflowOverviewRange = WORKFLOW_OVERVIEW_RANGES.includes(
+      range as WorkflowOverviewRange,
+    )
+      ? (range as WorkflowOverviewRange)
+      : '7d';
+    const agent = await this.resolveAgentService.resolve(ctx.tenantId, agentName);
+    const now = new Date();
+    const [runs, stored] = await Promise.all([
+      this.runService.since(agent.id, rangeStart(window, now)),
+      this.workflowService.getStored(agent.id, agent.tenant_id),
+    ]);
+    // A harness that never saved a workflow runs the default privacy flow.
+    const classifier = stored
+      ? ((stored.nodes.find((n) => n.type === 'classifier') as WorkflowClassifierNode | undefined) ??
+        null)
+      : ({ questions: [...WORKFLOW_DEFAULT_QUESTIONS] } as unknown as WorkflowClassifierNode);
+    return buildOverview(runs, window, classifier, now);
   }
 
   /** A draft sent with the test, else the stored workflow. */

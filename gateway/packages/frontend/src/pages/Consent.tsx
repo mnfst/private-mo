@@ -109,7 +109,7 @@ const Consent: Component = () => {
         <div class="auth-logo">
           <img
             src="/logotype-white.svg?v=alan"
-            alt="Manifest LLM Gateway"
+            alt="Alan"
             class="auth-logo__img auth-logo__img--light"
           />
           <img src="/logotype-dark.svg?v=alan" alt="" class="auth-logo__img auth-logo__img--dark" />

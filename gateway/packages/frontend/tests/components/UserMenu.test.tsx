@@ -9,7 +9,10 @@ vi.mock('@solidjs/router', () => ({
   ),
 }));
 
-let mockUser: { name?: string; email?: string } | undefined = { name: 'Alice', email: 'alice@test.com' };
+let mockUser: { name?: string; email?: string } | undefined = {
+  name: 'Alice',
+  email: 'alice@test.com',
+};
 const signOut = vi.fn().mockResolvedValue(undefined);
 vi.mock('../../src/services/auth-client.js', () => ({
   authClient: {

@@ -18,8 +18,7 @@ const resolveCanonicalId = (name: string): string | null => {
 };
 
 type ListItem =
-  | { kind: 'standard'; prov: ProviderDef }
-  | { kind: 'custom'; cp: CustomProviderData };
+  { kind: 'standard'; prov: ProviderDef } | { kind: 'custom'; cp: CustomProviderData };
 
 interface Props {
   localProviders: ProviderDef[];

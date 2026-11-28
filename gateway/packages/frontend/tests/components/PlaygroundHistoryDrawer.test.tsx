@@ -40,9 +40,7 @@ describe('PlaygroundRecentSidebar (history)', () => {
         onSelect={noop}
       />
     ));
-    expect(container.textContent).toContain(
-      'No runs yet. Send a prompt to see your history here.',
-    );
+    expect(container.textContent).toContain('No runs yet. Send a prompt to see your history here.');
   });
 
   it('shows a "Loading…" indicator while loading is true', () => {

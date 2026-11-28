@@ -148,7 +148,9 @@ describe('LocalServerDetailView', () => {
   });
 
   it('shows the failure state with setup command and a Retry button when probe fails', async () => {
-    mockProbe.mockRejectedValue(new Error('No server is listening on http://localhost:1234/v1/models'));
+    mockProbe.mockRejectedValue(
+      new Error('No server is listening on http://localhost:1234/v1/models'),
+    );
 
     const { container } = render(() => (
       <LocalServerDetailView
@@ -277,9 +279,7 @@ describe('LocalServerDetailView', () => {
 
     // Wait for initial probe to land.
     const toggles = await waitFor(() => {
-      const list = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('.provider-toggle'),
-      );
+      const list = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-toggle'));
       if (list.length !== 2) throw new Error('waiting');
       return list;
     });
@@ -299,9 +299,7 @@ describe('LocalServerDetailView', () => {
     fireEvent.click(refreshBtn!);
 
     await waitFor(() => {
-      const rows = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('.provider-toggle'),
-      );
+      const rows = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-toggle'));
       if (rows.length !== 3) throw new Error('waiting for 3 models');
       // alpha was toggled off before refresh and should stay off.
       const labels = rows.map((row) => ({
@@ -333,9 +331,7 @@ describe('LocalServerDetailView', () => {
     ));
 
     const toggles = await waitFor(() => {
-      const list = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('.provider-toggle'),
-      );
+      const list = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-toggle'));
       if (list.length !== 2) throw new Error('waiting');
       return list;
     });
@@ -403,7 +399,9 @@ describe('LocalServerDetailView', () => {
 
     // Switch to CLI tab to reveal the copy button
     const cliTab = await waitFor(() => {
-      const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'));
+      const tabs = Array.from(
+        container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'),
+      );
       const t = tabs.find((el) => el.textContent?.trim() === 'CLI');
       if (!t) throw new Error('CLI tab not yet rendered');
       return t;
@@ -445,7 +443,9 @@ describe('LocalServerDetailView', () => {
 
     // Switch to CLI tab to reveal the copy button
     const cliTab = await waitFor(() => {
-      const tabs = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'));
+      const tabs = Array.from(
+        container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'),
+      );
       const t = tabs.find((el) => el.textContent?.trim() === 'CLI');
       if (!t) throw new Error('CLI tab not yet rendered');
       return t;
@@ -481,8 +481,16 @@ describe('LocalServerDetailView', () => {
       name: 'LM Studio',
       base_url: 'http://localhost:1234/v1',
       models: [
-        { model_name: 'alpha', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
-        { model_name: 'beta', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
+        {
+          model_name: 'alpha',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
+        {
+          model_name: 'beta',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
       ],
     };
 
@@ -536,7 +544,11 @@ describe('LocalServerDetailView', () => {
       name: 'LM Studio',
       base_url: 'http://localhost:1234/v1',
       models: [
-        { model_name: 'alpha', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
+        {
+          model_name: 'alpha',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
       ],
     };
 
@@ -578,7 +590,11 @@ describe('LocalServerDetailView', () => {
       name: 'LM Studio',
       base_url: 'http://localhost:1234/v1',
       models: [
-        { model_name: 'alpha', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
+        {
+          model_name: 'alpha',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
       ],
     };
 
@@ -633,7 +649,11 @@ describe('LocalServerDetailView', () => {
       name: 'LM Studio',
       base_url: 'http://localhost:1234/v1',
       models: [
-        { model_name: 'alpha', input_price_per_million_tokens: 0, output_price_per_million_tokens: 0 },
+        {
+          model_name: 'alpha',
+          input_price_per_million_tokens: 0,
+          output_price_per_million_tokens: 0,
+        },
       ],
     };
 
@@ -672,9 +692,7 @@ describe('LocalServerDetailView', () => {
     // Wait for the setup command copy button (inside the setup cmd block, not Docker caveat)
     const copyBtn = await waitFor(() => {
       // The copy button is a button with a title attribute
-      const candidates = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('button[title]'),
-      );
+      const candidates = Array.from(container.querySelectorAll<HTMLButtonElement>('button[title]'));
       const b = candidates.find((el) => el.title === 'Copy' || el.title === 'Copied!');
       if (!b) throw new Error('copy button not yet rendered');
       return b;
@@ -704,9 +722,7 @@ describe('LocalServerDetailView', () => {
     ));
 
     const copyBtn = await waitFor(() => {
-      const candidates = Array.from(
-        container.querySelectorAll<HTMLButtonElement>('button[title]'),
-      );
+      const candidates = Array.from(container.querySelectorAll<HTMLButtonElement>('button[title]'));
       const b = candidates.find((el) => el.title === 'Copy' || el.title === 'Copied!');
       if (!b) throw new Error('copy button not yet rendered');
       return b;
@@ -814,12 +830,15 @@ describe('LocalServerDetailView', () => {
     });
 
     // Switch to CLI tab and verify the bind command is shown.
-    const cliTab = Array.from(container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'))
-      .find((el) => el.textContent?.trim() === 'CLI')!;
+    const cliTab = Array.from(
+      container.querySelectorAll<HTMLButtonElement>('.provider-detail__caveat button'),
+    ).find((el) => el.textContent?.trim() === 'CLI')!;
     fireEvent.click(cliTab);
 
     await waitFor(() => {
-      expect(container.querySelector('.provider-detail__caveat')!.textContent).toContain('--bind 0.0.0.0');
+      expect(container.querySelector('.provider-detail__caveat')!.textContent).toContain(
+        '--bind 0.0.0.0',
+      );
     });
   });
 });

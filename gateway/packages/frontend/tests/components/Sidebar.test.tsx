@@ -7,7 +7,12 @@ vi.mock('@solidjs/router', () => ({
   A: (props: any) => (
     <a
       href={props.href}
-      class={[props.class, ...Object.entries(props.classList ?? {}).filter(([, v]) => v).map(([k]) => k)]
+      class={[
+        props.class,
+        ...Object.entries(props.classList ?? {})
+          .filter(([, v]) => v)
+          .map(([k]) => k),
+      ]
         .filter(Boolean)
         .join(' ')}
       aria-current={props['aria-current']}
@@ -89,7 +94,13 @@ describe('Sidebar', () => {
   it('has no harness list, integrations, playground or custom development entry', () => {
     const { container } = render(() => <Sidebar />);
     const text = container.textContent ?? '';
-    for (const gone of ['Harnesses', 'Requests', 'MCP server', 'Playground', 'Custom development']) {
+    for (const gone of [
+      'Harnesses',
+      'Requests',
+      'MCP server',
+      'Playground',
+      'Custom development',
+    ]) {
       expect(text).not.toContain(gone);
     }
   });

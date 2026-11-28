@@ -79,10 +79,14 @@ const AuthGuard: ParentComponent = (props) => {
             <div class="auth-logo">
               <img
                 src="/logotype-white.svg?v=alan"
-                alt="Manifest LLM Gateway"
+                alt="Alan"
                 class="auth-logo__img auth-logo__img--light"
               />
-              <img src="/logotype-dark.svg?v=alan" alt="" class="auth-logo__img auth-logo__img--dark" />
+              <img
+                src="/logotype-dark.svg?v=alan"
+                alt=""
+                class="auth-logo__img auth-logo__img--dark"
+              />
             </div>
             <p style="color: hsl(var(--muted-foreground)); font-size: var(--font-size-sm);">
               Loading...

@@ -46,8 +46,16 @@ const Sidebar: Component<SidebarProps> = (props) => {
       aria-label="Navigation"
     >
       <A href={harnessPath('/overview')} class="sidebar__logo" onClick={() => props.onNavigate?.()}>
-        <img src="/logotype-white.svg?v=alan" alt="Alan" class="sidebar__logo-img sidebar__logo-img--light" />
-        <img src="/logotype-dark.svg?v=alan" alt="" class="sidebar__logo-img sidebar__logo-img--dark" />
+        <img
+          src="/logotype-white.svg?v=alan"
+          alt="Alan"
+          class="sidebar__logo-img sidebar__logo-img--light"
+        />
+        <img
+          src="/logotype-dark.svg?v=alan"
+          alt=""
+          class="sidebar__logo-img sidebar__logo-img--dark"
+        />
       </A>
 
       <div class="sidebar__nav">

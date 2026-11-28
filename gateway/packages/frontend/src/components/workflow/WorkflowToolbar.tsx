@@ -22,7 +22,6 @@ const MAX_ISSUES_SHOWN = 3;
 const ToolbarHeading: Component<Pick<Props, 'enabled' | 'dirty'>> = (props) => (
   <div class="wf-toolbar__left">
     <div class="wf-toolbar__heading">
-      <h2 class="wf-toolbar__title">Workflow</h2>
       <span class="wf-status" classList={{ 'wf-status--on': props.enabled }}>
         <span class="wf-status__dot" />
         {props.enabled ? 'On' : 'Off'}

@@ -13,7 +13,13 @@ const state = (over: Record<string, unknown> = {}) =>
       start: 'start',
       nodes: [
         { id: 'start', type: 'start', label: 'Start', outputs: { next: 'check' } },
-        { id: 'check', type: 'classifier', label: 'Privacy', route, outputs: { yes: 'private', no: 'normal' } },
+        {
+          id: 'check',
+          type: 'classifier',
+          label: 'Privacy',
+          route,
+          outputs: { yes: 'private', no: 'normal' },
+        },
         { id: 'private', type: 'inference', label: 'Private', route, metadata: {}, outputs: {} },
         { id: 'normal', type: 'inference', label: 'Normal', route, metadata: {}, outputs: {} },
       ],

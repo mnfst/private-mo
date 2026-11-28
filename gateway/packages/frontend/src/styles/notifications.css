@@ -140,7 +140,7 @@
 }
 
 .notification-toggle input:checked + .notification-toggle__slider {
-  background: hsl(var(--success));
+  background: hsl(var(--primary));
 }
 
 .notification-toggle input:checked + .notification-toggle__slider::after {

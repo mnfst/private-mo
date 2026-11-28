@@ -80,20 +80,13 @@ describe('RequestHeadersPopover', () => {
     expect(container.querySelector('.playground-headers__warning')?.textContent).toContain(
       'Authorization',
     );
-    expect(
-      container.querySelector('.playground-headers__row--blocked'),
-    ).toBeDefined();
+    expect(container.querySelector('.playground-headers__row--blocked')).toBeDefined();
   });
 
   it('calls onClose when the backdrop is clicked', () => {
     const onClose = vi.fn();
     const { container } = render(() => (
-      <RequestHeadersPopover
-        open={true}
-        entries={[]}
-        onChange={() => {}}
-        onClose={onClose}
-      />
+      <RequestHeadersPopover open={true} entries={[]} onChange={() => {}} onClose={onClose} />
     ));
     const backdrop = container.querySelector('.playground-headers__backdrop');
     fireEvent.click(backdrop!);

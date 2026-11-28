@@ -877,6 +877,7 @@
         "layout.css",
         "limits.css",
         "modals.css",
+        "privacy-overview.css",
         "routing-providers.css",
         "routing.css",
         "skeleton.css",
@@ -1905,6 +1906,14 @@
         "syntax-highlight.css"
       ]
     },
+    "incognito-icon": {
+      "classes": [
+        "incognito-icon"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
     "info-card": {
       "classes": [
         "info-card__content",
@@ -2040,6 +2049,14 @@
       "files": [
         "layout.css",
         "theme.css"
+      ]
+    },
+    "mascot-avatar": {
+      "classes": [
+        "mascot-avatar"
+      ],
+      "files": [
+        "privacy-overview.css"
       ]
     },
     "masked-key": {
@@ -2793,6 +2810,137 @@
       ],
       "files": [
         "playground.css"
+      ]
+    },
+    "po-banner": {
+      "classes": [
+        "po-banner"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-card": {
+      "classes": [
+        "po-card"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-card-title": {
+      "classes": [
+        "po-card-title"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-decisions": {
+      "classes": [
+        "po-decisions",
+        "po-decisions__link",
+        "po-decisions__muted",
+        "po-decisions__reason",
+        "po-decisions__row"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-empty-state": {
+      "classes": [
+        "po-empty-state",
+        "po-empty-state__mascot",
+        "po-empty-state__text",
+        "po-empty-state__title"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-overview-row": {
+      "classes": [
+        "po-overview-row"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-question-bars": {
+      "classes": [
+        "po-question-bars",
+        "po-question-bars__count",
+        "po-question-bars__fill",
+        "po-question-bars__row",
+        "po-question-bars__track"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-route-badge": {
+      "classes": [
+        "po-route-badge",
+        "po-route-badge--private"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-segmented": {
+      "classes": [
+        "po-segmented",
+        "po-segmented__item",
+        "po-segmented__item--active"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-stat": {
+      "classes": [
+        "po-stat",
+        "po-stat__hint",
+        "po-stat__label",
+        "po-stat__value",
+        "po-stat__value--danger",
+        "po-stat__value--private"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "po-stat-grid": {
+      "classes": [
+        "po-stat-grid"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "privacy-chart": {
+      "classes": [
+        "privacy-chart",
+        "privacy-chart__axis",
+        "privacy-chart__key",
+        "privacy-chart__key--normal",
+        "privacy-chart__key--private",
+        "privacy-chart__legend",
+        "privacy-chart__line",
+        "privacy-chart__line--normal",
+        "privacy-chart__line--private"
+      ],
+      "files": [
+        "privacy-overview.css"
+      ]
+    },
+    "privacy-overview": {
+      "classes": [
+        "privacy-overview"
+      ],
+      "files": [
+        "privacy-overview.css"
       ]
     },
     "pro-range-badge": {
@@ -4912,6 +5060,20 @@
       "line": 106
     },
     {
+      "selector": ".privacy-chart__legend",
+      "prop": "justify-content",
+      "value": "flex-start",
+      "file": "privacy-overview.css",
+      "line": 123
+    },
+    {
+      "selector": ".privacy-chart__legend",
+      "prop": "color",
+      "value": "hsl(var(--muted-foreground))",
+      "file": "privacy-overview.css",
+      "line": 125
+    },
+    {
       "selector": ".request-tool",
       "prop": "border",
       "value": "1px solid hsl(36 80% 50% / 0.24)",
@@ -5022,6 +5184,13 @@
       "value": "10px 0",
       "file": "theme.css",
       "line": 598
+    },
+    {
+      "selector": ".btn",
+      "prop": "border-radius",
+      "value": "var(--radius-pill)",
+      "file": "theme.css",
+      "line": 729
     },
     {
       "selector": ".theme-toggle",
@@ -5271,6 +5440,14 @@
       "losesTo": "theme.css:1178"
     },
     {
+      "selector": ".btn",
+      "prop": "border-radius",
+      "value": "var(--radius)",
+      "file": "controls.css",
+      "line": 78,
+      "losesTo": "theme.css:729"
+    },
+    {
       "selector": ".toast",
       "prop": "align-items",
       "value": "center",
@@ -5447,6 +5624,22 @@
       "losesTo": "overview.css:55"
     },
     {
+      "selector": ".privacy-chart__legend",
+      "prop": "justify-content",
+      "value": "space-between",
+      "file": "privacy-overview.css",
+      "line": 116,
+      "losesTo": "privacy-overview.css:123"
+    },
+    {
+      "selector": ".privacy-chart__legend",
+      "prop": "color",
+      "value": "hsl(var(--text-placeholder))",
+      "file": "privacy-overview.css",
+      "line": 119,
+      "losesTo": "privacy-overview.css:125"
+    },
+    {
       "selector": ".request-tool",
       "prop": "border",
       "value": "1px solid hsl(var(--border))",
@@ -5553,6 +5746,9 @@
     "playground.css": [
       "pages/Playground.tsx"
     ],
+    "privacy-overview.css": [
+      "pages/PrivacyOverview.tsx"
+    ],
     "reliability-card.css": [
       "components/ReliabilityChart.tsx"
     ],
@@ -5619,9 +5815,9 @@
   "stats": {
     "tokens": 105,
     "darkOverrides": 47,
-    "blocks": 353,
-    "classes": 1852,
-    "canonicalRules": 45,
-    "ghostRules": 45
+    "blocks": 368,
+    "classes": 1894,
+    "canonicalRules": 48,
+    "ghostRules": 48
   }
 }

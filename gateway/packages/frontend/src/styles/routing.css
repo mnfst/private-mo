@@ -295,7 +295,7 @@
 }
 
 .routing-switch--on .routing-switch__track {
-  background: #5bbcb4;
+  background: hsl(var(--primary));
 }
 
 .routing-switch__thumb {

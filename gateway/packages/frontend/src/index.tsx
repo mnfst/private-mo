@@ -25,7 +25,7 @@ const LimitsRedirect = () => {
 };
 
 const AgentDetail = lazyReload(() => import('./pages/AgentDetail.jsx'));
-const AgentOverview = lazyReload(() => import('./pages/AgentOverview.jsx'));
+const AgentOverview = lazyReload(() => import('./pages/PrivacyOverview.jsx'));
 const AgentProviders = lazyReload(() => import('./pages/AgentProviders.jsx'));
 const AgentLimitsRedirect = lazyReload(() => import('./pages/AgentLimitsRedirect.jsx'));
 const AgentMessagesRedirect = lazyReload(() => import('./pages/AgentMessagesRedirect.jsx'));

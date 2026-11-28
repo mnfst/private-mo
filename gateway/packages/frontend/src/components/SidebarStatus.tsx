@@ -7,9 +7,7 @@ import { workflowHealth } from '../services/workflow-health.js';
 /** Three dots in the sidebar: is the privacy route ready? Links to the Workflow page. */
 const SidebarStatus: Component = () => {
   // A failed lookup reads as "nothing ready" rather than an error.
-  const [state] = createResource(primaryHarness, (name) =>
-    getWorkflow(name).catch(() => null),
-  );
+  const [state] = createResource(primaryHarness, (name) => getWorkflow(name).catch(() => null));
   const checks = () => workflowHealth(state());
 
   return (

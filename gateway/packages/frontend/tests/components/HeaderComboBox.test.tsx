@@ -4,7 +4,12 @@ import { createSignal } from 'solid-js';
 import HeaderComboBox, { type HeaderSuggestion } from '../../src/components/HeaderComboBox';
 
 const suggestions: HeaderSuggestion[] = [
-  { label: 'x-manifest-tier', value: 'x-manifest-tier', sublabel: '12× · premium · free', group: 'openai-js' },
+  {
+    label: 'x-manifest-tier',
+    value: 'x-manifest-tier',
+    sublabel: '12× · premium · free',
+    group: 'openai-js',
+  },
   { label: 'x-custom-foo', value: 'x-custom-foo', sublabel: '5× seen' },
 ];
 
@@ -102,9 +107,7 @@ describe('HeaderComboBox', () => {
   });
 
   it('renders the error message when invalid is true', () => {
-    const { container } = render(() => (
-      <Harness invalid errorMessage="bad header" />
-    ));
+    const { container } = render(() => <Harness invalid errorMessage="bad header" />);
     expect(container.textContent).toContain('bad header');
     expect(container.querySelector('.header-combo--invalid')).not.toBeNull();
   });
