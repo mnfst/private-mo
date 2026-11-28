@@ -54,6 +54,7 @@ body {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
   line-height: 1.6;
+  letter-spacing: var(--letter-spacing);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;

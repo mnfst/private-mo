@@ -522,7 +522,7 @@
 .upgrade-plan-card__amount {
   color: hsl(var(--foreground));
   font-size: 2rem;
-  font-family: 'Bricolage Grotesque', var(--font-family);
+  font-family: var(--font-heading);
   font-weight: 650;
   letter-spacing: 0;
   line-height: 1;

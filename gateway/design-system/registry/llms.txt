@@ -5,42 +5,56 @@
 # reuse an existing block before inventing one, and when a canonical rule
 # exists for a selector, edit THAT rule — never add a competing one.
 
-## Tokens (79 on :root, 38 dark overrides)
+## Tokens (105 on :root, 47 dark overrides)
 ### chart
---bar-input: 178 75% 34% | dark: 178 70% 40%
---bar-output: 178 55% 72% | dark: 178 50% 70%
---bar-output-axis: 178 55% 48% | dark: 178 50% 55%
---chart-1: 178 75% 44% | dark: 178 70% 50%
---chart-2: 197 37% 24% | dark: 197 50% 55%
---chart-3: 167 70% 48% | dark: 167 70% 55%
---chart-4: 349 52% 61% | dark: 349 52% 65%
---chart-5: 43 96% 56% | dark: 43 96% 65%
+--bar-input: 241 87% 65% | dark: 242 100% 77%
+--bar-output: 241 89% 82% | dark: 242 44% 50%
+--bar-output-axis: 241 60% 60% | dark: 242 60% 70%
+--chart-1: 241 87% 65% | dark: 242 100% 77%
+--chart-2: 238 56% 42% | dark: 241 87% 65%
+--chart-3: 241 89% 82% | dark: 242 44% 50%
+--chart-4: 351 56% 49% | dark: 352 100% 77%
+--chart-5: 38 92% 50% | dark: 38 92% 60%
 ### color
---accent: 40 33% 93% | dark: 0 0% 15%
---accent-foreground: 222.2 47.4% 11.2% | dark: 0 0% 93%
---background: 45 49% 97% | dark: 0 0% 9%
---border: 36 25% 88% | dark: 0 0% 18%
---card: 44 60% 99% | dark: 0 0% 11%
---card-foreground: 222.2 84% 4.9% | dark: 0 0% 93%
---destructive: 0 84.2% 60.2% | dark: 0 80% 62%
---destructive-foreground: 45 30% 97% | dark: 0 0% 93%
---foreground: 222.2 84% 4.9% | dark: 0 0% 93%
---input: 36 25% 88% | dark: 0 0% 18%
---muted: 40 33% 93% | dark: 0 0% 15%
---muted-foreground: 215 13% 34% | dark: 0 0% 55%
---popover: 44 60% 99% | dark: 0 0% 11%
---popover-foreground: 222.2 84% 4.9% | dark: 0 0% 93%
---primary: 222.2 47.4% 11.2% | dark: 0 0% 93%
---primary-foreground: 45 30% 97% | dark: 0 0% 9%
---ring: 222.2 84% 4.9% | dark: 0 0% 60%
---secondary: 40 33% 93% | dark: 0 0% 15%
---secondary-foreground: 222.2 47.4% 11.2% | dark: 0 0% 93%
---success: 178 75% 44% | dark: 178 70% 50%
+--accent: 221 73% 96% | dark: 237 39% 19%
+--accent-foreground: 241 87% 65% | dark: 242 100% 77%
+--backdrop: rgb(40 40 48 / 0.2)
+--background: 220 82% 98% | dark: 238 40% 12%
+--border: 222 52% 94% | dark: 236 35% 25%
+--card: 216 100% 99% | dark: 236 41% 16%
+--card-foreground: 240 8% 17% | dark: 232 65% 95%
+--destructive: 351 56% 49% | dark: 352 100% 77%
+--destructive-foreground: 0 0% 100% | dark: 238 40% 12%
+--divider: 222 54% 91% | dark: 236 34% 26%
+--foreground: 240 8% 17% | dark: 232 65% 95%
+--icon-grey: 228 12% 56% | dark: 232 22% 68%
+--input: 224 48% 91% | dark: 237 37% 28%
+--letter-spacing: -0.028em
+--muted: 221 73% 96% | dark: 237 39% 19%
+--muted-foreground: 233 8% 43% | dark: 233 22% 70%
+--popover: 0 0% 100% | dark: 237 39% 20%
+--popover-foreground: 240 8% 17% | dark: 232 65% 95%
+--primary: 241 87% 65% | dark: 242 100% 77%
+--primary-foreground: 0 0% 100% | dark: 238 40% 12%
+--private: 238 56% 42% | dark: 241 87% 65%
+--private-foreground: 0 0% 100%
+--ring: 241 87% 65% | dark: 242 100% 77%
+--secondary: 221 73% 96% | dark: 237 39% 19%
+--secondary-foreground: 240 8% 17% | dark: 232 65% 95%
+--size-button: 40px
+--size-button-sm: 32px
+--size-icon-button: 38px
+--success: 178 75% 34% | dark: 178 70% 50%
 --success-foreground: 0 0% 100%
---warning: 38 92% 50%
+--surface: 0 0% 100% | dark: 236 41% 16%
+--surface-tint: 221 73% 96% | dark: 237 39% 19%
+--text-default: 235 8% 30% | dark: 233 32% 84%
+--text-placeholder: 228 17% 67% | dark: 232 18% 56%
+--text-subtle: 236 6% 49% | dark: 233 22% 70%
+--warning: 38 92% 50% | dark: 38 92% 60%
 ### font
---font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif
---font-heading: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, system-ui, sans-serif
+--font-family: 'Alan Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif
+--font-heading: 'Alan Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif
 --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace
 --font-size-2xl: 1.875rem
 --font-size-2xs: 0.6875rem
@@ -48,45 +62,57 @@
 --font-size-3xs: 0.625rem
 --font-size-4xl: 3rem
 --font-size-base: 0.9375rem
+--font-size-card-title: 1.0625rem
 --font-size-lg: 1.125rem
 --font-size-md: 1rem
+--font-size-meta: 0.8125rem
+--font-size-section: 1.375rem
 --font-size-sm: 0.875rem
+--font-size-title: 1.5625rem
 --font-size-xl: 1.5rem
 --font-size-xs: 0.75rem
---tooltip-font-size: var(--font-size-sm)
+--tooltip-font-size: var(--font-size-meta)
 ### gap
 --gap-2xl: 48px
+--gap-card: 14px
 --gap-lg: 24px
 --gap-md: 16px
+--gap-section: 40px
 --gap-sm: 8px
 --gap-xl: 32px
 --gap-xs: 4px
 ### layout
 --header-height: 48px
---sidebar-width: 230px
+--sidebar-width: 248px
 ### radius
---radius: 0.5rem
+--radius: 16px
+--radius-card: 24px
+--radius-icon-button: 12px
 --radius-pill: 9999px
---radius-sm: 0.375rem
+--radius-popover: 16px
+--radius-sm: 12px
 ### shadow
---card-shadow: rgba(0, 0, 0, 0.06) 0px 0px 0px 1px, rgba(0, 0, 0, 0.03) 0px 2px 6px 0px
---card-shadow-hover: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px
---shadow-lg: 0 8px 28px rgb(0 0 0 / 0.18)
---shadow-md: 0 4px 12px rgb(0 0 0 / 0.08)
---shadow-ring: 0 0 0 1px rgb(0 0 0 / 0.08)
---shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06)
+--card-shadow: 0 0 0 1px hsl(var(--border))
+--card-shadow-hover: 0 0 0 1px hsl(var(--input))
+--shadow-floating: 0 2px 10px rgb(40 40 48 / 0.06)
+--shadow-lg: 0 8px 28px rgb(40 40 48 / 0.14)
+--shadow-md: 0 4px 16px rgb(40 40 48 / 0.08)
+--shadow-ring: 0 0 0 1px hsl(var(--border))
+--shadow-sm: var(--shadow-floating)
 ### sidebar
---sidebar-accent: 40 28% 93% | dark: 0 0% 14%
---sidebar-accent-foreground: 240 5.9% 10% | dark: 0 0% 93%
---sidebar-background: 43 38% 95% | dark: 0 0% 7%
---sidebar-border: 36 20% 89% | dark: 0 0% 18%
---sidebar-foreground: 240 5.3% 26.1% | dark: 0 0% 93%
---sidebar-primary: 240 5.9% 10% | dark: 0 0% 93%
---sidebar-primary-foreground: 45 30% 97% | dark: 0 0% 9%
---sidebar-ring: 217.2 91.2% 59.8% | dark: 0 0% 60%
+--sidebar-accent: 221 73% 96% | dark: 237 39% 19%
+--sidebar-accent-foreground: 241 87% 65% | dark: 242 100% 77%
+--sidebar-background: 0 0% 100% | dark: 236 41% 16%
+--sidebar-border: 222 52% 94% | dark: 236 35% 25%
+--sidebar-foreground: 235 8% 30% | dark: 233 32% 84%
+--sidebar-inset: 12px
+--sidebar-primary: 241 87% 65% | dark: 242 100% 77%
+--sidebar-primary-foreground: 0 0% 100% | dark: 238 40% 12%
+--sidebar-ring: 241 87% 65% | dark: 242 100% 77%
 ### transition
 --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1)
 --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1)
+--transition-reveal: 260ms ease-out
 ### z-index
 --z-dropdown: 100
 --z-modal: 1000
@@ -96,7 +122,7 @@
 --z-toast: 8000
 --z-tooltip: 9999
 
-## Blocks (350 BEM blocks, 1844 classes)
+## Blocks (351 BEM blocks, 1845 classes)
 account-back-btn (agents.css): account-back-btn
 account-email-footer (agents.css): account-email-footer
 account-email-toggle (agents.css): account-email-toggle--disabled
@@ -433,6 +459,7 @@ wf-node (workflow-steps.css, workflow.css): wf-node wf-node--classifier wf-node-
 wf-overlay (workflow-canvas.css): wf-overlay
 wf-page (workflow-inspector.css, workflow.css): wf-page
 wf-pair (workflow-inspector.css): wf-pair wf-pair__equals
+wf-question (workflow-inspector.css): wf-question
 wf-range (workflow-inspector.css): wf-range
 wf-route-letter (workflow-steps.css): wf-route-letter
 wf-run (workflow-runs.css): wf-run wf-run--selected wf-run__duration wf-run__model wf-run__path wf-run__step wf-run__step--warn wf-run__time
@@ -469,29 +496,29 @@ workspace-table (agents.css): workspace-table__actions workspace-table__icon wor
 .request-tool { border-radius: var(--radius-sm) }  ← request-drawer.css:919
 .request-tool { background: hsl(36 80% 50% / 0.04) }  ← request-drawer.css:920
 .hljs-attr { color: hsl(var(--chart-4)) }  ← syntax-highlight.css:41
-.summary-card { box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px }  ← theme.css:196
-.trend--up { color: hsl(var(--success)) }  ← theme.css:237
-.trend--up { background: hsl(var(--success) / 0.1) }  ← theme.css:238
-.trend--down { color: hsl(var(--destructive)) }  ← theme.css:242
-.trend--down { background: hsl(var(--destructive) / 0.1) }  ← theme.css:243
-.panel { box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px }  ← theme.css:268
-.chart-card { box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px }  ← theme.css:284
-.chart-card__header { align-items: flex-end }  ← theme.css:290
-.chart-card__value-row { align-items: baseline }  ← theme.css:322
-.feed-item { align-items: center }  ← theme.css:586
-.feed-item { gap: var(--gap-md) }  ← theme.css:587
-.feed-item { padding: 10px 0 }  ← theme.css:588
-.sidebar { padding: var(--gap-lg) 0 0 0 }  ← theme.css:784
-.theme-toggle { padding: 6px 12px }  ← theme.css:942
-.theme-toggle { width: 100% }  ← theme.css:951
-.chart-tooltip { font-size: var(--font-size-xs) }  ← theme.css:1028
-.expandable-card__fade { height: 64px }  ← theme.css:1059
-.expandable-card__fade { background: linear-gradient(transparent, hsl(var(--card)) 70%) }  ← theme.css:1060
-.expandable-card__fade { padding-bottom: 12px }  ← theme.css:1065
+.summary-card { box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px }  ← theme.css:197
+.trend--up { color: hsl(var(--success)) }  ← theme.css:238
+.trend--up { background: hsl(var(--success) / 0.1) }  ← theme.css:239
+.trend--down { color: hsl(var(--destructive)) }  ← theme.css:243
+.trend--down { background: hsl(var(--destructive) / 0.1) }  ← theme.css:244
+.panel { box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px }  ← theme.css:269
+.chart-card { box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px }  ← theme.css:285
+.chart-card__header { align-items: flex-end }  ← theme.css:291
+.chart-card__value-row { align-items: baseline }  ← theme.css:323
+.feed-item { align-items: center }  ← theme.css:587
+.feed-item { gap: var(--gap-md) }  ← theme.css:588
+.feed-item { padding: 10px 0 }  ← theme.css:589
+.sidebar { padding: var(--gap-lg) 0 0 0 }  ← theme.css:785
+.theme-toggle { padding: 6px 12px }  ← theme.css:943
+.theme-toggle { width: 100% }  ← theme.css:952
+.chart-tooltip { font-size: var(--font-size-xs) }  ← theme.css:1029
+.expandable-card__fade { height: 64px }  ← theme.css:1060
+.expandable-card__fade { background: linear-gradient(transparent, hsl(var(--card)) 70%) }  ← theme.css:1061
+.expandable-card__fade { padding-bottom: 12px }  ← theme.css:1066
 .modal { box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px,
-    0 25px 50px -12px rgb(0 0 0 / 0.25) }  ← theme.css:1116
-.modal__close { width: 2rem }  ← theme.css:1141
-.modal__close { height: 2rem }  ← theme.css:1142
+    0 25px 50px -12px rgb(0 0 0 / 0.25) }  ← theme.css:1117
+.modal__close { width: 2rem }  ← theme.css:1142
+.modal__close { height: 2rem }  ← theme.css:1143
 .toast { align-items: flex-start }  ← toast.css:16
 .toast { gap: var(--gap-sm) }  ← toast.css:17
 .toast { padding: 12px var(--gap-md) }  ← toast.css:18
@@ -505,39 +532,39 @@ workspace-table (agents.css): workspace-table__actions workspace-table__icon wor
 .welcome__route-test-heading { gap: 10px }  ← welcome.css:904
 
 ## Ghost rules — declared but always losing; edit the canonical rule instead, delete these in the refactor project (46)
-.summary-card { box-shadow: var(--card-shadow) }  at cards.css:7 loses to theme.css:196
-.trend--up { color: hsl(var(--muted-foreground)) }  at cards.css:48 loses to theme.css:237
-.trend--down { color: hsl(var(--muted-foreground)) }  at cards.css:48 loses to theme.css:242
-.trend--up { background: hsl(var(--muted)) }  at cards.css:49 loses to theme.css:238
-.trend--down { background: hsl(var(--muted)) }  at cards.css:49 loses to theme.css:243
-.panel { box-shadow: var(--card-shadow) }  at cards.css:59 loses to theme.css:268
+.summary-card { box-shadow: var(--card-shadow) }  at cards.css:7 loses to theme.css:197
+.trend--up { color: hsl(var(--muted-foreground)) }  at cards.css:48 loses to theme.css:238
+.trend--down { color: hsl(var(--muted-foreground)) }  at cards.css:48 loses to theme.css:243
+.trend--up { background: hsl(var(--muted)) }  at cards.css:49 loses to theme.css:239
+.trend--down { background: hsl(var(--muted)) }  at cards.css:49 loses to theme.css:244
+.panel { box-shadow: var(--card-shadow) }  at cards.css:59 loses to theme.css:269
 .view-more-link { color: hsl(var(--muted-foreground)) }  at cards.css:72 loses to analytics-overview.css:213
-.chart-card { box-shadow: var(--card-shadow) }  at cards.css:86 loses to theme.css:284
-.chart-card__header { align-items: stretch }  at cards.css:92 loses to theme.css:290
-.chart-card__value-row { align-items: center }  at cards.css:160 loses to theme.css:322
-.chart-tooltip { font-size: var(--tooltip-font-size) }  at charts.css:78 loses to theme.css:1028
-.expandable-card__fade { height: 80px }  at charts.css:110 loses to theme.css:1059
-.expandable-card__fade { background: linear-gradient(transparent, hsl(var(--card)) 60%) }  at charts.css:111 loses to theme.css:1060
-.expandable-card__fade { padding-bottom: 16px }  at charts.css:116 loses to theme.css:1065
+.chart-card { box-shadow: var(--card-shadow) }  at cards.css:86 loses to theme.css:285
+.chart-card__header { align-items: stretch }  at cards.css:92 loses to theme.css:291
+.chart-card__value-row { align-items: center }  at cards.css:160 loses to theme.css:323
+.chart-tooltip { font-size: var(--tooltip-font-size) }  at charts.css:78 loses to theme.css:1029
+.expandable-card__fade { height: 80px }  at charts.css:110 loses to theme.css:1060
+.expandable-card__fade { background: linear-gradient(transparent, hsl(var(--card)) 60%) }  at charts.css:111 loses to theme.css:1061
+.expandable-card__fade { padding-bottom: 16px }  at charts.css:116 loses to theme.css:1066
 .toast { align-items: center }  at controls.css:124 loses to toast.css:16
 .toast { gap: 10px }  at controls.css:125 loses to toast.css:17
 .toast { padding: 12px 16px }  at controls.css:126 loses to toast.css:18
 .toast { box-shadow: 0 4px 16px rgb(0 0 0 / 0.15) }  at controls.css:129 loses to toast.css:22
 .toast { animation: toast-in 200ms ease-out }  at controls.css:132 loses to toast.css:26
-.sidebar { padding: var(--gap-md) 0 }  at controls.css:213 loses to theme.css:784
+.sidebar { padding: var(--gap-md) 0 }  at controls.css:213 loses to theme.css:785
 .custom-select__option--top > svg { margin-top: calc((18px - 13px) / 2) }  at custom-select.css:137 loses to custom-select.css:142
 .custom-select__option--top > img { margin-top: calc((18px - 13px) / 2) }  at custom-select.css:137 loses to custom-select.css:142
 .tier-badge--fallback { background: hsl(var(--muted-foreground) / 0.1) }  at data.css:299 loses to overview.css:105
 .tier-badge--fallback { color: hsl(var(--muted-foreground)) }  at data.css:300 loses to overview.css:106
-.feed-item { align-items: flex-start }  at data.css:507 loses to theme.css:586
-.feed-item { gap: 12px }  at data.css:508 loses to theme.css:587
-.feed-item { padding: 12px 0 }  at data.css:509 loses to theme.css:588
-.theme-toggle { width: 2rem }  at layout.css:141 loses to theme.css:951
-.theme-toggle { padding: 0 }  at layout.css:149 loses to theme.css:942
+.feed-item { align-items: flex-start }  at data.css:507 loses to theme.css:587
+.feed-item { gap: 12px }  at data.css:508 loses to theme.css:588
+.feed-item { padding: 12px 0 }  at data.css:509 loses to theme.css:589
+.theme-toggle { width: 2rem }  at layout.css:141 loses to theme.css:952
+.theme-toggle { padding: 0 }  at layout.css:149 loses to theme.css:943
 .modal { box-shadow: var(--card-shadow),
-    0 25px 50px -12px rgb(0 0 0 / 0.25) }  at modals.css:22 loses to theme.css:1116
-.modal__close { width: 32px }  at modals.css:47 loses to theme.css:1141
-.modal__close { height: 32px }  at modals.css:48 loses to theme.css:1142
+    0 25px 50px -12px rgb(0 0 0 / 0.25) }  at modals.css:22 loses to theme.css:1117
+.modal__close { width: 32px }  at modals.css:47 loses to theme.css:1142
+.modal__close { height: 32px }  at modals.css:48 loses to theme.css:1143
 .setup-modal__header { align-items: flex-start }  at modals.css:64 loses to overview.css:15
 .setup-modal__next { padding: 8px 20px }  at modals.css:97 loses to overview.css:42
 .setup-modal__next { color: hsl(var(--primary-foreground)) }  at modals.css:101 loses to overview.css:46
