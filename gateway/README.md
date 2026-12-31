@@ -51,13 +51,7 @@ Manifest LLM Gateway is an open-source LLM gateway for AI agents and apps. Conne
 
 ## Quick start
 
-### Cloud version
-
-Go to [app.manifest.build](https://app.manifest.build). Manifest Cloud is $19/month; the self-hosted gateway below is free.
-
-### Self-hosted
-
-Manifest ships as a [Docker image](https://hub.docker.com/r/manifestdotbuild/manifest). One command:
+Manifest runs on your own machine or server, and ships as a [Docker image](https://hub.docker.com/r/manifestdotbuild/manifest). One command:
 
 ```bash
 bash <(curl -sSL https://raw.githubusercontent.com/mnfst/llm-gateway/main/docker/install.sh)
